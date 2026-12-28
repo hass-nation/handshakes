@@ -1,0 +1,19 @@
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX p: <http://www.wikidata.org/prop/>
+PREFIX psv: <http://www.wikidata.org/prop/statement/value/>
+PREFIX wikibase: <http://wikiba.se/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <http://schema.org/>
+SELECT ?q ?links ?name ?about ?b ?bp ?d ?dp WHERE {
+  ?q wdt:P31 wd:Q5 ; wikibase:sitelinks ?links .
+  FILTER(?links >= 35)
+  ?q p:P569 ?bs . ?bs a wikibase:BestRank ; psv:P569 ?bv . ?bv wikibase:timeValue ?b ; wikibase:timePrecision ?bp .
+  ?q p:P570 ?ds . ?ds a wikibase:BestRank ; psv:P570 ?dv . ?dv wikibase:timeValue ?d ; wikibase:timePrecision ?dp .
+  # Names spelled the same everywhere are stored once, as "mul", not per language.
+  OPTIONAL { ?q rdfs:label ?en . FILTER(LANG(?en) = "en") }
+  OPTIONAL { ?q rdfs:label ?mul . FILTER(LANG(?mul) = "mul") }
+  BIND(COALESCE(?en, ?mul) AS ?name)
+  FILTER(BOUND(?name))
+  OPTIONAL { ?q schema:description ?about . FILTER(LANG(?about) = "en") }
+}

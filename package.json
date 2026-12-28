@@ -1,0 +1,23 @@
+{
+  "name": "handshakes",
+  "version": "1.0.0",
+  "private": true,
+  "description": "How many lifetimes separate you from Cleopatra?",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"test/*.test.ts\"",
+    "data": "node scripts/fetch.ts",
+    "build": "node scripts/build.ts",
+    "dev": "node scripts/build.ts --serve"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "typescript": "5.9"
+  }
+}
