@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Handshakes: how many lifetimes from you to Cleopatra?</title>
+    <meta name="description" content="A zoomable timeline of 14,061 lives. Find the shortest chain of overlapping lifetimes between you and anyone in history." />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%231d4a46'/><path d='M2 4h7M5 8h7M8 12h6' stroke='%23ffb3a1' stroke-width='2.5'/></svg>" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <form id="ask" autocomplete="off">
+        <h1>
+          <label>I was born in <input id="born" type="number" inputmode="numeric" min="1900" max="2026" /></label>
+          <label>and I want to reach <input id="target" list="matches" placeholder="a name" /></label>
+        </h1>
+        <datalist id="matches"></datalist>
+      </form>
+      <p id="answer" aria-live="polite">Loading 14,061 lives.</p>
+      <label class="age">
+        Two people count as linked if the younger was at least
+        <input id="age" type="number" inputmode="numeric" min="0" max="40" />
+        when the elder died.
+      </label>
+    </header>
+    <div id="stage">
+      <canvas id="timeline" tabindex="0" role="img" aria-label="Timeline of lives. Drag to move, scroll to zoom. The chain is also listed below."></canvas>
+      <div id="zoom">
+        <button type="button" data-zoom="1.6" aria-label="Zoom in">+</button>
+        <button type="button" data-zoom="0.625" aria-label="Zoom out">−</button>
+        <button type="button" id="fit">Show whole chain</button>
+      </div>
+      <div id="tip" hidden></div>
+    </div>
+    <main>
+      <h2>The chain</h2>
+      <ol id="chain"></ol>
+    </main>
+    <footer>
+      <p>
+        These people could have met. That does not mean they did: many lived continents apart. Old birth years are often estimates, so skip anyone you do not trust and the chain will find another way.
+      </p>
+      <p>
+        Dates from <a href="https://www.wikidata.org/">Wikidata</a>.
+        <a href="https://github.com/hass-nation/handshakes">Source and how it works</a>.
+      </p>
+    </footer>
+    <script type="module" src="main.js"></script>
+  </body>
+</html>
