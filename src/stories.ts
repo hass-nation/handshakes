@@ -158,7 +158,7 @@ export const stories: readonly Story[] = [
     id: "shrek",
     name: "Shrek",
     title: "What if Shrek had knocked on the door?",
-    lead: "Six choices carry Shrek from a noisy donkey to a wedding. Change them to uncover two more that the film never had, and ten different endings. This gives away the ending, and what happens to Lord Farquaad.",
+    lead: "Six choices carry Shrek from a noisy donkey to a wedding. Change them to uncover two more that the film never had, and thirteen different endings. This gives away the ending, and what happens to Lord Farquaad.",
     unchanged: "This is the film as it was released.",
     original: "In the film: ",
     undo: "Put the film back",
