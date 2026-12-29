@@ -4,6 +4,7 @@ import { breakingBad } from "./stories/breaking-bad.ts";
 import { century } from "./stories/century.ts";
 import { friends } from "./stories/friends.ts";
 import { harryPotter } from "./stories/harry-potter.ts";
+import { jurassicPark } from "./stories/jurassic-park.ts";
 import { lionKing } from "./stories/lion-king.ts";
 import { mentalist } from "./stories/mentalist.ts";
 import { shrek } from "./stories/shrek.ts";
@@ -160,5 +161,16 @@ export const stories: readonly Story[] = [
     undo: "Put the film back",
     note: "The original events are from the film. Everything else is made up. The fan fiction credited above belongs to its author. This is a fan project with no connection to the makers of the film.",
     moments: lionKing,
+  },
+  {
+    id: "jurassic-park",
+    name: "Jurassic Park",
+    title: "What if they had paid the computer man?",
+    lead: "Seven choices carry Jurassic Park from a helicopter to a helicopter. Change them to uncover two more that the film never had, and nine different endings. This gives away who gets eaten.",
+    unchanged: "This is the film as it was released.",
+    original: "In the film: ",
+    undo: "Put the film back",
+    note: "The original events are from the film. Everything else is made up. The fan fiction credited above belongs to its author. This is a fan project with no connection to the makers of the film.",
+    moments: jurassicPark,
   },
 ];
