@@ -1,10 +1,10 @@
-import { blame, unfold } from "../src/history.ts";
+import { unfold } from "../src/history.ts";
 import type { Decision, Moment, Outcome } from "../src/history.ts";
 import { momentsIn, stories } from "../src/stories.ts";
 import type { Section } from "../src/stories.ts";
+import { because, flippedInAddress, h, pageAddress, storyMenu, wantedStory } from "./shared.ts";
 
-const wanted = new URLSearchParams(location.search).get("story");
-const story = stories.find((s) => s.id === wanted) ?? stories[0]!;
+const story = wantedStory();
 const { moments, sections } = story;
 
 const list = document.getElementById("moments")!;
@@ -17,20 +17,6 @@ let shown = real;
 let section = sections?.[0];
 const sectionNav = document.getElementById("sections")!;
 const next = document.getElementById("next")!;
-
-function h<K extends keyof HTMLElementTagNameMap>(
-  tag: K,
-  className: string,
-  ...children: (Node | string)[]
-): HTMLElementTagNameMap[K] {
-  const e = document.createElement(tag);
-  if (className) e.className = className;
-  e.append(...children);
-  return e;
-}
-
-const and = (words: string[]) => new Intl.ListFormat("en").format(words);
-const choice = (id: string) => decisions.find((d) => d.id === id)!;
 
 /** The curve where your timeline leaves the real one. */
 function branch(): SVGElement {
@@ -85,13 +71,7 @@ function row(m: Moment, now: Outcome | null, forked: boolean): HTMLLIElement {
   }
   // A decision you changed yourself needs no explanation. One that is new does.
   if (changed && !(m.kind === "decision" && now && was)) {
-    // Explain why a new choice came up, not what you then chose.
-    const others = new Set([...flipped].filter((id) => id !== m.id));
-    const causes = blame(moments, others, m.id).map((id) => {
-      const d = choice(id);
-      return `${d.who.replace(/^The /, "the ")} chose “${d.other.label}” ${d.when ? `(${d.when.replace(/^(Season|Series|Before|The|That|In|On|Opening|Years|Five|Eight|First|Third|Fourth|Fifth|Sixth|Seventh)\b/, (word) => word.toLowerCase())})` : `in ${d.year}`}`;
-    });
-    body.append(h("p", "because", `Because ${and(causes)}.`));
+    body.append(h("p", "because", because(moments, flipped, m.id)));
   }
   const li = h("li", classes.join(" "));
   li.id = `moment-${m.id}`;
@@ -182,12 +162,12 @@ function render(): void {
     : story.unchanged;
   reset.hidden = !flipped.size;
   shown = now;
+  document.querySelector<HTMLAnchorElement>("#to-map")!.href = pageAddress("map.html", story, flipped);
   history.replaceState({ era: section?.id }, "", address(new URLSearchParams(location.search).has("era") ? section : undefined));
 }
 
 function fromAddress(): void {
-  const ids = location.hash.slice(1).split(".");
-  flipped = new Set(decisions.map((d) => d.id).filter((id) => ids.includes(id)));
+  flipped = flippedInAddress(moments);
   // A link without an era opens at the first change.
   const era = new URLSearchParams(location.search).get("era");
   section =
@@ -208,20 +188,7 @@ document.querySelector("h1")!.textContent = story.title;
 document.querySelector(".lead")!.textContent = story.lead;
 document.getElementById("note")!.textContent = story.note;
 reset.textContent = story.undo;
-document.getElementById("stories")!.replaceChildren(
-  ...stories.map((s) => {
-    const a = h("a", "", s.name);
-    a.href = s === stories[0] ? "history.html" : `history.html?story=${s.id}`;
-    if (s === story) a.setAttribute("aria-current", "page");
-    return a;
-  }),
-);
-{
-  // On a phone the stories are one long row, so bring the current one into view.
-  const row = document.getElementById("stories")!;
-  const current = row.querySelector<HTMLElement>("[aria-current]");
-  if (current) row.scrollLeft = current.offsetLeft - (row.clientWidth - current.offsetWidth) / 2;
-}
+storyMenu("history.html", story);
 addEventListener("popstate", (e) => {
   // Going back moves between eras, and keeps the changes you have made since.
   const era = (e.state as { era?: string } | null)?.era;

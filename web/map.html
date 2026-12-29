@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Butterfly map: see one decision spread through history</title>
+    <meta name="description" content="History as a web, with 1914 in the middle and today at the edge. Change one decision and watch it spread." />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%231d4a46'/><path d='M4 1v14M4 5c0 4 7 2 7 6v4' stroke='%23ffb3a1' stroke-width='2' fill='none'/></svg>" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="history map">
+    <nav><a href="./">Reach someone</a> <a href="history.html" id="to-timeline">Change history</a> <a href="map.html" aria-current="page">Butterfly map</a></nav>
+    <header>
+      <div id="stories" role="navigation" aria-label="Stories"></div>
+    </header>
+    <main>
+      <div id="intro">
+        <h1>Pull a thread</h1>
+        <p id="how"></p>
+      </div>
+      <svg id="web" viewBox="-520 -520 1040 1040" role="group" aria-label="A web of moments, from the earliest in the middle to the latest at the edge"></svg>
+      <section id="detail" aria-live="polite"></section>
+    </main>
+    <footer>
+      <p id="note"></p>
+      <p><a href="https://github.com/hass-nation/handshakes">Source and how it works</a>.</p>
+    </footer>
+    <script type="module" src="map.js"></script>
+  </body>
+</html>

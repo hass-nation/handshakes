@@ -125,3 +125,54 @@ nav a[aria-current] { color: var(--chalk); border-color: var(--blush); }
   .forked .yours::before { left: calc(-1.3rem - 5px); }
   .forked.decision .yours::before { left: calc(-1.3rem - 7px); }
 }
+
+/* Butterfly map. Time runs outwards, and light runs along the threads. */
+.map header { padding-bottom: 0; }
+.map main { display: grid; grid-template: "web intro" auto "web detail" 1fr / minmax(0, 1fr) minmax(17rem, 23rem); gap: 0 clamp(1rem, 3vw, 2.5rem); align-items: start; }
+#intro { grid-area: intro; }
+#intro p { margin: 0.4rem 0 1.6rem; }
+#web { grid-area: web; }
+#detail { grid-area: detail; }
+#web { display: block; width: 100%; max-height: max(34rem, calc(100vh - 2rem)); }
+.ring { fill: none; stroke: var(--deep); stroke-width: 3; }
+.thread { fill: none; stroke: var(--mist); stroke-width: 1.5; opacity: 0.4; }
+.threat, .thread.gone { opacity: 0; }
+.light { fill: none; stroke: var(--blush); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
+.light.on { stroke-dashoffset: 0; opacity: 0.8; }
+.dot { cursor: pointer; outline: none; }
+.dot.gone { visibility: hidden; }
+.touch { fill: transparent; }
+.mark { fill: var(--mist); }
+.decision .mark { fill: var(--wall); stroke: var(--chalk); stroke-width: 5; }
+.glow { fill: var(--blush); opacity: 0; }
+.dot.on .mark { fill: var(--blush); }
+.decision.on .mark { fill: var(--wall); stroke: var(--blush); }
+.dot.on .glow { opacity: 0.25; }
+.dot:hover .mark, .dot.selected .mark { fill: var(--chalk); }
+.dot.selected .glow { fill: var(--chalk); opacity: 0.3; }
+.dot:focus-visible .glow { opacity: 1; fill: none; stroke: var(--blush); stroke-width: 4; }
+.names { font: 500 23px "Alegreya Sans", sans-serif; fill: var(--mist); paint-order: stroke; stroke: var(--wall); stroke-width: 6px; stroke-linejoin: round; pointer-events: none; }
+.names .on { fill: var(--blush); }
+.names .never { opacity: 0.75; }
+.strike { stroke: var(--blush); stroke-width: 1.5; }
+.dot:hover ~ .tip, .dot:focus ~ .tip { opacity: 1; }
+.tip { opacity: 0; fill: var(--chalk); font: 700 25px var(--serif); paint-order: stroke; stroke: var(--wall); stroke-width: 8px; stroke-linejoin: round; pointer-events: none; }
+#detail p { margin: 0 0 0.7rem; }
+#detail h2 { margin: 0; font-size: 1.5rem; }
+#detail .changed h2 { color: var(--blush); }
+#detail .total { font: 700 1.35rem/1.3 var(--serif); }
+.card { margin-bottom: 1.4rem; }
+.reach { color: var(--mist); }
+@media (prefers-reduced-motion: no-preference) {
+  .light { transition: opacity 0.2s; }
+  .light.on { transition: stroke-dashoffset 0.5s ease-out var(--wait, 0ms), opacity 0.1s var(--wait, 0ms); }
+  .dot.on .mark, .dot.on .glow { transition: fill 0.3s var(--wait, 0ms), stroke 0.3s var(--wait, 0ms), opacity 0.3s var(--wait, 0ms); }
+}
+@media (max-width: 52rem) {
+  nav { gap: 1.1rem; font-size: 1.08rem; white-space: nowrap; }
+  .map main { grid-template: "intro" "web" "detail" / minmax(0, 1fr); }
+  .names { display: none; }
+  .tip { font-size: 38px; }
+  #web { width: calc(100% + 1.4rem); margin-inline: -0.7rem; }
+  #detail { min-height: 22rem; padding-top: 1rem; }
+}
