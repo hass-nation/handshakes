@@ -2,7 +2,7 @@ import { cp, mkdir } from "node:fs/promises";
 import * as esbuild from "esbuild";
 
 const options: esbuild.BuildOptions = {
-  entryPoints: ["web/main.ts", "web/history.ts", "web/map.ts"],
+  entryPoints: ["web/main.ts", "web/history.ts", "web/butterfly.ts"],
   outdir: "dist",
   bundle: true,
   format: "esm",
@@ -12,7 +12,7 @@ const options: esbuild.BuildOptions = {
 };
 
 await mkdir("dist", { recursive: true });
-for (const f of ["index.html", "history.html", "map.html", "style.css"]) await cp(`web/${f}`, `dist/${f}`);
+for (const f of ["index.html", "history.html", "butterfly.html", "style.css"]) await cp(`web/${f}`, `dist/${f}`);
 await cp("data/people.json", "dist/people.json");
 
 if (process.argv.includes("--serve")) {

@@ -30,12 +30,12 @@ export function pageAddress(page: string, story: Story, flipped: ReadonlySet<str
   return `${page}${story === stories[0] ? "" : `?story=${story.id}`}${flipped.size ? `#${[...flipped].join(".")}` : ""}`;
 }
 
-export function storyMenu(page: string, current: Story): void {
+export function storyMenu(current: Story): void {
   const row = document.getElementById("stories")!;
   row.replaceChildren(
     ...stories.map((s) => {
       const a = h("a", "", s.name);
-      a.href = pageAddress(page, s, new Set());
+      a.href = pageAddress("history.html", s, new Set());
       if (s === current) a.setAttribute("aria-current", "page");
       return a;
     }),

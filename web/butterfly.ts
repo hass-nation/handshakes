@@ -2,7 +2,7 @@ import { unfold } from "../src/history.ts";
 import type { Decision, Moment, Outcome } from "../src/history.ts";
 import { stories } from "../src/stories.ts";
 import { RADIUS, lit, name, reach, spin, strands } from "../src/web.ts";
-import { because, flippedInAddress, h, pageAddress, storyMenu, wantedStory } from "./shared.ts";
+import { because, flippedInAddress, h, pageAddress, wantedStory } from "./shared.ts";
 
 const story = wantedStory();
 const { moments } = story;
@@ -211,7 +211,11 @@ document.getElementById("how")!.textContent = isHistory
   ? "Every dot is something that happened, from 1914 in the middle to today at the edge. Threads join causes to what they led to. Change one decision, and watch how far it spreads."
   : `Every dot is a moment in ${story.name}, from the first in the middle to the ending at the edge. Threads join causes to what they led to. This gives away everything.`;
 document.getElementById("note")!.textContent = story.note.replace("The fan fiction credited above", "The fan fiction credited on the timeline");
-storyMenu("map.html", story);
+const picker = document.querySelector<HTMLSelectElement>("#story")!;
+picker.append(...stories.map((s) => new Option(s.name, s.id, s === story, s === story)));
+picker.onchange = () => location.assign(pageAddress("butterfly.html", stories.find((s) => s.id === picker.value)!, new Set()));
+// Coming back with the Back button can leave the picker on the story you left for.
+addEventListener("pageshow", () => (picker.value = story.id));
 addEventListener("hashchange", () => {
   flipped = flippedInAddress(moments);
   render();

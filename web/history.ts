@@ -162,7 +162,7 @@ function render(): void {
     : story.unchanged;
   reset.hidden = !flipped.size;
   shown = now;
-  document.querySelector<HTMLAnchorElement>("#to-map")!.href = pageAddress("map.html", story, flipped);
+  document.querySelector<HTMLAnchorElement>("#to-map")!.href = pageAddress("butterfly.html", story, flipped);
   history.replaceState({ era: section?.id }, "", address(new URLSearchParams(location.search).has("era") ? section : undefined));
 }
 
@@ -188,7 +188,7 @@ document.querySelector("h1")!.textContent = story.title;
 document.querySelector(".lead")!.textContent = story.lead;
 document.getElementById("note")!.textContent = story.note;
 reset.textContent = story.undo;
-storyMenu("history.html", story);
+storyMenu(story);
 addEventListener("popstate", (e) => {
   // Going back moves between eras, and keeps the changes you have made since.
   const era = (e.state as { era?: string } | null)?.era;
