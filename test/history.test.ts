@@ -150,3 +150,15 @@ test("the eras cover every moment once, and each has something to decide", () =>
     for (const part of parts) assert.ok(part.some((m) => m.kind === "decision"));
   }
 });
+
+test("if Halifax makes peace in 1940, the Cold War reaches the Channel", () => {
+  assert.equal(title(century, ["halifax"], "eisenhower"), undefined);
+  assert.equal(title(century, ["halifax"], "coldwar"), "The Iron Curtain runs down the English Channel");
+  assert.equal(title(century, ["halifax"], "wall"), "The ferry to Calais starts again");
+  assert.equal(title(century, ["halifax"], "brexit"), "There is no EU to leave");
+});
+
+test("a student's licence in 1992 decides what the fastest computers run in 2017", () => {
+  assert.equal(title(century, ["torvalds"], "linux"), "Every fast computer runs something different");
+  assert.deepEqual(blame(century, new Set(["torvalds", "parks"]), "linux"), ["torvalds"]);
+});

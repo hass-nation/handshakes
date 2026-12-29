@@ -42,7 +42,7 @@ export const stories: readonly Story[] = [
     id: "history",
     name: "Real history",
     title: "What if they had decided differently?",
-    lead: "Sixteen people and groups made choices that shaped the world since 1914. Change any of them, and everything that depended on it changes too, however many years later.",
+    lead: "Twenty-seven people and groups made choices that shaped the world since 1914. Change any of them, and everything that depended on it changes too, however many years later.",
     unchanged: "This is history as it happened.",
     original: "What really happened: ",
     undo: "Put history back",
@@ -50,7 +50,7 @@ export const stories: readonly Story[] = [
     sections: [
       { id: "world-wars", name: "The World Wars", from: 1914, years: "1914 to 1945" },
       { id: "cold-war", name: "The Cold War", from: 1946, years: "1947 to 1989" },
-      { id: "internet", name: "The internet age", from: 1990, years: "1993 to 2007" },
+      { id: "internet", name: "The internet age", from: 1990, years: "1992 to 2007" },
       { id: "our-times", name: "Our own times", from: 2008, years: "2008 to today" },
     ],
     moments: century,
