@@ -2,6 +2,7 @@ import type { Moment } from "./history.ts";
 import { breakingBad } from "./stories/breaking-bad.ts";
 import { century } from "./stories/century.ts";
 import { friends } from "./stories/friends.ts";
+import { harryPotter } from "./stories/harry-potter.ts";
 import { mentalist } from "./stories/mentalist.ts";
 import { starWars } from "./stories/star-wars.ts";
 import { thrones } from "./stories/thrones.ts";
@@ -100,5 +101,16 @@ export const stories: readonly Story[] = [
     undo: "Put the films back",
     note: "The original events are from the films. Everything else is made up. The fan fiction credited above belongs to its author. This is a fan project with no connection to the makers of the films.",
     moments: starWars,
+  },
+  {
+    id: "harry-potter",
+    name: "Harry Potter",
+    title: "What if the hat had said Slytherin?",
+    lead: "Nine choices carry Harry Potter from a talking hat to a railway platform. Change them to uncover one more that the books never had, and eleven different endings. This gives away everything, including who dies and who only looks dead.",
+    unchanged: "This is the story as it was written.",
+    original: "In the books: ",
+    undo: "Put the books back",
+    note: "The original events are from the books. Everything else is made up. The fan fiction credited above belongs to its author. This is a fan project with no connection to the makers of the books.",
+    moments: harryPotter,
   },
 ];
