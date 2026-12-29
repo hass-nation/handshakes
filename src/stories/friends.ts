@@ -20,6 +20,12 @@ export const friends: readonly Moment[] = [
       text: "It is a lovely wedding. Everyone's teeth are perfect.",
       makes: ["barry"],
     },
+    more: [{
+      label: "Give Mindy the dress",
+      title: "Mindy marries Barry instead",
+      text: "She has been in love with him for months, and the dress nearly fits. Rachel gets a lift to the city with the flowers.",
+      makes: ["ny"],
+    }],
   },
   {
     kind: "decision", id: "slip", year: 1995, when: "Season 1 finale", who: "Chandler Bing", needs: ["ny"],
@@ -35,6 +41,11 @@ export const friends: readonly Moment[] = [
       title: "Chandler makes a joke instead",
       text: "It is not one of his best. Nobody notices why.",
     },
+    more: [{
+      label: "Say that Joey chose it",
+      title: "Chandler gives Joey the credit",
+      text: "Rachel gives Joey a hug. By the evening, Joey remembers buying it.",
+    }],
   },
   {
     kind: "event", id: "tape", year: 1996, when: "Season 2",
@@ -58,6 +69,11 @@ export const friends: readonly Moment[] = [
       text: "Julie is very kind about it. She keeps the cats.",
       makes: ["couple"],
     },
+    more: [{
+      label: "Record over it",
+      title: "Ross tapes a programme about dinosaurs",
+      text: "It is a very good one. Monica wants to know what happened to her prom.",
+    }],
   },
   {
     kind: "decision", id: "late", year: 1997, when: "Season 3", who: "Rachel Green", needs: ["couple"],
@@ -74,6 +90,12 @@ export const friends: readonly Moment[] = [
       text: "The work is late. Nobody at the office can remember why it mattered.",
       makes: ["steady"],
     },
+    more: [{
+      label: "Give him a job to do",
+      title: "Ross does the photocopying",
+      text: "He puts it into colour-coded folders. Her boss asks if he can come every Friday.",
+      makes: ["steady"],
+    }],
   },
   {
     kind: "decision", id: "chloe", year: 1997, when: "Season 3", who: "Ross Geller", needs: ["break"],
@@ -90,6 +112,12 @@ export const friends: readonly Moment[] = [
       text: "Rachel has been trying to ring him all night.",
       makes: ["steady"],
     },
+    more: [{
+      label: "Dance by himself",
+      title: "Ross clears the dance floor",
+      text: "Chloe remembers that she has to be somewhere else. Rachel rings in the morning, and he is at home to answer it.",
+      makes: ["steady"],
+    }],
   },
   {
     kind: "decision", id: "letter", year: 1997, when: "Season 4 opening", who: "Ross Geller", needs: ["split"],
@@ -105,6 +133,11 @@ export const friends: readonly Moment[] = [
       text: "Rachel is furious, and then reads it to him out loud. It takes until two in the morning.",
       makes: ["steady"],
     },
+    more: [{
+      label: "Ask for a summary",
+      title: "Rachel gives him the short version",
+      text: "It is two words long.",
+    }],
   },
   {
     kind: "decision", id: "london", year: 1998, when: "Season 4 finale", who: "Joey Tribbiani", needs: ["split"], unless: ["steady"],
@@ -120,6 +153,11 @@ export const friends: readonly Moment[] = [
       title: "Monica knocks, and Joey opens the door",
       text: "It lasts for two weeks, and most of the food in her fridge.",
     },
+    more: [{
+      label: "Order room service",
+      title: "Joey, Chandler and Monica eat chips in bed",
+      text: "They watch English television until two in the morning. Nobody can explain the rules of it.",
+    }],
   },
   {
     kind: "decision", id: "altar", year: 1998, when: "Season 4 finale", who: "Ross Geller", needs: ["split"], unless: ["steady"],
@@ -136,6 +174,12 @@ export const friends: readonly Moment[] = [
       text: "Rachel, who has flown over to stop the wedding, claps with everyone else.",
       makes: ["emily"],
     },
+    more: [{
+      label: "I am not sure",
+      title: "Ross stops the wedding himself",
+      text: "Emily says that she was not sure either. They shake hands, and everybody stays for the cake.",
+      makes: ["called"],
+    }],
   },
   {
     kind: "decision", id: "again", year: 1998, when: "Season 5 opening", who: "Chandler Bing", needs: ["night"],
@@ -152,6 +196,12 @@ export const friends: readonly Moment[] = [
       title: "Chandler never brings it up",
       text: "Neither does Monica. They are both very polite about it.",
     },
+    more: [{
+      label: "Tell everyone at breakfast",
+      title: "Chandler makes an announcement",
+      text: "Nobody believes him. It takes Monica a week to prove it.",
+      makes: ["mondler"],
+    }],
   },
   {
     kind: "decision", id: "ban", year: 1998, when: "Season 5", who: "Ross Geller", needs: ["emily"],
@@ -167,6 +217,12 @@ export const friends: readonly Moment[] = [
       text: "He has been divorced twice, and has a suitcase of Emily's by mistake.",
       makes: ["free"],
     },
+    more: [{
+      label: "Promise, with his fingers crossed",
+      title: "Ross moves to London, and goes on a great many business trips",
+      text: "They are all to one street in New York. Emily asks what kind of dinosaur lives there.",
+      makes: ["trips"],
+    }],
   },
   {
     kind: "decision", id: "leave", year: 1999, when: "Season 5", who: "Rachel Green", needs: ["barry"],
@@ -182,6 +238,12 @@ export const friends: readonly Moment[] = [
       text: "She orders a coffee, and then asks if they need a waitress.",
       makes: ["ny", "escape"],
     },
+    more: [{
+      label: "Go in and say hello",
+      title: "Monica writes her phone number on a cup",
+      text: "Rachel takes it home. She keeps it in a drawer that Barry never opens.",
+      makes: ["cup"],
+    }],
   },
   {
     kind: "decision", id: "meddle", year: 1999, when: "Season 5", who: "Rachel Green", needs: ["ny"], unless: ["mondler"],
@@ -198,6 +260,12 @@ export const friends: readonly Moment[] = [
       text: "She says that she has lost the key. It takes them an hour, and they do not want to come in.",
       makes: ["mondler"],
     },
+    more: [{
+      label: "Tell Phoebe",
+      title: "Phoebe brings it up at breakfast",
+      text: "She says that she has known for years, because of their auras. They both laugh, and then they both stop.",
+      makes: ["mondler"],
+    }],
   },
   {
     kind: "decision", id: "vegas", year: 1999, when: "Season 6 opening", who: "Ross Geller", needs: ["said"],
@@ -212,6 +280,11 @@ export const friends: readonly Moment[] = [
       title: "Ross fills in the form",
       text: "He is so proud of it that he shows people.",
     },
+    more: [{
+      label: "Suggest that they stay married",
+      title: "Rachel laughs until she has to sit down",
+      text: "Then she sees his face. They fill in the form together.",
+    }],
   },
   {
     kind: "decision", id: "richard", year: 2000, when: "Season 6 finale", who: "Monica Geller", needs: ["mondler"],
@@ -228,6 +301,11 @@ export const friends: readonly Moment[] = [
       text: "Chandler still has the ring in his pocket.",
       makes: ["richard"],
     },
+    more: [{
+      label: "Neither of them",
+      title: "Monica says that she wants a restaurant first",
+      text: "She has never said it out loud before. Chandler asks if he can book a table.",
+    }],
   },
   {
     kind: "decision", id: "aisle", year: 2001, when: "Season 7 finale", who: "Chandler Bing", needs: ["engaged"],
@@ -244,6 +322,12 @@ export const friends: readonly Moment[] = [
       text: "It is the only place that he has ever told people he was going.",
       makes: ["yemen"],
     },
+    more: [{
+      label: "Hide under his desk",
+      title: "Ross and Phoebe find Chandler at work",
+      text: "He says that he will come out if nobody mentions it in a speech. Everybody mentions it.",
+      makes: ["married"],
+    }],
   },
   {
     kind: "event", id: "baby", year: 2002, when: "Season 8 finale",
@@ -270,6 +354,11 @@ export const friends: readonly Moment[] = [
       text: "She learns the language in a week, and writes songs in it.",
       makes: ["minsk"],
     },
+    more: [{
+      label: "Herself",
+      title: "Phoebe marries Phoebe in the snow",
+      text: "It is in the street outside Central Perk. Mike and David both cry, and share a taxi home.",
+    }],
   },
   {
     kind: "decision", id: "joey", year: 2003, when: "Season 10 opening", who: "Joey Tribbiani", needs: ["emma"],
@@ -285,6 +374,11 @@ export const friends: readonly Moment[] = [
       text: "It happens on a Tuesday, over a pizza. He gives her the last slice.",
       makes: ["joeyrachel"],
     },
+    more: [{
+      label: "Laugh about it",
+      title: "Joey and Rachel laugh for twenty minutes",
+      text: "They both say that it is the best date they have ever had. They do not have another one.",
+    }],
   },
   {
     kind: "event", id: "twins", year: 2004, when: "Series finale",
@@ -311,6 +405,12 @@ export const friends: readonly Moment[] = [
       text: "She cries until somewhere over Ireland.",
       makes: ["paris"],
     },
+    more: [{
+      label: "Ask him to come too",
+      title: "Ross buys a ticket to Paris",
+      text: "He has no luggage, and he will have to ring the museum in the morning.",
+      makes: ["abroad"],
+    }],
   },
   {
     kind: "decision", id: "party", year: 2009, when: "Five years later", who: "Ross Geller", needs: ["paris", "twins"],
@@ -326,12 +426,19 @@ export const friends: readonly Moment[] = [
       text: "Rachel says that she cancelled the flight on Thursday.",
       makes: ["stayed"],
     },
+    more: [{
+      label: "Hide her passport",
+      title: "Ross drops her passport in the birthday cake",
+      text: "He had only meant to put it behind the cake. It will take a week to get a new one, and she does not ask for one.",
+      makes: ["stayed"],
+    }],
   },
   {
     kind: "event", id: "ending", year: 2009, when: "The end",
     outcomes: [
       { if: ["together", "twins"], unless: ["minsk"], title: "Six friends go out for one last coffee", text: "They leave their keys on the kitchen counter. Then Chandler asks where they should go." },
       { if: ["together", "twins"], title: "Five friends go out for one last coffee", text: "They ring Phoebe in Minsk, and put the phone on the arm of the sofa." },
+      { if: ["abroad"], title: "Ross and Rachel live in Paris", text: "Emma corrects her father's French at dinner. The others have asked for the spare room until September." },
       { if: ["paris", "yemen", "minsk"], title: "Gunther has the sofa to himself", text: "He sits on it for a minute. Then he puts the chairs up and turns off the light." },
       { if: ["stayed"], title: "Rachel comes home", text: "Emma teaches her father to say “we were on a break” in French." },
       { if: ["paris"], title: "Emma has two bedrooms and two passports", text: "Ross is learning French. Everyone in Paris has asked him to stop." },
@@ -341,10 +448,13 @@ export const friends: readonly Moment[] = [
       { if: ["together"], title: "Nobody has to give back a key", text: "Monica keeps the apartment. Ross and Rachel move in across the hall." },
       { if: ["steady", "twins"], title: "Two families live next door to each other", text: "Rachel says that she arranged the whole thing. For once, she did." },
       { if: ["steady"], title: "Ross and Rachel have been married for years", text: "Everyone else finds it a little boring. They could not be happier." },
+      { if: ["trips"], title: "Ross has run out of pages in his passport", text: "Emily has found nine years of coffee receipts. She says that she has known since the second dinosaur." },
       { if: ["emily"], unless: ["free"], title: "Ross lives in London", text: "The others come at Christmas. There is always one person that nobody mentions." },
       { if: ["free"], title: "Rachel meets Ross at the airport", text: "She has brought coffee, and no flowers. It is a start." },
+      { if: ["called"], title: "Ross has only been divorced once", text: "He mentions it a lot. Emily sends a card every Christmas, and Rachel reads it out in the accent." },
       { if: ["escape"], title: "Rachel gets her first job at thirty", text: "She is a terrible waitress. She has never been so happy." },
       { if: ["ny"], title: "Ross and Julie have nine cats", text: "Chandler has still not told him how close it was." },
+      { if: ["cup"], title: "Rachel comes to the city every Thursday", text: "Barry thinks that she is doing a pottery class. In ten years, she has never brought home a pot." },
       { title: "There is an empty seat on the sofa", text: "Nobody at Central Perk can say who it is for." },
     ],
   },
