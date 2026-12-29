@@ -1,10 +1,13 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { Attempt, SLIPS, SLIP_COST, cases, remaining } from "../src/cases.ts";
+import { Attempt, SLIPS, SLIP_COST, cases, remaining, seasons } from "../src/cases.ts";
 
-test("season 1 has all 23 episodes, in order", () => {
-  const ids = cases.filter((c) => c.id.startsWith("1x")).map((c) => c.id);
-  assert.deepEqual(ids, Array.from({ length: 23 }, (_, i) => `1x${String(i + 1).padStart(2, "0")}`));
+const episodes = [23, 23];
+
+test("every season has all its episodes, in order", () => {
+  const all = episodes.flatMap((n, s) => Array.from({ length: n }, (_, i) => `${s + 1}x${String(i + 1).padStart(2, "0")}`));
+  assert.deepEqual(cases.map((c) => c.id), all);
+  assert.equal(seasons.length, episodes.length);
 });
 
 for (const c of cases) {

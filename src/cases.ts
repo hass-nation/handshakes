@@ -1,4 +1,5 @@
 import { season1 } from "./cases/season1.ts";
+import { season2 } from "./cases/season2.ts";
 
 export interface Suspect {
   id: string;
@@ -30,7 +31,10 @@ export interface Case {
   truth: string;
 }
 
-export const seasons: readonly { name: string; cases: readonly Case[] }[] = [{ name: "Season 1", cases: season1 }];
+export const seasons: readonly { name: string; cases: readonly Case[] }[] = [
+  { name: "Season 1", cases: season1 },
+  { name: "Season 2", cases: season2 },
+];
 export const cases: readonly Case[] = seasons.flatMap((s) => s.cases);
 
 /** Wrong accusations you can survive. */
