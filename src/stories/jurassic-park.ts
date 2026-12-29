@@ -19,6 +19,12 @@ export const jurassicPark: readonly Moment[] = [
       title: "Grant goes back to his bones",
       text: "He makes John Hammond pay for the champagne.",
     },
+    more: [{
+      label: "Ask for ten years",
+      title: "Hammond says yes before Grant can finish",
+      text: "Grant spends the whole flight wishing that he had said twenty.",
+      makes: ["came"],
+    }],
   },
   {
     kind: "decision", id: "crate", year: 1, when: "Montana, a month later", who: "Alan Grant", unless: ["came"],
@@ -34,6 +40,12 @@ export const jurassicPark: readonly Moment[] = [
       text: "It takes the sandwich, and then his hat.",
       makes: ["pet"],
     },
+    more: [{
+      label: "Give it to a museum",
+      title: "The museum puts it next to the skeletons",
+      text: "It stands very still until everybody has gone home.",
+      makes: ["museum"],
+    }],
   },
   {
     kind: "decision", id: "pay", year: 1, when: "The control room", who: "John Hammond", needs: ["came"],
@@ -50,6 +62,12 @@ export const jurassicPark: readonly Moment[] = [
       text: "It costs less than the ice cream.",
       makes: ["paid", "open"],
     },
+    more: [{
+      label: "Offer him shares",
+      title: "Nedry now owns two per cent of a dinosaur",
+      text: "He would like to know which two per cent.",
+      makes: ["paid", "open"],
+    }],
   },
   {
     kind: "decision", id: "vending", year: 1, when: "The control room", who: "Ray Arnold", needs: ["bribed"],
@@ -67,6 +85,12 @@ export const jurassicPark: readonly Moment[] = [
       text: "He has fifteen embryos and no drink.",
       makes: ["caught", "open"],
     },
+    more: [{
+      label: "Ask for a coffee",
+      title: "Nedry writes down the order, and does not come back",
+      text: "The fences go off. He never reaches the boat, and Arnold never gets his coffee.",
+      makes: ["off"],
+    }],
   },
   {
     kind: "decision", id: "flare", year: 1, when: "In the rain", who: "Ian Malcolm", needs: ["off"],
@@ -83,6 +107,12 @@ export const jurassicPark: readonly Moment[] = [
       text: "Malcolm does not say anything for eleven minutes. It is his record.",
       makes: ["still"],
     },
+    more: [{
+      label: "Explain chaos to it",
+      title: "Malcolm gives the tyrannosaurus a lecture",
+      text: "It listens for longer than most people do. Then it throws him through a toilet.",
+      makes: ["leg"],
+    }],
   },
   {
     kind: "event", id: "malcolm", year: 1, when: "That night",
@@ -107,6 +137,12 @@ export const jurassicPark: readonly Moment[] = [
       text: "The computer says that he did not say the magic word.",
       makes: ["guessing"],
     },
+    more: [{
+      label: "Ring Nedry's mother",
+      title: "Nedry's mother knows the password",
+      text: "It is the name of his first hamster. She asks if he is eating properly, and nobody knows what to say.",
+      makes: ["hamster"],
+    }],
   },
   {
     kind: "decision", id: "lex", year: 1, when: "The control room", who: "Lex Murphy", needs: ["raptors"],
@@ -123,6 +159,12 @@ export const jurassicPark: readonly Moment[] = [
       text: "He says that the button was green.",
       makes: ["gates"],
     },
+    more: [{
+      label: "Turn off the lights",
+      title: "The raptors walk into each other",
+      text: "They had only just learned about doors. Lex locks them all in the dark, because she can type without looking.",
+      makes: ["locked"],
+    }],
   },
   {
     kind: "decision", id: "endorse", year: 1, when: "On the way out", who: "Alan Grant", needs: ["locked"],
@@ -139,6 +181,12 @@ export const jurassicPark: readonly Moment[] = [
       text: "He takes off one for the raptors, and one for the toilets.",
       makes: ["stars"],
     },
+    more: [{
+      label: "Ask for his money back",
+      title: "Hammond gets out his cheque book",
+      text: "Grant did not pay to get in. He takes the money anyway, and nobody mentions the park again.",
+      makes: ["closed"],
+    }],
   },
   {
     kind: "decision", id: "show", year: 2, when: "Opening day", who: "John Hammond", needs: ["open"],
@@ -154,6 +202,12 @@ export const jurassicPark: readonly Moment[] = [
       text: "They learn everything very quickly. They have begun to count the audience.",
       makes: ["show"],
     },
+    more: [{
+      label: "Put in a window",
+      title: "Hammond puts in a very thick window",
+      text: "The visitors look at the raptors. The raptors look at the hinges.",
+      makes: ["window"],
+    }],
   },
   {
     kind: "event", id: "ending", year: 2, when: "The end",
@@ -162,10 +216,13 @@ export const jurassicPark: readonly Moment[] = [
       { if: ["stars"], title: "The park opens with a longer form to sign", text: "Page nine is about legs. Malcolm wrote it." },
       { if: ["gates"], title: "The dinosaurs run the park", text: "They have learned to use the ice-cream machine. Nobody has gone back to ask how." },
       { if: ["guessing"], title: "Hammond is still guessing", text: "He is on his nine-thousandth try. It was his own birthday, and Nedry had thought that he would get it at once." },
+      { if: ["hamster"], title: "There is a statue of a hamster at the gate", text: "It saved everybody's lives. It is slightly bigger than the tyrannosaurus." },
       { if: ["show"], title: "The raptors have the best reviews on the island", text: "There were two hundred people at the last show. The raptors counted a hundred and ninety-nine on the way out." },
+      { if: ["window"], title: "The raptors have opened the window", text: "It took them until August. They were seen leaving through the shop, and two of them were wearing hats." },
       { if: ["caught"], title: "The park is full by the summer", text: "The queue for the tyrannosaurus is three hours. Nedry sees the advert from prison." },
       { if: ["paid"], title: "Dennis Nedry is employee of the month", text: "He has a new chair. Every fence works, and nobody says thank you." },
       { if: ["pet"], title: "Grant digs with some help", text: "It is very good at finding bones. It is not so good at leaving them alone." },
+      { if: ["museum"], title: "The museum is looking for a night guard", text: "It has already had eleven this year. Visitors say that the raptor looks very well." },
       { title: "Grant finds a perfect raptor in the rock", text: "It took him three years, with a small brush. He says that there is no better way to see one." },
     ],
   },
