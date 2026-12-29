@@ -12,11 +12,11 @@ Handshakes is a zoomable timeline of 14,061 people. Pick anyone and it finds the
 
 ## Change history
 
-[![A timeline splitting in two after a milder Treaty of Versailles](docs/change-history.jpg)](https://hass-nation.github.io/handshakes/history.html)
+[![A map of Shrek with a timeline three branches deep, above the choices that opened it](docs/change-history.jpg)](https://hass-nation.github.io/handshakes/history.html?story=shrek#donkey.donkey-then-1.donkey-then-1-then-1.dragon.windmill~2.windmill-then-2)
 
-[The second section](https://hass-nation.github.io/handshakes/history.html) has 40 real decisions, from a wrong turning in Sarajevo to the scientist who shared the Covid genome, with three choices for each. Change one and your timeline splits from the real one. Later events rewrite themselves, some decisions never come up, and each change names the choice that caused it. It is divided into four eras, and a small timeline at the top shows how far your changes have spread.
+[The second section](https://hass-nation.github.io/handshakes/history.html) has 40 real decisions, from a wrong turning in Sarajevo to the scientist who shared the Covid genome, with three choices for each. Change one and your timeline splits from the real one. Later events rewrite themselves, some decisions never come up, and each change names the choice that caused it. It is divided into four eras, and a small map stays at the top of the page, splitting and growing a twig for every timeline you open.
 
-Every changed answer also opens a timeline of its own, with a choice that exists nowhere else. Leave Lenin in Zurich, and you decide what he does there. Some of those choices lead back to the history that you left, and some never do. There are 322 of them, in [`src/branches`](src/branches).
+Every changed answer also opens a timeline of its own, with a choice that exists nowhere else. Leave Lenin in Zurich, and you decide what he does there. Some of those choices lead back to the history that you left, and some never do. There are 406 of them, in [`src/branches`](src/branches). In [Shrek](https://hass-nation.github.io/handshakes/history.html?story=shrek#donkey.donkey-then-1.donkey-then-1-then-1) they go three deep: an answer inside a new timeline opens another one.
 
 [`src/history.ts`](src/history.ts) knows no history. Each moment in [`src/stories/century.ts`](src/stories/century.ts) lists the facts it needs and the facts it creates, and the engine plays them forward. To find what caused a change, it looks for the smallest set of your decisions that would produce the same outcome alone.
 
@@ -67,7 +67,7 @@ It works for fiction too, and spoils all of it:
 | [Harry Potter](https://hass-nation.github.io/handshakes/history.html?story=harry-potter) | 9 | 20 | 15 |
 | [The Office](https://hass-nation.github.io/handshakes/history.html?story=the-office) | 8 | 20 | 16 |
 | [Avengers](https://hass-nation.github.io/handshakes/history.html?story=avengers) | 8 | 20 | 16 |
-| [Shrek](https://hass-nation.github.io/handshakes/history.html?story=shrek) | 6 | 16 | 13 |
+| [Shrek](https://hass-nation.github.io/handshakes/history.html?story=shrek) | 6 | 100 | 13 |
 | [The Lion King](https://hass-nation.github.io/handshakes/history.html?story=lion-king) | 6 | 17 | 14 |
 | [Jurassic Park](https://hass-nation.github.io/handshakes/history.html?story=jurassic-park) | 7 | 19 | 12 |
 

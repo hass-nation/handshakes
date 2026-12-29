@@ -54,89 +54,130 @@ nav a { color: var(--mist); text-decoration: none; padding-bottom: 0.15rem; bord
 nav a:hover { color: var(--chalk); }
 nav a[aria-current] { color: var(--chalk); border-color: var(--blush); }
 
-/* Change history. One line runs down the page, and splits at the first change. */
-#stories { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.2rem; }
-#stories a { padding: 0.35rem 1rem; border-radius: 1.4rem; background: var(--deep); color: var(--mist); text-decoration: none; }
-#stories a:hover { color: var(--chalk); }
-#stories a[aria-current] { background: var(--chalk); color: var(--deep); }
-@media (max-width: 40rem) {
-  #stories { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(50% - 50vw); padding: 0.25rem calc(50vw - 50%); scrollbar-width: none; }
-  #stories a { flex: none; }
-}
-.history .lead { max-width: 58ch; margin: 0.7rem 0 0; }
-#summary { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 1.4rem; min-height: 3.6rem; padding: 0.5rem clamp(1rem, 5vw, 4rem); background: var(--deep); }
-@media (min-width: 40rem) { #to-map { margin-left: auto; } }
-#summary p { margin: 0; font: 700 1.35rem/1.3 var(--serif); }
-#summary button, .options button { font: 500 1.1rem/1.2 "Alegreya Sans", sans-serif; padding: 0.5rem 1rem; border: 2px solid var(--mist); border-radius: 1.4rem; background: none; color: var(--chalk); cursor: pointer; }
-#summary button { padding: 0.3rem 0.9rem; }
-#summary button:hover, .options button:hover { border-color: var(--blush); }
-#moments { --shift: clamp(8.5rem, 28vw, 21rem); margin: 0; padding: 2rem 0 0; list-style: none; }
+/* Answers and actions, on every page that has them. */
+.options { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.8rem; }
+.options button { font: 500 1.1rem/1.2 "Alegreya Sans", sans-serif; padding: 0.5rem 1rem; border: 2px solid var(--mist); border-radius: 1.4rem; background: none; color: var(--chalk); cursor: pointer; }
+.options button:hover { border-color: var(--blush); }
+.options button[aria-pressed="true"] { background: var(--chalk); border-color: var(--chalk); color: var(--deep); }
+.changed .options button[aria-pressed="true"] { background: var(--blush); border-color: var(--blush); }
+
+/* Change history. One line runs down the page, and splits at the first change.
+ * Each timeline inside another has its own colour and its own step to the right. */
+.history { --sky: #9bd7f5; --lilac: #d8bdf7; }
+#pick { margin: 0 0 0.9rem; color: var(--mist); }
+select#story { max-width: 100%; margin-left: 0.4rem; padding: 0.4rem 2.4rem 0.4rem 0.9rem; font: 700 1.25rem/1.3 var(--serif); color: var(--chalk); border: 2px solid var(--mist); border-radius: 0.5rem; appearance: none; cursor: pointer;
+  background: var(--deep) url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'><path d='M1 1.5l5 5 5-5' fill='none' stroke='%23a9c7bf' stroke-width='2'/></svg>") no-repeat right 0.8rem center / 0.8rem; }
+select#story:hover { border-color: var(--blush); }
+.history h1 { max-width: 18ch; font-weight: 700; font-size: clamp(2.3rem, 6.4vw, 4.6rem); line-height: 1.04; letter-spacing: -0.015em; text-wrap: balance; }
+.history .lead { max-width: 62ch; margin: 1rem 0 0; }
+#more { display: flex; flex-wrap: wrap; gap: 0.2rem 1.6rem; margin: 0.8rem 0 0; }
+#more a { margin: 0; }
+
+#summary { position: sticky; top: 0; z-index: 3; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1rem; min-height: 5.6rem; padding: 0.6rem clamp(1rem, 5vw, 4rem) 0.4rem; background: var(--deep); }
+#summary p { flex: 1 1 12rem; margin: 0; font: 700 1.25rem/1.3 var(--serif); }
+#summary button { font: 500 1.05rem/1.2 "Alegreya Sans", sans-serif; padding: 0.35rem 0.9rem; border: 2px solid var(--mist); border-radius: 0.5rem; background: none; color: var(--chalk); cursor: pointer; }
+#summary button:hover { border-color: var(--blush); }
+#track { flex: 0 0 100%; }
+#track svg { display: block; width: 100%; overflow: visible; }
+#track path { fill: none; stroke: var(--line, var(--mist)); stroke-width: 3; stroke-linecap: round; }
+#track .before { opacity: 0.4; }
+#track [data-to] { cursor: pointer; }
+#track .hit { fill: transparent; }
+#track .dot { fill: var(--line, var(--mist)); }
+#track .ring { fill: var(--deep); stroke: var(--line, var(--mist)); stroke-width: 3; }
+#track [data-to]:hover .ring, #track .here .ring { fill: var(--line, var(--mist)); }
+#track .here .halo { fill: var(--chalk); opacity: 0.22; }
+#track .halo { fill: none; }
+
+[data-depth="0"].forked, #track .d0 { --line: var(--blush); }
+[data-depth="1"], #track .d1 { --line: var(--straw); --parent: var(--blush); }
+[data-depth="2"], #track .d2 { --line: var(--sky); --parent: var(--straw); }
+[data-depth="3"], #track .d3 { --line: var(--lilac); --parent: var(--sky); }
+
+#moments { --shift: clamp(8.5rem, 26vw, 19rem); --step: 2rem; --gap: 2rem; margin: 0; padding: 2rem 0 0; list-style: none; }
 #next { margin: 0; padding: 0 0 0.5rem; font: 700 1.35rem/1.3 var(--serif); }
 #sections[hidden] { display: none; }
-#sections:not([hidden]) { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 56rem; margin-top: 1.6rem; padding: 0; scroll-margin-top: 1rem; }
-#sections a { position: relative; display: flex; flex-direction: column; padding: 1.5rem 1rem 0.4rem 0; border: 0; color: var(--mist); }
-#sections a::before { content: ""; position: absolute; left: 0; right: 0; top: 0.45rem; height: 4px; background: var(--mist); }
-#sections a::after { content: ""; position: absolute; left: 0; top: 0; width: 18px; height: 18px; border: 4px solid var(--mist); border-radius: 50%; background: var(--wall); }
-#sections b { font: 700 1.25rem/1.25 var(--serif); }
-#sections a:hover b, #sections a[aria-current] b { color: var(--chalk); }
-#sections a[aria-current]::after { background: var(--chalk); }
-#sections .altered::before { background: var(--blush); }
-#sections .altered::after { border-color: var(--blush); }
-#sections .count { min-height: 1.5em; color: var(--blush); }
+#sections:not([hidden]) { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.4rem; max-width: 56rem; margin-top: 1.4rem; padding: 0; scroll-margin-top: 1rem; }
+#sections a { display: flex; flex-direction: column; padding: 0.5rem 0.9rem 0.4rem; border: 0; border-radius: 0.5rem; color: var(--mist); line-height: 1.35; }
+#sections b { font: 700 1.2rem/1.25 var(--serif); }
+#sections a:hover { color: var(--chalk); }
+#sections a[aria-current] { background: var(--chalk); color: var(--deep); }
+#sections .count { color: var(--blush); }
+#sections .count:empty { display: none; }
+#sections a[aria-current] .count { color: inherit; }
 @media (max-width: 40rem) {
-  #sections:not([hidden]) { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 0.4rem; }
+  #sections:not([hidden]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-.moment { position: relative; scroll-margin-top: 5rem; min-height: 4rem; padding: 0 0 2.2rem 2rem; }
+
+.moment { position: relative; scroll-margin-top: 13rem; min-height: 4rem; padding: 0 0 2.6rem 2rem; }
 .moment::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--mist); }
-.yours { position: relative; max-width: 36rem; }
-.yours::before { content: ""; position: absolute; left: calc(-2rem - 5px); top: 0.45rem; width: 14px; height: 14px; border-radius: 50%; background: var(--mist); }
-.decision .yours::before { background: var(--wall); border: 4px solid var(--mist); left: calc(-2rem - 7px); width: 18px; height: 18px; }
+.yours { position: relative; max-width: 38rem; }
+.yours::before { content: ""; position: absolute; z-index: 1; left: calc(var(--gap) * -1 - 5px); top: 0.45rem; width: 14px; height: 14px; border-radius: 50%; background: var(--line, var(--mist)); }
+.decision .yours::before { left: calc(var(--gap) * -1 - 7px); width: 18px; height: 18px; background: var(--wall); border: 4px solid var(--line, var(--mist)); }
 .moment p { margin: 0; }
 .moment h2 { margin: 0; font-size: 1.5rem; }
 .year { color: var(--mist); }
 .question { margin-bottom: 0.7rem !important; }
-.question b { display: block; font: 700 1.5rem/1.25 var(--serif); }
-.options { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.8rem; }
-.options button[aria-pressed="true"] { background: var(--chalk); border-color: var(--chalk); color: var(--deep); }
-.changed .options button[aria-pressed="true"] { background: var(--blush); border-color: var(--blush); }
-.decision h2 { font-size: 1.25rem; }
-.secret { color: var(--blush); font-weight: 700; }
+.question b { display: block; font: 700 1.7rem/1.2 var(--serif); }
+.paths { display: grid; gap: 0.35rem; margin-left: -0.9rem; }
+.path { border-radius: 0.5rem; }
+.path button { position: relative; display: block; width: 100%; padding: 0.5rem 0.9rem 0.5rem 2.6rem; font: 500 1.2rem/1.3 "Alegreya Sans", sans-serif; text-align: left; color: var(--chalk); background: none; border: 0; border-radius: inherit; cursor: pointer; }
+.path button::before { content: ""; position: absolute; left: 0.9rem; top: 0.72rem; width: 1rem; height: 1rem; border: 2px solid var(--mist); border-radius: 50%; }
+.path button:hover { background: rgb(255 255 255 / 0.07); }
+.path button span { margin-left: 0.4rem; color: var(--mist); font-weight: 400; font-size: 1.05rem; }
+.given { background: var(--deep); padding-bottom: 0.8rem; }
+.given button { font-weight: 700; }
+.given button::before { border-color: var(--line, var(--chalk)); background: var(--line, var(--chalk)); box-shadow: inset 0 0 0 3px var(--deep); }
+.given h2, .given p { padding: 0 0.9rem 0 2.6rem; }
+.given h2 { font-size: 1.4rem; }
+.changed h2, .secret { color: var(--line, var(--blush)); }
+.secret { font-weight: 700; }
 .credit, .because { color: var(--mist); }
+.credit { padding-top: 0.5rem; }
 
-.forked { padding-left: calc(var(--shift) + 2rem); }
+.forked { padding-left: calc(var(--shift) + var(--gap)); }
 .forked::before { opacity: 0.35; }
 .forked::after { content: ""; position: absolute; left: var(--shift); top: 0; bottom: 0; width: 4px; background: var(--blush); }
-.forked .yours::before { background: var(--blush); }
-.forked.decision .yours::before { background: var(--wall); border-color: var(--blush); }
-.changed h2 { color: var(--blush); }
 .was { position: absolute; left: 1.2rem; top: 1.75rem; width: calc(var(--shift) - 2.2rem); color: var(--mist); font-size: 1.05rem; line-height: 1.25; }
+.was span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .fork { padding-top: 5rem; }
 .fork .was { top: 6.75rem; }
 .fork::after { top: 4.4rem; }
 .branch { position: absolute; left: 0; top: 0; width: calc(var(--shift) + 4px); height: 4.5rem; overflow: visible; }
-/* A choice from a timeline that branched off yours. */
-.offshoot { padding-top: 4rem; padding-left: calc(var(--shift) + 4.4rem); }
-.offshoot .branch { left: calc(var(--shift) + 2px); width: 2.4rem; height: 4rem; }
-.offshoot .yours::after { content: ""; position: absolute; left: -2rem; top: -0.4rem; bottom: 0; width: 4px; background: var(--straw); }
-.offshoot.decision .yours::before { z-index: 1; border-color: var(--straw); }
-.offshoot .secret, .offshoot.changed h2 { color: var(--straw); }
-.offshoot .options button[aria-pressed="true"] { background: var(--straw); border-color: var(--straw); }
-.branch path { fill: none; stroke: var(--blush); stroke-width: 4; vector-effect: non-scaling-stroke; }
-.offshoot .branch path { stroke: var(--straw); }
+.branch path { fill: none; stroke: var(--line, var(--blush)); stroke-width: 4; vector-effect: non-scaling-stroke; }
+
+/* A choice from a timeline that branched off yours, or off another branch. */
+.offshoot { --at: calc(var(--shift) + var(--step) * var(--depth)); padding-top: 3.4rem; padding-left: calc(var(--at) + var(--gap)); }
+.offshoot[data-depth="1"] { --depth: 1; }
+.offshoot[data-depth="2"] { --depth: 2; }
+.offshoot[data-depth="3"] { --depth: 3; }
+.offshoot .branch { left: calc(var(--at) - var(--step) + 2px); width: var(--step); height: 3.6rem; }
+.offshoot .yours::after { content: ""; position: absolute; left: calc(var(--gap) * -1); top: 0.2rem; bottom: 0; width: 4px; border-radius: 2px; background: var(--line); }
+/* The line above runs on until the next branch leaves it. */
+.offshoot:has(+ .offshoot:not([data-depth="1"])) .yours::after { bottom: -2.6rem; }
+
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 @media (prefers-reduced-motion: no-preference) {
-  .fresh .yours { animation: rewrite 0.7s ease-out; }
-  @keyframes rewrite { from { background: rgb(255 179 161 / 0.3); box-shadow: 0 0 0 0.5rem rgb(255 179 161 / 0.3); } }
+  #track .fresh { stroke-dasharray: 1; animation: grow 0.7s ease-out; }
+  .fresh > .branch { animation: unroll 0.5s ease-out; }
+  @keyframes grow { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes unroll { from { clip-path: inset(-4px -4px 100%); } to { clip-path: inset(-4px); } }
 }
-@media (max-width: 560px) {
-  #moments { --shift: 6.6rem; }
-  .was { left: 0.7rem; width: calc(var(--shift) - 1.2rem); font-size: 0.95rem; }
-  .forked { padding-left: calc(var(--shift) + 1.3rem); }
-  .forked .yours::before { left: calc(-1.3rem - 5px); }
-  .forked.decision .yours::before { left: calc(-1.3rem - 7px); }
-  .offshoot { padding-left: calc(var(--shift) + 2.2rem); }
-  .offshoot .branch { width: 0.9rem; }
-  .offshoot .yours::after { left: -1.3rem; }
+@media (max-width: 40rem) {
+  #summary p { flex-basis: 8rem; font-size: 1.1rem; }
+  #summary p span { display: none; }
+  #moments { --shift: 0.9rem; --step: 0.55rem; --gap: 1.3rem; }
+  .moment { padding-left: 1.3rem; }
+  .forked { padding-left: calc(var(--shift) + var(--gap)); }
+  .offshoot { padding-left: calc(var(--at) + var(--gap)); }
+  .paths { margin-left: -0.3rem; }
+  .path button { padding-left: 2.1rem; padding-right: 0.5rem; }
+  .path button::before { left: 0.5rem; }
+  .given h2, .given p { padding-left: 2.1rem; padding-right: 0.6rem; }
+  /* There is no room for two columns, so what happened before goes above what happens now. */
+  .was, .fork .was { display: none; }
+  .changed .was { display: block; position: static; width: auto; margin-bottom: 0.2rem; }
+  .changed .was span { position: static; width: auto; height: auto; clip-path: none; }
 }
 
 /* Butterfly map. Time runs outwards, and light runs along the threads. */

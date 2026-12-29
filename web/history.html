@@ -14,17 +14,20 @@
   <body class="history">
     <nav><a href="./">Reach someone</a> <a href="history.html" aria-current="page">Change history</a></nav>
     <header>
-      <div id="stories" role="navigation" aria-label="Stories"></div>
+      <p id="pick"><label for="story">Story</label> <select id="story"></select></p>
       <h1>What if they had decided differently?</h1>
       <p class="lead">
         Forty people and groups made choices that shaped the world since 1914. Change any of them, and everything that depended on it changes too, however many years later.
       </p>
-      <p id="play" hidden><a href="fix.html">Play Fix the timeline</a>, where history is already broken and you find out who did it.</p>
-      <p id="gossip" hidden><a href="chat.html">Read history's group chats</a>, and change what people decided to rewrite the messages.</p>
-      <p id="solve" hidden><a href="cases.html">Open the casebook</a> and try to name the killer in every episode. Spoilers for all seven seasons.</p>
+      <p id="more">
+        <a href="butterfly.html" id="to-map">See it as a butterfly map</a>
+        <a href="fix.html" id="play" hidden>Play Fix the timeline</a>
+        <a href="chat.html" id="gossip" hidden>Read the group chats</a>
+        <a href="cases.html" id="solve" hidden>Solve the cases (spoilers)</a>
+      </p>
       <nav id="sections" aria-label="Eras" hidden></nav>
     </header>
-    <div id="summary"><p role="status"></p><button type="button" id="reset">Put history back</button><a href="butterfly.html" id="to-map">Open the butterfly map</a></div>
+    <div id="summary"><p role="status"></p><button type="button" id="reset">Put history back</button><div id="track"></div></div>
     <main><ol id="moments"></ol><p id="next" hidden></p></main>
     <footer>
       <p id="note">
