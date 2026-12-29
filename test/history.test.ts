@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { blame, unfold } from "../src/history.ts";
 import type { Moment } from "../src/history.ts";
-import { stories } from "../src/stories.ts";
+import { momentsIn, stories } from "../src/stories.ts";
 import { avengers } from "../src/stories/avengers.ts";
 import { breakingBad } from "../src/stories/breaking-bad.ts";
 import { century } from "../src/stories/century.ts";
@@ -140,4 +140,13 @@ test("one choice early on is enough to keep the peace", () => {
   assert.equal(title(breakingBad, ["job"], "planes"), "Two planes pass each other above Walt's house");
   assert.equal(title(thrones, ["window"], "night"), "The Wall holds");
   assert.equal(title(starWars, ["windu"], "empire"), "The war is over by the end of the week");
+});
+
+test("the eras cover every moment once, and each has something to decide", () => {
+  for (const story of stories) {
+    if (!story.sections) continue;
+    const parts = story.sections.map((s) => momentsIn(story, s));
+    assert.deepEqual(parts.flat(), story.moments);
+    for (const part of parts) assert.ok(part.some((m) => m.kind === "decision"));
+  }
 });

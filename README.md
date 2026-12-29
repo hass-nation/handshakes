@@ -14,7 +14,7 @@ Handshakes is a zoomable timeline of 14,061 people. Pick anyone and it finds the
 
 [![A timeline splitting in two after a milder Treaty of Versailles](docs/change-history.jpg)](https://hass-nation.github.io/handshakes/history.html)
 
-[The second section](https://hass-nation.github.io/handshakes/history.html) has sixteen real decisions, from a wrong turning in Sarajevo to the scientist who shared the Covid genome. Change one and your timeline splits from the real one. Later events rewrite themselves, some decisions never come up, and each change names the choice that caused it.
+[The second section](https://hass-nation.github.io/handshakes/history.html) has sixteen real decisions, from a wrong turning in Sarajevo to the scientist who shared the Covid genome. Change one and your timeline splits from the real one. Later events rewrite themselves, some decisions never come up, and each change names the choice that caused it. It is divided into four eras, and a small timeline at the top shows how far your changes have spread.
 
 [`src/history.ts`](src/history.ts) knows no history. Each moment in [`src/stories/century.ts`](src/stories/century.ts) lists the facts it needs and the facts it creates, and the engine plays them forward. To find what caused a change, it looks for the smallest set of your decisions that would produce the same outcome alone.
 
