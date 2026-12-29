@@ -19,6 +19,12 @@ export const breakingBad: readonly Moment[] = [
       text: "He has good insurance and a parking space. He tells nobody about the desert.",
       makes: ["job"],
     },
+    more: [{
+      label: "Yes, and keep cooking",
+      title: "Walt does both",
+      text: "He has never had such a good laboratory. His friend says that nobody else stays so late.",
+      makes: ["both"],
+    }],
   },
   {
     kind: "decision", id: "patent", year: 2009, when: "Season 2", who: "Walter White", needs: ["job"],
@@ -34,6 +40,12 @@ export const breakingBad: readonly Moment[] = [
       text: "Saul has a bus bench, a loud tie, and an excellent case.",
       makes: ["sued"],
     },
+    more: [{
+      label: "Frame it",
+      title: "Walt hangs the page in the corridor",
+      text: "People walk past it for a month. Then his old friend stops, and goes rather pale.",
+      makes: ["credit"],
+    }],
   },
   {
     kind: "decision", id: "jane", year: 2009, when: "Season 2", who: "Walter White", needs: ["cook"],
@@ -51,6 +63,12 @@ export const breakingBad: readonly Moment[] = [
       text: "She never knows how close it was. Walt never mentions it.",
       makes: ["jane"],
     },
+    more: [{
+      label: "Call an ambulance",
+      title: "The ambulance gets there in time",
+      text: "It brings the police as well. Walt says that he is Jesse's old chemistry teacher, which is true.",
+      makes: ["rehab"],
+    }],
   },
   {
     kind: "event", id: "planes", year: 2009, when: "Season 2 finale",
@@ -74,6 +92,12 @@ export const breakingBad: readonly Moment[] = [
       text: "They do not leave an address.",
       makes: ["away"],
     },
+    more: [{
+      label: "When they have said goodbye",
+      title: "Walt drives them to the airport",
+      text: "He cries at the gate. Jane asks Jesse if he is always like that.",
+      makes: ["away"],
+    }],
   },
   {
     kind: "decision", id: "gale", year: 2010, when: "Season 3 finale", who: "Jesse Pinkman", needs: ["alone"],
@@ -90,6 +114,12 @@ export const breakingBad: readonly Moment[] = [
       text: "It is the best coffee that he has ever had. Walt's phone rings and rings.",
       makes: ["replaced"],
     },
+    more: [{
+      label: "Warn him",
+      title: "Jesse tells Gale to run",
+      text: "Gale takes one suitcase, one book of poems and the coffee machine. By the morning, there is nobody but Walt to do the job.",
+      makes: ["needed"],
+    }],
   },
   {
     kind: "decision", id: "ted", year: 2011, when: "Season 4", who: "Skyler White", needs: ["needed"],
@@ -106,6 +136,12 @@ export const breakingBad: readonly Moment[] = [
       text: "A man who sells vacuum cleaners drives them away. There are plates still on the table.",
       makes: ["vanished"],
     },
+    more: [{
+      label: "Pay it, and tell Walt",
+      title: "Skyler tells Walt the same evening",
+      text: "He counts what is left. It will buy three new names, and there are four of them.",
+      makes: ["trapped"],
+    }],
   },
   {
     kind: "decision", id: "brock", year: 2011, when: "Season 4 finale", who: "Walter White", needs: ["trapped"],
@@ -122,6 +158,12 @@ export const breakingBad: readonly Moment[] = [
       text: "It is the first honest talk that they have had for a year. It is also the last.",
       makes: ["lost"],
     },
+    more: [{
+      label: "Poison himself a little",
+      title: "Walt gets the dose wrong",
+      text: "Jesse sits by his bed for two days, and agrees to everything. It works, and Gus is dead by the weekend.",
+      makes: ["won"],
+    }],
   },
   {
     kind: "decision", id: "empire", year: 2012, when: "Season 5", who: "Walter White", needs: ["won"],
@@ -138,6 +180,12 @@ export const breakingBad: readonly Moment[] = [
       text: "He is home by six. Skyler checks the locks anyway.",
       makes: ["retired"],
     },
+    more: [{
+      label: "Buy the chicken restaurants",
+      title: "Walt buys fourteen chicken restaurants",
+      text: "They are going cheap. The last owner died quite suddenly.",
+      makes: ["chicken"],
+    }],
   },
   {
     kind: "decision", id: "book", year: 2012, when: "Season 5", who: "Hank Schrader", needs: ["empire"],
@@ -154,6 +202,12 @@ export const breakingBad: readonly Moment[] = [
       text: "He washes his hands and goes back to the barbecue.",
       makes: ["lucky"],
     },
+    more: [{
+      label: "The back of the shampoo",
+      title: "Hank learns some chemistry",
+      text: "He asks Walt what one of the ingredients does. Walt explains it for slightly too long, and Hank starts to think.",
+      makes: ["found"],
+    }],
   },
   {
     kind: "decision", id: "desert", year: 2013, when: "Season 5", who: "Walter White", needs: ["found"],
@@ -170,6 +224,12 @@ export const breakingBad: readonly Moment[] = [
       text: "Hank reads him his rights twice, because he enjoyed it the first time.",
       makes: ["arrested"],
     },
+    more: [{
+      label: "Offer him the money",
+      title: "Hank looks at seven barrels of cash",
+      text: "He looks for a long time. Then he says no, and has to sit down.",
+      makes: ["arrested"],
+    }],
   },
   {
     kind: "decision", id: "bar", year: 2013, when: "Series finale", who: "Walter White", needs: ["gang"],
@@ -186,21 +246,32 @@ export const breakingBad: readonly Moment[] = [
       text: "He asks them to turn the television up.",
       makes: ["caught"],
     },
+    more: [{
+      label: "Leave by the back door",
+      title: "The police find a warm glass and a large tip",
+      text: "There are tracks in the snow, and then there are not.",
+      makes: ["gone"],
+    }],
   },
   {
     kind: "event", id: "ending", year: 2013, when: "The end",
     outcomes: [
       { if: ["back"], title: "Walt dies in a laboratory, and Jesse drives away", text: "Jesse is laughing and crying. He does not look back." },
       { if: ["caught"], title: "Nobody comes for Jesse", text: "Walt tells the police everything. He leaves Jesse until last, and by then it is too late." },
+      { if: ["gone"], title: "A stranger wins a chilli contest in Alaska", text: "He says that the secret is precision. He does not ask what happened to Jesse, and nobody there could tell him." },
       { if: ["arrested"], title: "Walt goes to prison, and Hank goes to visit", text: "He brings his mineral collection. Walt cannot leave." },
       { if: ["lucky"], title: "Hank is still looking", text: "He tells Walt all about it on Sundays, over a barbecue." },
       { if: ["retired"], title: "Walt owns a car wash", text: "There are five million dollars under it. He hates every single car." },
+      { if: ["chicken"], title: "Walt's chicken is 99.1 per cent pure", text: "He has sacked four managers over the seasoning. The queue goes round the block, and he is still not happy." },
       { if: ["lost"], title: "Gus opens his fifteenth restaurant", text: "The chicken is excellent. Nobody asks what happened to that teacher." },
       { if: ["vanished"], title: "A quiet family lives in Nebraska", text: "At every parents' evening, the father corrects the chemistry teacher." },
       { if: ["replaced"], title: "Gale runs the laboratory", text: "He has put up a poster about safety. He sings while he works." },
       { if: ["partner"], title: "Walt works for Jane", text: "She has redesigned the label and doubled the profits. He has to ask for days off." },
+      { if: ["rehab"], title: "Jesse and Jane run a tattoo shop", text: "They have been clean for four years. A chemistry teacher sometimes parks outside, and does not come in." },
       { if: ["away"], title: "A postcard comes from New Zealand", text: "It has a drawing of a sheep on it, and no name." },
       { if: ["sued"], title: "Walt's name is on the building", text: "He is still angry about the size of the letters." },
+      { if: ["credit"], title: "Walt's name is in the footnotes", text: "It is very small. He has bought a magnifying glass, and he keeps it by the front door for guests." },
+      { if: ["both"], title: "The company has a very popular new product", text: "It is blue. The sales team has been told not to ask what it is, and not to try it." },
       { title: "Walter White dies at home", text: "The street is full of cars. Jesse stands at the back, in a borrowed suit." },
     ],
   },

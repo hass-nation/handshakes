@@ -81,7 +81,7 @@ export const stories: readonly Story[] = [
     id: "breaking-bad",
     name: "Breaking Bad",
     title: "What if Walter White had taken the job?",
-    lead: "Nine choices carry Breaking Bad from a diagnosis to a machine gun. Change them to uncover two more that the show never had, and twelve different endings. This gives away everything, including who dies.",
+    lead: "Nine choices carry Breaking Bad from a diagnosis to a machine gun. Change them to uncover two more that the show never had, and seventeen different endings. This gives away everything, including who dies.",
     unchanged: "This is the show as it aired.",
     original: "In the show: ",
     undo: "Put the show back",
