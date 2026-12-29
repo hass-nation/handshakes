@@ -5,6 +5,7 @@ import { century } from "./stories/century.ts";
 import { friends } from "./stories/friends.ts";
 import { harryPotter } from "./stories/harry-potter.ts";
 import { mentalist } from "./stories/mentalist.ts";
+import { shrek } from "./stories/shrek.ts";
 import { starWars } from "./stories/star-wars.ts";
 import { theOffice } from "./stories/the-office.ts";
 import { thrones } from "./stories/thrones.ts";
@@ -136,5 +137,16 @@ export const stories: readonly Story[] = [
     undo: "Put the films back",
     note: "The original events are from the films. Everything else is made up. The fan fiction credited above belongs to its author. This is a fan project with no connection to the makers of the films.",
     moments: avengers,
+  },
+  {
+    id: "shrek",
+    name: "Shrek",
+    title: "What if Shrek had knocked on the door?",
+    lead: "Six choices carry Shrek from a noisy donkey to a wedding. Change them to uncover two more that the film never had, and ten different endings. This gives away the ending, and what happens to Lord Farquaad.",
+    unchanged: "This is the film as it was released.",
+    original: "In the film: ",
+    undo: "Put the film back",
+    note: "The original events are from the film. Everything else is made up. The fan fiction credited above belongs to its author. This is a fan project with no connection to the makers of the film.",
+    moments: shrek,
   },
 ];
