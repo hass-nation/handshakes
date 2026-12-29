@@ -3,7 +3,7 @@ import type { Decision, Moment, Outcome } from "../src/history.ts";
 import { momentsIn, stories, trunk } from "../src/stories.ts";
 import type { Section } from "../src/stories.ts";
 import { drawTrack } from "./track.ts";
-import { answers, because, flippedInAddress, h, pageAddress, storyMenu, wantedStory } from "./shared.ts";
+import { answers, because, carry, flippedInAddress, h, storyMenu, wantedStory } from "./shared.ts";
 
 const story = wantedStory();
 const { moments, sections } = story;
@@ -18,6 +18,7 @@ let shown = real;
 let section = sections?.[0];
 const sectionNav = document.getElementById("sections")!;
 const next = document.getElementById("next")!;
+const outcome = document.getElementById("outcome")!;
 const track = document.getElementById("track")!;
 
 /** How many timelines deep a moment is: 0 on the main line, 1 in a branch, 2 in a branch of that. */
@@ -123,6 +124,35 @@ function sectionLink(s: Section, ...children: (Node | string)[]): HTMLAnchorElem
   return a;
 }
 
+/** Beside the timeline on a wide screen: how it all ends, and what else you changed. */
+function renderOutcome(now: ReadonlyMap<string, Outcome | null>): void {
+  const last = moments.at(-1)!;
+  const [end, was] = [now.get(last.id), real.get(last.id)];
+  const others = moments.filter((m) => m.kind === "event" && m !== last && now.get(m.id) && now.get(m.id) !== real.get(m.id));
+  outcome.classList.toggle("changed", end !== was);
+  outcome.replaceChildren(
+    h("p", "", story === stories[0] ? "Where it leads" : "How it ends"),
+    h("h2", "", end?.title ?? "This never happens"),
+    h("p", "", end?.text ?? ""),
+  );
+  if (end !== was && was) outcome.append(h("p", "before", `${story.original}${was.title}`));
+  if (!flipped.size) outcome.append(h("p", "before", "Change an answer, and watch whether this changes too."));
+  if (!others.length) return;
+  const most = 7;
+  outcome.append(h("h3", "", "Also different"), h("ul", "", ...others.slice(0, most).map((m) => {
+    const link = h("a", "", now.get(m.id)!.title);
+    link.href = `#moment-${m.id}`;
+    link.onclick = (e) => {
+      e.preventDefault();
+      const s = sections?.find((x) => momentsIn(story, x).includes(m));
+      if (s && s !== section) open(s);
+      document.getElementById(`moment-${m.id}`)?.scrollIntoView();
+    };
+    return h("li", "", h("span", "year", `${m.when ?? m.year} `), link);
+  })));
+  if (others.length > most) outcome.append(h("p", "before", `And ${others.length - most} more.`));
+}
+
 /** The eras on a small timeline of their own, showing how far your changes reach. */
 function renderSections(now: ReadonlyMap<string, Outcome | null>): void {
   if (!sections || !section) return;
@@ -180,6 +210,7 @@ function render(): void {
     deepest,
   }));
   mark();
+  renderOutcome(now);
   renderSections(now);
   if (focus) document.getElementById(focus)?.focus({ preventScroll: true });
 
@@ -195,8 +226,7 @@ function render(): void {
     : story.unchanged, made ? news : "");
   reset.hidden = !flipped.size;
   shown = now;
-  document.querySelector<HTMLAnchorElement>("#to-map")!.href = pageAddress("butterfly.html", story, flipped);
-  document.querySelector<HTMLAnchorElement>("#gossip")!.href = pageAddress("chat.html", stories[0]!, story === stories[0] ? flipped : new Set());
+  carry(story, flipped);
   history.replaceState({ era: section?.id }, "", address(new URLSearchParams(location.search).has("era") ? section : undefined));
 }
 
@@ -231,8 +261,6 @@ document.querySelector(".lead")!.textContent = story.lead;
 document.getElementById("note")!.textContent = story.note;
 reset.textContent = story.undo;
 storyMenu(story);
-document.getElementById("play")!.hidden = story !== stories[0];
-document.getElementById("gossip")!.hidden = story !== stories[0];
 document.getElementById("solve")!.hidden = story.id !== "mentalist";
 addEventListener("scroll", mark, { passive: true });
 addEventListener("resize", render);

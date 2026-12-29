@@ -146,6 +146,15 @@ $("ask").addEventListener("submit", (e) => {
   (document.activeElement as HTMLElement | null)?.blur(); // fires "change"
 });
 
+for (const name of ["Genghis Khan", "William Shakespeare", "Joan of Arc", "Confucius"]) {
+  const p = people.find((x) => x.name === name);
+  if (!p) continue;
+  const b = Object.assign(document.createElement("button"), { type: "button", textContent: name });
+  b.onclick = () => pick(p);
+  $("try").append(" ", b);
+  $("try").hidden = false;
+}
+
 timeline.onPick = pick;
 timeline.onHover = (p, x, y) => {
   const tip = $("tip");

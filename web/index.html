@@ -12,7 +12,14 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <nav><a href="./" aria-current="page">Reach someone</a> <a href="history.html">Change history</a></nav>
+    <nav class="site" aria-label="Handshakes">
+      <a href="./" aria-current="page">Reach someone</a>
+      <a href="history.html" id="to-timeline">Change history</a>
+      <a href="butterfly.html" id="to-map">Butterfly map</a>
+      <a href="fix.html">Fix the timeline</a>
+      <a href="chat.html" id="to-chats">Group chats</a>
+      <a href="cases.html">Casebook</a>
+    </nav>
     <header>
       <form id="ask" autocomplete="off">
         <h1>
@@ -22,6 +29,7 @@
         <datalist id="matches"></datalist>
       </form>
       <p id="answer" aria-live="polite">Loading 14,061 lives.</p>
+      <p id="try" hidden>Or try</p>
       <label class="age">
         Two people count as linked if the younger was at least
         <input id="age" type="number" inputmode="numeric" min="0" max="40" />

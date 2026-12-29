@@ -51,6 +51,15 @@ export function pageAddress(page: string, story: Story, flipped: ReadonlySet<str
   return `${page}${story === stories[0] ? "" : `?story=${story.id}`}${flipped.size ? `#${[...flipped].join(".")}` : ""}`;
 }
 
+/** Points the links at the top of the page to the same story, with the same changes. */
+export function carry(story: Story, flipped: ReadonlySet<string>): void {
+  const point = (id: string, href: string) => ((document.getElementById(id) as HTMLAnchorElement).href = href);
+  point("to-timeline", pageAddress("history.html", story, flipped));
+  point("to-map", pageAddress("butterfly.html", story, flipped));
+  // The group chats are only about real history.
+  point("to-chats", pageAddress("chat.html", stories[0]!, story === stories[0] ? flipped : new Set()));
+}
+
 export function storyMenu(current: Story): void {
   const select = document.getElementById("story") as HTMLSelectElement;
   select.replaceChildren(
