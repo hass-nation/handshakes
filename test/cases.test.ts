@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { Attempt, SLIPS, SLIP_COST, cases, remaining, seasons } from "../src/cases.ts";
 
-const episodes = [23, 23];
+const episodes = [23, 23, 24];
 
 test("every season has all its episodes, in order", () => {
   const all = episodes.flatMap((n, s) => Array.from({ length: n }, (_, i) => `${s + 1}x${String(i + 1).padStart(2, "0")}`));
