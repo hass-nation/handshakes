@@ -102,6 +102,7 @@ select#story:hover { border-color: var(--blush); }
 #track svg { display: block; width: 100%; overflow: visible; }
 #track path { fill: none; stroke: var(--line, var(--mist)); stroke-width: 3; stroke-linecap: round; }
 #track .before { opacity: 0.4; }
+#track .runner { display: none; }
 #track [data-to] { cursor: pointer; }
 #track .hit { fill: transparent; }
 #track .dot { fill: var(--line, var(--mist)); }
@@ -195,6 +196,8 @@ select#story:hover { border-color: var(--blush); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 @media (prefers-reduced-motion: no-preference) {
   #track .fresh { stroke-dasharray: 1; animation: grow 0.7s ease-out; }
+  #track .runner { display: inline; stroke: #fff; stroke-width: 5; stroke-dasharray: 0.03 1.2; animation: travel linear infinite; }
+  @keyframes travel { from { stroke-dashoffset: 0.03; } to { stroke-dashoffset: -1.03; } }
   .fresh > .branch { animation: unroll 0.5s ease-out; }
   @keyframes grow { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
   @keyframes unroll { from { clip-path: inset(-4px -4px 100%); } to { clip-path: inset(-4px); } }
