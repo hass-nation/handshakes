@@ -169,7 +169,7 @@ export const stories: readonly Story[] = [
     id: "lion-king",
     name: "The Lion King",
     title: "What if Scar had pulled him up?",
-    lead: "Six choices carry The Lion King from a cliff to a cub. Change them to uncover three more that the film never had, and ten different endings. This gives away everything, and yes, that scene is in it.",
+    lead: "Six choices carry The Lion King from a cliff to a cub. Change them to uncover three more that the film never had, and fourteen different endings. This gives away everything, and yes, that scene is in it.",
     unchanged: "This is the film as it was released.",
     original: "In the film: ",
     undo: "Put the film back",
