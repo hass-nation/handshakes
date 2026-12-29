@@ -18,6 +18,16 @@ Handshakes is a zoomable timeline of 14,061 people. Pick anyone and it finds the
 
 [`src/history.ts`](src/history.ts) knows no history. Each moment in [`src/stories/century.ts`](src/stories/century.ts) lists the facts it needs and the facts it creates, and the engine plays them forward. To find what caused a change, it looks for the smallest set of your decisions that would produce the same outcome alone.
 
+### Butterfly map
+
+[![A web of moments from 1914 to today, most of it lit up by one different turning in Sarajevo](docs/butterfly-map.jpg)](https://hass-nation.github.io/handshakes/butterfly.html#sarajevo)
+
+[The butterfly map](https://hass-nation.github.io/handshakes/butterfly.html) is a page of its own that shows the same history as a web, with 1914 in the middle and today at the edge. Change a decision and light runs along every thread that carries the change. If Franz Ferdinand's driver stays by the river, 47 other moments change.
+
+Nobody drew the threads. [`src/web.ts`](src/web.ts) finds them by matching the facts one moment creates with the facts a later one looks for. It then places each dot at the angle that keeps its threads short without crowding the others. The tests check that no moment ever changes without a lit thread reaching it, unless you changed it yourself.
+
+### Shows and films
+
 It works for fiction too, and spoils all of it:
 
 | Story | Choices | Hidden choices | Endings |
