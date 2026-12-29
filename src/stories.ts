@@ -4,6 +4,7 @@ import { breakingBad } from "./stories/breaking-bad.ts";
 import { century } from "./stories/century.ts";
 import { friends } from "./stories/friends.ts";
 import { harryPotter } from "./stories/harry-potter.ts";
+import { lionKing } from "./stories/lion-king.ts";
 import { mentalist } from "./stories/mentalist.ts";
 import { shrek } from "./stories/shrek.ts";
 import { starWars } from "./stories/star-wars.ts";
@@ -148,5 +149,16 @@ export const stories: readonly Story[] = [
     undo: "Put the film back",
     note: "The original events are from the film. Everything else is made up. The fan fiction credited above belongs to its author. This is a fan project with no connection to the makers of the film.",
     moments: shrek,
+  },
+  {
+    id: "lion-king",
+    name: "The Lion King",
+    title: "What if Scar had pulled him up?",
+    lead: "Six choices carry The Lion King from a cliff to a cub. Change them to uncover three more that the film never had, and ten different endings. This gives away everything, and yes, that scene is in it.",
+    unchanged: "This is the film as it was released.",
+    original: "In the film: ",
+    undo: "Put the film back",
+    note: "The original events are from the film. Everything else is made up. The fan fiction credited above belongs to its author. This is a fan project with no connection to the makers of the film.",
+    moments: lionKing,
   },
 ];

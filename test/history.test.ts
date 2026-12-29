@@ -8,6 +8,7 @@ import { breakingBad } from "../src/stories/breaking-bad.ts";
 import { century } from "../src/stories/century.ts";
 import { friends } from "../src/stories/friends.ts";
 import { harryPotter } from "../src/stories/harry-potter.ts";
+import { lionKing } from "../src/stories/lion-king.ts";
 import { mentalist } from "../src/stories/mentalist.ts";
 import { shrek } from "../src/stories/shrek.ts";
 import { starWars } from "../src/stories/star-wars.ts";
@@ -67,6 +68,7 @@ test("only the shows and films have moments that stay hidden until something cha
   assert.deepEqual(hidden(theOffice), ["roy", "film"]);
   assert.deepEqual(hidden(avengers), ["thor", "photo"]);
   assert.deepEqual(hidden(shrek), ["spa", "sunset"]);
+  assert.deepEqual(hidden(lionKing), ["job", "sarabi", "hammock"]);
   assert.deepEqual(hidden(friends), ["prom", "ban", "leave", "meddle", "party"]);
   assert.deepEqual(hidden(mentalist), ["clinic", "recruit", "suspect", "letter", "cult", "eyes", "house", "dark", "errand", "visit", "island"]);
 });
