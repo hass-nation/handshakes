@@ -1,6 +1,6 @@
-import { pick, picked, unfold } from "../src/history.ts";
+import { choices, pick, picked, unfold } from "../src/history.ts";
 import type { Decision, Moment, Outcome } from "../src/history.ts";
-import { momentsIn, stories } from "../src/stories.ts";
+import { momentsIn, stories, trunk } from "../src/stories.ts";
 import type { Section } from "../src/stories.ts";
 import { answers, because, flippedInAddress, h, pageAddress, storyMenu, wantedStory } from "./shared.ts";
 
@@ -18,7 +18,7 @@ let section = sections?.[0];
 const sectionNav = document.getElementById("sections")!;
 const next = document.getElementById("next")!;
 
-/** The curve where your timeline leaves the real one. */
+/** The curve where one timeline leaves another. */
 function branch(): SVGElement {
   const ns = "http://www.w3.org/2000/svg";
   const svg = document.createElementNS(ns, "svg");
@@ -45,13 +45,18 @@ function row(m: Moment, now: Outcome | null, forked: boolean): HTMLLIElement {
   const was = real.get(m.id);
   const changed = now !== was;
   const classes = ["moment", m.kind];
+  const from = m.kind === "decision" ? m.from : undefined;
+  if (from) classes.push("offshoot");
   if (forked) classes.push("forked");
   if (changed) classes.push("changed");
   if (now !== shown.get(m.id)) classes.push("fresh");
 
   const body = h("div", "yours");
   body.append(h("span", "year", m.when ?? String(m.year)));
-  if (m.kind === "decision" && now && !was) body.append(h("p", "secret", "A choice the original never had"));
+  if (from) {
+    const parent = decisions.find((d) => d.id === from.id)!;
+    body.append(h("p", "secret", `Only in the timeline where ${parent.who.replace(/^The /, "the ")} chose “${choices(parent)[from.index]!.label}”`));
+  } else if (m.kind === "decision" && now && !was) body.append(h("p", "secret", "A choice the original never had"));
   if (m.kind === "decision" && now) body.append(h("p", "question", h("b", "", m.who), ` ${m.question}`), buttons(m));
   body.append(h("h2", "", now?.title ?? (m.kind === "decision" ? `${m.who} never faces this choice` : "This never happens")));
   if (now) body.append(h("p", "", now.text));
@@ -61,12 +66,13 @@ function row(m: Moment, now: Outcome | null, forked: boolean): HTMLLIElement {
     body.append(h("p", "credit", "Inspired by ", link, `, fan fiction by ${m.credit.author}`));
   }
   // A decision you changed yourself needs no explanation. One that is new does.
-  if (changed && !(m.kind === "decision" && now && was)) {
+  if (changed && !from && !(m.kind === "decision" && now && was)) {
     body.append(h("p", "because", because(moments, flipped, m.id)));
   }
   const li = h("li", classes.join(" "));
   li.id = `moment-${m.id}`;
-  if (forked) li.append(h("div", "was", h("span", "sr", story.original), was?.title ?? "Never came up"));
+  if (from) li.append(branch());
+  else if (forked) li.append(h("div", "was", h("span", "sr", story.original), was?.title ?? "Never came up"));
   li.append(body);
   return li;
 }
@@ -101,7 +107,7 @@ function sectionLink(s: Section, ...children: (Node | string)[]): HTMLAnchorElem
 /** The eras on a small timeline of their own, showing how far your changes reach. */
 function renderSections(now: ReadonlyMap<string, Outcome | null>): void {
   if (!sections || !section) return;
-  const changes = (s: Section) => momentsIn(story, s).filter((m) => now.get(m.id) !== real.get(m.id)).length;
+  const changes = (s: Section) => trunk(momentsIn(story, s)).filter((m) => now.get(m.id) !== real.get(m.id)).length;
   sectionNav.hidden = false;
   sectionNav.replaceChildren(
     ...sections.map((s) => {
@@ -149,7 +155,7 @@ function render(): void {
   const events = moments.filter((m) => m.kind === "event" && (now.get(m.id) || real.get(m.id)));
   const different = events.filter((m) => now.get(m.id) !== real.get(m.id)).length;
   status.textContent = made
-    ? `You changed ${made} ${made === 1 ? "decision" : "decisions"}. ${different} of ${events.length} events turned out differently.${found ? ` You found ${found} of ${hidden.length} hidden choices.` : ""}`
+    ? `You changed ${made} ${made === 1 ? "decision" : "decisions"}. ${different} of ${events.length} events turned out differently.${found ? ` You opened ${found} of ${hidden.length} choices that ${story === stories[0] ? "never came up" : "the original never had"}.` : ""}`
     : story.unchanged;
   reset.hidden = !flipped.size;
   shown = now;

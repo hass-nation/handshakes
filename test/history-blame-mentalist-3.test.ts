@@ -1,5 +1,6 @@
 import { test } from "node:test";
-import { mentalist } from "../src/stories/mentalist.ts";
+import { stories } from "../src/stories.ts";
 import { blameAll } from "./blame-all.ts";
 
-test("The Mentalist: blame is always sufficient, and no part of it can be dropped, part 3 of 3", () => blameAll(mentalist, 2, 3));
+const { moments } = stories.find((s) => s.id === "mentalist")!;
+test("The Mentalist: blame is always sufficient, and no part of it can be dropped, part 3 of 4", () => blameAll(moments, 2, 4));

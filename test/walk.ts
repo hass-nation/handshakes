@@ -18,6 +18,15 @@ export function* walk(history: readonly Moment[], only?: ReadonlySet<string>, fr
   yield flipped;
 }
 
+/**
+ * The part of a history that can matter to one moment: nothing after it, and no
+ * decisions outside its influences. A test of its own checks that those have no effect.
+ */
+export function upTo(history: readonly Moment[], id: string, relevant: ReadonlySet<string>): Moment[] {
+  const end = history.findIndex((m) => m.id === id);
+  return history.slice(0, end + 1).filter((m) => m.id === id || m.kind === "event" || relevant.has(m.id));
+}
+
 /** Sets of decisions picked at random, the same ones on every run. */
 export function* samples(history: readonly Moment[], count: number): Generator<ReadonlySet<string>> {
   const decisions = history.filter((m) => m.kind === "decision");

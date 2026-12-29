@@ -1,3 +1,17 @@
+import { grow } from "./branches.ts";
+import { avengersBranches } from "./branches/avengers.ts";
+import { breakingBadBranches } from "./branches/breaking-bad.ts";
+import { centuryBranches } from "./branches/century.ts";
+import { friendsBranches } from "./branches/friends.ts";
+import { harryPotterBranches } from "./branches/harry-potter.ts";
+import { jurassicParkBranches } from "./branches/jurassic-park.ts";
+import { lionKingBranches } from "./branches/lion-king.ts";
+import { mentalistBranches } from "./branches/mentalist.ts";
+import { shrekBranches } from "./branches/shrek.ts";
+import { starWarsBranches } from "./branches/star-wars.ts";
+import { theOfficeBranches } from "./branches/the-office.ts";
+import { thronesBranches } from "./branches/thrones.ts";
+import { titanicBranches } from "./branches/titanic.ts";
 import type { Moment } from "./history.ts";
 import { avengers } from "./stories/avengers.ts";
 import { breakingBad } from "./stories/breaking-bad.ts";
@@ -42,7 +56,7 @@ export const stories: readonly Story[] = [
     id: "history",
     name: "Real history",
     title: "What if they had decided differently?",
-    lead: "Forty people and groups made choices that shaped the world since 1914. Change any of them, and everything that depended on it changes too, however many years later.",
+    lead: "Forty people and groups made choices that shaped the world since 1914. Change any of them, and everything that depended on it changes too, however many years later. Each new answer also opens a timeline of its own, with a choice that history never had.",
     unchanged: "This is history as it happened.",
     original: "What really happened: ",
     undo: "Put history back",
@@ -53,139 +67,139 @@ export const stories: readonly Story[] = [
       { id: "internet", name: "The internet age", from: 1990, years: "1992 to 2007" },
       { id: "our-times", name: "Our own times", from: 2008, years: "2008 to today" },
     ],
-    moments: century,
+    moments: grow(century, centuryBranches),
   },
   {
     id: "mentalist",
     name: "The Mentalist",
     title: "What if Patrick Jane had kept quiet?",
-    lead: "Fourteen choices carry The Mentalist from its first scene to its last. Change them to uncover ten more that the show never had, and twenty-six different endings. This gives away everything, including who Red John is.",
+    lead: "Fourteen choices carry The Mentalist from its first scene to its last. Every answer you change opens a timeline with choices of its own, 48 in all, and there are twenty-six different endings. This gives away everything, including who Red John is.",
     unchanged: "This is the show as it aired.",
     original: "In the show: ",
     undo: "Put the show back",
     note: "The original events are from the series. Everything else is made up, with a nod to the theories and what-ifs fans enjoy. The fan fiction credited above belongs to its authors, and some of it is for adults. This is a fan project with no connection to the makers of the show.",
-    moments: mentalist,
+    moments: grow(mentalist, mentalistBranches),
   },
   {
     id: "friends",
     name: "Friends",
     title: "What if Rachel had married Barry?",
-    lead: "Fourteen choices carry Friends from the wedding dress to the last cup of coffee. Change them to uncover five more that the show never had, and twenty different endings. This gives away how everything turns out.",
+    lead: "Fourteen choices carry Friends from the wedding dress to the last cup of coffee. Every answer you change opens a timeline with choices of its own, 30 in all, and there are twenty different endings. This gives away how everything turns out.",
     unchanged: "This is the show as it aired.",
     original: "In the show: ",
     undo: "Put the show back",
     note: "The original events are from the series. Everything else is made up. The fan fiction credited above belongs to its authors, and some of it is for adults. This is a fan project with no connection to the makers of the show.",
-    moments: friends,
+    moments: grow(friends, friendsBranches),
   },
   {
     id: "breaking-bad",
     name: "Breaking Bad",
     title: "What if Walter White had taken the job?",
-    lead: "Nine choices carry Breaking Bad from a diagnosis to a machine gun. Change them to uncover two more that the show never had, and seventeen different endings. This gives away everything, including who dies.",
+    lead: "Nine choices carry Breaking Bad from a diagnosis to a machine gun. Every answer you change opens a timeline with choices of its own, 22 in all, and there are seventeen different endings. This gives away everything, including who dies.",
     unchanged: "This is the show as it aired.",
     original: "In the show: ",
     undo: "Put the show back",
     note: "The original events are from the series. Everything else is made up. The fan fiction credited above belongs to its author. This is a fan project with no connection to the makers of the show.",
-    moments: breakingBad,
+    moments: grow(breakingBad, breakingBadBranches),
   },
   {
     id: "thrones",
     name: "Game of Thrones",
     title: "What if Ned Stark had stayed at home?",
-    lead: "Ten choices carry Game of Thrones from a tower window to an empty throne. Change them to uncover two more that the show never had, and seventeen different endings. This gives away everything, including who dies and who wins.",
+    lead: "Ten choices carry Game of Thrones from a tower window to an empty throne. Every answer you change opens a timeline with choices of its own, 23 in all, and there are seventeen different endings. This gives away everything, including who dies and who wins.",
     unchanged: "This is the show as it aired.",
     original: "In the show: ",
     undo: "Put the show back",
     note: "The original events are from the series. Everything else is made up. The fan fiction credited above belongs to its author. This is a fan project with no connection to the makers of the show.",
-    moments: thrones,
+    moments: grow(thrones, thronesBranches),
   },
   {
     id: "titanic",
     name: "Titanic",
     title: "What if there had been room for two?",
-    lead: "Eight choices carry Titanic from a game of cards to the bottom of the sea. Change them to uncover two more that the film never had, and thirteen different endings. This gives away everything, and not only that the ship sinks.",
+    lead: "Eight choices carry Titanic from a game of cards to the bottom of the sea. Every answer you change opens a timeline with choices of its own, 19 in all, and there are thirteen different endings. This gives away everything, and not only that the ship sinks.",
     unchanged: "This is the film as it was released.",
     original: "In the film: ",
     undo: "Put the film back",
     note: "The original events are from the film. Everything else is made up. The fan fiction credited above belongs to its author. This is a fan project with no connection to the makers of the film.",
-    moments: titanic,
+    moments: grow(titanic, titanicBranches),
   },
   {
     id: "star-wars",
     name: "Star Wars",
     title: "What if Anakin had let Windu win?",
-    lead: "Ten choices carry the Star Wars films from a boy on a desert planet to the end of the Empire. Change them to uncover two more that the films never had, and sixteen different endings. This gives away everything, including who is whose father.",
+    lead: "Ten choices carry the Star Wars films from a boy on a desert planet to the end of the Empire. Every answer you change opens a timeline with choices of its own, 23 in all, and there are sixteen different endings. This gives away everything, including who is whose father.",
     unchanged: "These are the films as they were released.",
     original: "In the films: ",
     undo: "Put the films back",
     note: "The original events are from the films. Everything else is made up. The fan fiction credited above belongs to its author. This is a fan project with no connection to the makers of the films.",
-    moments: starWars,
+    moments: grow(starWars, starWarsBranches),
   },
   {
     id: "harry-potter",
     name: "Harry Potter",
     title: "What if the hat had said Slytherin?",
-    lead: "Nine choices carry Harry Potter from a talking hat to a railway platform. Change them to uncover one more that the books never had, and fifteen different endings. This gives away everything, including who dies and who only looks dead.",
+    lead: "Nine choices carry Harry Potter from a talking hat to a railway platform. Every answer you change opens a timeline with choices of its own, 20 in all, and there are fifteen different endings. This gives away everything, including who dies and who only looks dead.",
     unchanged: "This is the story as it was written.",
     original: "In the books: ",
     undo: "Put the books back",
     note: "The original events are from the books. Everything else is made up. The fan fiction credited above belongs to its author. This is a fan project with no connection to the makers of the books.",
-    moments: harryPotter,
+    moments: grow(harryPotter, harryPotterBranches),
   },
   {
     id: "the-office",
     name: "The Office",
     title: "What if Jim had stayed in Scranton?",
-    lead: "Eight choices carry The Office from a casino night to a wedding. Change them to uncover two more that the show never had, and sixteen different endings. This gives away who ends up together, and who comes back.",
+    lead: "Eight choices carry The Office from a casino night to a wedding. Every answer you change opens a timeline with choices of its own, 20 in all, and there are sixteen different endings. This gives away who ends up together, and who comes back.",
     unchanged: "This is the show as it aired.",
     original: "In the show: ",
     undo: "Put the show back",
     note: "The original events are from the series. Everything else is made up. The fan fiction credited above belongs to its author, and one version of it is for adults. This is a fan project with no connection to the makers of the show.",
-    moments: theOffice,
+    moments: grow(theOffice, theOfficeBranches),
   },
   {
     id: "avengers",
     name: "Avengers",
     title: "What if Thor had gone for the head?",
-    lead: "Eight choices carry Infinity War and Endgame from a stolen glove to a dance. Change them to uncover two more that the films never had, and sixteen different endings. This gives away everything, including who does not come home.",
+    lead: "Eight choices carry Infinity War and Endgame from a stolen glove to a dance. Every answer you change opens a timeline with choices of its own, 20 in all, and there are sixteen different endings. This gives away everything, including who does not come home.",
     unchanged: "These are the films as they were released.",
     original: "In the films: ",
     undo: "Put the films back",
     note: "The original events are from the films. Everything else is made up. The fan fiction credited above belongs to its author. This is a fan project with no connection to the makers of the films.",
-    moments: avengers,
+    moments: grow(avengers, avengersBranches),
   },
   {
     id: "shrek",
     name: "Shrek",
     title: "What if Shrek had knocked on the door?",
-    lead: "Six choices carry Shrek from a noisy donkey to a wedding. Change them to uncover two more that the film never had, and thirteen different endings. This gives away the ending, and what happens to Lord Farquaad.",
+    lead: "Six choices carry Shrek from a noisy donkey to a wedding. Every answer you change opens a timeline with choices of its own, 16 in all, and there are thirteen different endings. This gives away the ending, and what happens to Lord Farquaad.",
     unchanged: "This is the film as it was released.",
     original: "In the film: ",
     undo: "Put the film back",
     note: "The original events are from the film. Everything else is made up. The fan fiction credited above belongs to its author. This is a fan project with no connection to the makers of the film.",
-    moments: shrek,
+    moments: grow(shrek, shrekBranches),
   },
   {
     id: "lion-king",
     name: "The Lion King",
     title: "What if Scar had pulled him up?",
-    lead: "Six choices carry The Lion King from a cliff to a cub. Change them to uncover three more that the film never had, and fourteen different endings. This gives away everything, and yes, that scene is in it.",
+    lead: "Six choices carry The Lion King from a cliff to a cub. Every answer you change opens a timeline with choices of its own, 17 in all, and there are fourteen different endings. This gives away everything, and yes, that scene is in it.",
     unchanged: "This is the film as it was released.",
     original: "In the film: ",
     undo: "Put the film back",
     note: "The original events are from the film. Everything else is made up. The fan fiction credited above belongs to its author. This is a fan project with no connection to the makers of the film.",
-    moments: lionKing,
+    moments: grow(lionKing, lionKingBranches),
   },
   {
     id: "jurassic-park",
     name: "Jurassic Park",
     title: "What if they had paid the computer man?",
-    lead: "Seven choices carry Jurassic Park from a helicopter to a helicopter. Change them to uncover two more that the film never had, and twelve different endings. This gives away who gets eaten.",
+    lead: "Seven choices carry Jurassic Park from a helicopter to a helicopter. Every answer you change opens a timeline with choices of its own, 19 in all, and there are twelve different endings. This gives away who gets eaten.",
     unchanged: "This is the film as it was released.",
     original: "In the film: ",
     undo: "Put the film back",
     note: "The original events are from the film. Everything else is made up. The fan fiction credited above belongs to its author. This is a fan project with no connection to the makers of the film.",
-    moments: jurassicPark,
+    moments: grow(jurassicPark, jurassicParkBranches),
   },
 ];
 
@@ -195,3 +209,6 @@ export function momentsIn(story: Story, section?: Section): readonly Moment[] {
   const next = story.sections![story.sections!.indexOf(section) + 1];
   return story.moments.filter((m) => m.year >= section.from && (!next || m.year < next.from));
 }
+
+/** A story without the choices that only exist in a timeline that a changed answer opened. */
+export const trunk = (moments: readonly Moment[]): Moment[] => moments.filter((m) => m.kind === "event" || !m.from);
