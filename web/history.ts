@@ -85,7 +85,7 @@ function row(m: Moment, now: Outcome | null, forked: boolean): HTMLLIElement {
     const others = new Set([...flipped].filter((id) => id !== m.id));
     const causes = blame(moments, others, m.id).map((id) => {
       const d = choice(id);
-      return `${d.who.replace(/^The /, "the ")} chose “${d.other.label}” ${d.when ? `(${d.when.toLowerCase()})` : `in ${d.year}`}`;
+      return `${d.who.replace(/^The /, "the ")} chose “${d.other.label}” ${d.when ? `(${d.when.replace(/^(Season|Series|Before|The|In)\b/, (word) => word.toLowerCase())})` : `in ${d.year}`}`;
     });
     body.append(h("p", "because", `Because ${and(causes)}.`));
   }

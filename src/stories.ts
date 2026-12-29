@@ -1,6 +1,11 @@
 import type { Moment } from "./history.ts";
+import { breakingBad } from "./stories/breaking-bad.ts";
 import { century } from "./stories/century.ts";
+import { friends } from "./stories/friends.ts";
 import { mentalist } from "./stories/mentalist.ts";
+import { starWars } from "./stories/star-wars.ts";
+import { thrones } from "./stories/thrones.ts";
+import { titanic } from "./stories/titanic.ts";
 
 export interface Story {
   readonly id: string;
@@ -40,5 +45,60 @@ export const stories: readonly Story[] = [
     undo: "Put the show back",
     note: "The original events are from the series. Everything else is made up, with a nod to the theories and what-ifs fans enjoy. The fan fiction credited above belongs to its authors, and some of it is for adults. This is a fan project with no connection to the makers of the show.",
     moments: mentalist,
+  },
+  {
+    id: "friends",
+    name: "Friends",
+    title: "What if Rachel had married Barry?",
+    lead: "Fourteen choices carry Friends from the wedding dress to the last cup of coffee. Change them to uncover five more that the show never had, and sixteen different endings. This gives away how everything turns out.",
+    unchanged: "This is the show as it aired.",
+    original: "In the show: ",
+    undo: "Put the show back",
+    note: "The original events are from the series. Everything else is made up. The fan fiction credited above belongs to its authors, and some of it is for adults. This is a fan project with no connection to the makers of the show.",
+    moments: friends,
+  },
+  {
+    id: "breaking-bad",
+    name: "Breaking Bad",
+    title: "What if Walter White had taken the job?",
+    lead: "Nine choices carry Breaking Bad from a diagnosis to a machine gun. Change them to uncover two more that the show never had, and twelve different endings. This gives away everything, including who dies.",
+    unchanged: "This is the show as it aired.",
+    original: "In the show: ",
+    undo: "Put the show back",
+    note: "The original events are from the series. Everything else is made up. The fan fiction credited above belongs to its author. This is a fan project with no connection to the makers of the show.",
+    moments: breakingBad,
+  },
+  {
+    id: "thrones",
+    name: "Game of Thrones",
+    title: "What if Ned Stark had stayed at home?",
+    lead: "Ten choices carry Game of Thrones from a tower window to an empty throne. Change them to uncover two more that the show never had, and twelve different endings. This gives away everything, including who dies and who wins.",
+    unchanged: "This is the show as it aired.",
+    original: "In the show: ",
+    undo: "Put the show back",
+    note: "The original events are from the series. Everything else is made up. The fan fiction credited above belongs to its author. This is a fan project with no connection to the makers of the show.",
+    moments: thrones,
+  },
+  {
+    id: "titanic",
+    name: "Titanic",
+    title: "What if there had been room for two?",
+    lead: "Eight choices carry Titanic from a game of cards to the bottom of the sea. Change them to uncover two more that the film never had, and eleven different endings. This gives away everything, and not only that the ship sinks.",
+    unchanged: "This is the film as it was released.",
+    original: "In the film: ",
+    undo: "Put the film back",
+    note: "The original events are from the film. Everything else is made up. The fan fiction credited above belongs to its author. This is a fan project with no connection to the makers of the film.",
+    moments: titanic,
+  },
+  {
+    id: "star-wars",
+    name: "Star Wars",
+    title: "What if Anakin had let Windu win?",
+    lead: "Ten choices carry the Star Wars films from a boy on a desert planet to the end of the Empire. Change them to uncover two more that the films never had, and twelve different endings. This gives away everything, including who is whose father.",
+    unchanged: "These are the films as they were released.",
+    original: "In the films: ",
+    undo: "Put the films back",
+    note: "The original events are from the films. Everything else is made up. The fan fiction credited above belongs to its author. This is a fan project with no connection to the makers of the films.",
+    moments: starWars,
   },
 ];
