@@ -136,7 +136,7 @@ export const stories: readonly Story[] = [
     id: "the-office",
     name: "The Office",
     title: "What if Jim had stayed in Scranton?",
-    lead: "Eight choices carry The Office from a casino night to a wedding. Change them to uncover two more that the show never had, and twelve different endings. This gives away who ends up together, and who comes back.",
+    lead: "Eight choices carry The Office from a casino night to a wedding. Change them to uncover two more that the show never had, and sixteen different endings. This gives away who ends up together, and who comes back.",
     unchanged: "This is the show as it aired.",
     original: "In the show: ",
     undo: "Put the show back",
