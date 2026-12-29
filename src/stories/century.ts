@@ -1,8 +1,8 @@
-import type { Moment } from "./history.ts";
+import type { Moment } from "../history.ts";
 
 // The first outcome of every moment is what really happened. The rest are
 // guesses: plausible ones, but guesses.
-export const moments: readonly Moment[] = [
+export const century: readonly Moment[] = [
   {
     kind: "decision", id: "sarajevo", year: 1914, who: "Franz Ferdinand's driver",
     question: "The route has changed, but nobody told the driver. Where does he go?",
@@ -396,7 +396,7 @@ export const moments: readonly Moment[] = [
     ],
   },
   {
-    kind: "event", id: "today", year: 2026,
+    kind: "event", id: "today", year: 2026, when: "Today",
     outcomes: [
       { if: ["web"], unless: ["ashes"], title: "You are reading this page", text: "A stranger made it, and it cost you nothing to open." },
       { if: ["ashes"], title: "Nobody is reading this", text: "Undo something." },

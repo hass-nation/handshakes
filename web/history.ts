@@ -1,6 +1,10 @@
 import { blame, unfold } from "../src/history.ts";
 import type { Decision, Moment, Outcome } from "../src/history.ts";
-import { moments } from "../src/moments.ts";
+import { stories } from "../src/stories.ts";
+
+const wanted = new URLSearchParams(location.search).get("story");
+const story = stories.find((s) => s.id === wanted) ?? stories[0]!;
+const { moments } = story;
 
 const list = document.getElementById("moments")!;
 const status = document.querySelector<HTMLElement>("#summary p")!;
@@ -65,20 +69,20 @@ function row(m: Moment, now: Outcome | null, forked: boolean): HTMLLIElement {
   if (now !== shown.get(m.id)) classes.push("fresh");
 
   const body = h("div", "yours");
-  body.append(h("span", "year", m.id === "today" ? "Today" : String(m.year)));
+  body.append(h("span", "year", m.when ?? String(m.year)));
   if (m.kind === "decision" && now) body.append(h("p", "question", h("b", "", m.who), ` ${m.question}`), buttons(m));
   body.append(h("h2", "", now?.title ?? (m.kind === "decision" ? `${m.who} never faces this choice` : "This never happens")));
   if (now) body.append(h("p", "", now.text));
   if (changed && !(m.kind === "decision" && now)) {
     const causes = blame(moments, flipped, m.id).map((id) => {
       const d = choice(id);
-      return `${d.who.replace(/^The /, "the ")} chose “${d.other.label}” in ${d.year}`;
+      return `${d.who.replace(/^The /, "the ")} chose “${d.other.label}” ${d.when ? `(${d.when.toLowerCase()})` : `in ${d.year}`}`;
     });
     body.append(h("p", "because", `Because ${and(causes)}.`));
   }
   const li = h("li", classes.join(" "));
   li.id = `moment-${m.id}`;
-  if (forked) li.append(h("div", "was", h("span", "sr", "What really happened: "), was.title));
+  if (forked) li.append(h("div", "was", h("span", "sr", story.original), was.title));
   li.append(body);
   return li;
 }
@@ -107,7 +111,7 @@ function render(): void {
   const different = events.filter((m) => now.get(m.id) !== real.get(m.id)).length;
   status.textContent = made
     ? `You changed ${made} ${made === 1 ? "decision" : "decisions"}. ${different} of ${events.length} events turned out differently.`
-    : "This is history as it happened.";
+    : story.unchanged;
   reset.hidden = !flipped.size;
   shown = now;
   history.replaceState(null, "", flipped.size ? `#${[...flipped].join(".")}` : location.pathname + location.search);
@@ -124,8 +128,25 @@ reset.onclick = () => {
   render();
   document.getElementById(`${decisions[0]!.id}-other`)?.focus({ preventScroll: true });
 };
-document.getElementById("recent")!.onclick = () => {
-  const first = moments.find((m) => m.year >= 1990)!;
+
+document.title = story === stories[0] ? document.title : `${story.name}: ${story.title}`;
+document.querySelector("h1")!.textContent = story.title;
+document.querySelector(".lead")!.textContent = story.lead;
+document.getElementById("note")!.textContent = story.note;
+reset.textContent = story.undo;
+document.getElementById("stories")!.replaceChildren(
+  ...stories.map((s) => {
+    const a = h("a", "", s.name);
+    a.href = s === stories[0] ? "history.html" : `history.html?story=${s.id}`;
+    if (s === story) a.setAttribute("aria-current", "page");
+    return a;
+  }),
+);
+const jump = document.getElementById("jump") as HTMLButtonElement;
+jump.hidden = !story.jump;
+jump.textContent = story.jump?.label ?? "";
+jump.onclick = () => {
+  const first = moments.find((m) => m.year >= story.jump!.year)!;
   document.getElementById(`moment-${first.id}`)!.scrollIntoView({
     behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
   });

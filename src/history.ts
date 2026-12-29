@@ -15,6 +15,8 @@ export interface Decision {
   readonly kind: "decision";
   readonly id: string;
   readonly year: number;
+  /** Shown instead of the year, such as "Season 1 finale". */
+  readonly when?: string;
   readonly who: string;
   readonly question: string;
   /** Without these facts the decision never comes up. */
@@ -29,6 +31,8 @@ export interface Event {
   readonly kind: "event";
   readonly id: string;
   readonly year: number;
+  /** Shown instead of the year, such as "Season 1 finale". */
+  readonly when?: string;
   /** The first whose conditions hold is what happens. The first of all is what really did. */
   readonly outcomes: readonly (Outcome & { readonly if?: readonly string[]; readonly unless?: readonly string[] })[];
 }
