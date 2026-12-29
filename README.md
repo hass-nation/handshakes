@@ -10,6 +10,16 @@ If you were born in 2000, the answer is 31. Shakespeare is only 6.
 
 Handshakes is a zoomable timeline of 14,061 people. Pick anyone and it finds the shortest chain of overlapping lifetimes between the two of you, where each person was old enough to have met the one before. Zoom in and more people appear. If you doubt someone in the chain, skip them and it finds another route.
 
+## Change history
+
+[![A timeline splitting in two after a milder Treaty of Versailles](docs/change-history.jpg)](https://hass-nation.github.io/handshakes/history.html)
+
+[The second section](https://hass-nation.github.io/handshakes/history.html) has nine real decisions, from a wrong turning in Sarajevo to CERN giving away the web. Change one and your timeline splits from the real one. Later events rewrite themselves, some decisions never come up, and each change names the choice that caused it.
+
+[`src/history.ts`](src/history.ts) knows no history. Each moment in [`src/moments.ts`](src/moments.ts) lists the facts it needs and the facts it creates, and the engine plays them forward. To find what caused a change, it looks for the smallest set of your decisions that would produce the same outcome alone.
+
+The decisions are real, but the consequences are guesses, and heavily simplified ones.
+
 ## How it works
 
 **One pass finds the chain to everyone.** Two people can be linked if the younger was at least 10 when the elder died. Checking every pair would mean about 100 million comparisons. Instead, [`src/chain.ts`](src/chain.ts) goes through people from youngest to oldest and asks one question of each: of everyone born early enough to have met them, who has the shortest chain so far? That is a prefix minimum over birth years, which a [Fenwick tree](https://en.wikipedia.org/wiki/Fenwick_tree) answers in O(log n). All 14,000 chains take about 10 ms. Among equally short chains, it picks the better-known people.
@@ -35,6 +45,8 @@ Handshakes is a zoomable timeline of 14,061 people. Pick anyone and it finds the
 ## Tests
 
 The fast search is checked against plain breadth-first search for every person, with three different birth years and ages. That caught a real bug: people born in the same year were handled in an arbitrary order, which made one person unreachable.
+
+Nine decisions make 512 possible histories, so the tests play all of them. They check that every outcome can be reached, and that every stated cause is both enough and necessary.
 
 ## Run it
 
