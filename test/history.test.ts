@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { blame, choices, endings, unfold } from "../src/history.ts";
-import type { Moment } from "../src/history.ts";
+import { answer, blame, choices, endings, picked, unfold } from "../src/history.ts";
+import type { Decision, Moment } from "../src/history.ts";
 import { momentsIn, stories } from "../src/stories.ts";
 import { avengers } from "../src/stories/avengers.ts";
 import { breakingBad } from "../src/stories/breaking-bad.ts";
@@ -16,6 +16,7 @@ import { starWars } from "../src/stories/star-wars.ts";
 import { theOffice } from "../src/stories/the-office.ts";
 import { thrones } from "../src/stories/thrones.ts";
 import { titanic } from "../src/stories/titanic.ts";
+import { samples } from "./walk.ts";
 
 const title = (story: readonly Moment[], flipped: string[], id: string) => unfold(story, new Set(flipped)).get(id)?.title;
 
@@ -119,13 +120,15 @@ test("without London, Rachel can still bring Monica and Chandler together", () =
 test("the introductions count choices and endings correctly", () => {
   const small = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(" ");
   const words = [...small, "twenty", ...small.slice(1, 10).map((n) => `twenty-${n}`)];
+  for (const n of [30, 40]) words.push(...["", ...small.slice(1, 10)].map((x) => `${{ 30: "thirty", 40: "forty" }[n]}${x ? `-${x}` : ""}`));
   for (const { lead, moments } of stories.filter((s) => s.id !== "history")) {
     const original = unfold(moments, new Set());
     const decisions = moments.filter((m) => m.kind === "decision");
     const hidden = decisions.filter((m) => !original.get(m.id)).length;
     const last = moments.at(-1)!;
     assert.ok(last.kind === "event");
-    for (const n of [decisions.length - hidden, hidden, last.outcomes.length]) assert.ok(words[n] && lead.toLowerCase().includes(` ${words[n]} `) || lead.startsWith(`${words[n]?.[0]?.toUpperCase()}${words[n]?.slice(1)} `), `${n}: ${lead}`);
+    assert.ok(lead.includes(` ${hidden} in all`), `${hidden}: ${lead}`);
+    for (const n of [decisions.length - hidden, last.outcomes.length]) assert.ok(words[n] && lead.toLowerCase().includes(` ${words[n]} `) || lead.startsWith(`${words[n]?.[0]?.toUpperCase()}${words[n]?.slice(1)} `), `${n}: ${lead}`);
   }
 });
 
@@ -196,4 +199,50 @@ test("a third choice in a show or film can lead somewhere new", () => {
   assert.equal(title(starWars, ["swamp~2"], "strike"), undefined);
   assert.equal(title(theOffice, ["newyork~2"], "ryan"), "Dwight gets the big job");
   assert.equal(title(jurassicPark, ["reboot~2"], "ending"), "There is a statue of a hamster at the gate");
+});
+
+test("every changed answer opens a timeline with a choice that the original never had", () => {
+  for (const { name, moments } of stories) {
+    const real = unfold(moments, new Set());
+    const decisions = moments.filter((m) => m.kind === "decision");
+    for (const d of decisions) {
+      if (d.from) continue;
+      choices(d).forEach((_, i) => {
+        if (!i) return;
+        const key = answer(d.id, i);
+        const branch = decisions.find((x) => x.from?.id === d.id && x.from.index === i);
+        const now = unfold(moments, new Set([key]));
+        assert.ok(branch || decisions.some((x) => x !== d && !real.get(x.id) && now.get(x.id)), `${name}: ${key}`);
+      });
+    }
+  }
+});
+
+test("a branch comes up only in the timeline it belongs to, straight after the choice that opened it", () => {
+  for (const { name, moments } of stories) {
+    for (const flipped of samples(moments, 2000)) {
+      const now = unfold(moments, flipped);
+      for (const m of moments) {
+        if (m.kind !== "decision" || !m.from) continue;
+        const parent = moments.find((x): x is Decision => x.id === m.from!.id)!;
+        const open = !!now.get(parent.id) && picked(parent, flipped) === m.from.index;
+        if (!!now.get(m.id) !== open) assert.fail(`${name}: ${m.id}`);
+      }
+    }
+    moments.forEach((m, i) => {
+      if (m.kind !== "decision" || !m.from) return;
+      const before = moments[i - 1]!;
+      assert.ok(before.id === m.from.id || (before.kind === "decision" && before.from), `${name}: ${m.id}`);
+    });
+  }
+});
+
+test("a choice inside a branch can change the rest of the story", () => {
+  const grown = (id: string) => stories.find((s) => s.id === id)!.moments;
+  assert.equal(title(grown("shrek"), ["donkey"], "ending"), "Shrek is lost");
+  assert.equal(title(grown("shrek"), ["donkey", "donkey-then-1"], "ending"), "Shrek and Fiona live happily ever after");
+  assert.equal(title(grown("star-wars"), ["han", "han-then-1"], "ending"), title(grown("star-wars"), [], "ending"));
+  assert.equal(title(grown("history"), ["sarajevo"], "war1"), "The summer stays quiet");
+  assert.equal(title(grown("history"), ["sarajevo", "sarajevo-then-1"], "war1"), "The First World War begins");
+  assert.deepEqual(blame(grown("shrek"), new Set(["windmill", "donkey", "donkey-then-1"]), "swamp"), []);
 });

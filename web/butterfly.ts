@@ -1,12 +1,14 @@
 import { pick, picked, unfold } from "../src/history.ts";
 import type { Decision, Moment, Outcome } from "../src/history.ts";
-import { stories } from "../src/stories.ts";
+import { stories, trunk } from "../src/stories.ts";
 import { RADIUS, lit, name, reach, spin, strands } from "../src/web.ts";
 import { answers, because, flippedInAddress, h, pageAddress, wantedStory } from "./shared.ts";
 
 const story = wantedStory();
-const { moments } = story;
-const real = unfold(moments, new Set());
+// The map shows the main story. The choices that an answer opens are on the timeline.
+const everything = story.moments;
+const moments = trunk(everything);
+const real = unfold(everything, new Set());
 const all = strands(moments);
 const spots = spin(moments, all);
 const place = new Map(moments.map((m, i) => [m.id, i]));
@@ -14,7 +16,7 @@ const isHistory = story === stories[0];
 
 const svg = document.querySelector<SVGSVGElement>("#web")!;
 const detail = document.getElementById("detail")!;
-let flipped = flippedInAddress(moments);
+let flipped = flippedInAddress(everything);
 let selected: string | null = null;
 
 function draw<K extends keyof SVGElementTagNameMap>(tag: K, attributes: Record<string, string | number>, ...children: (Node | string)[]): SVGElementTagNameMap[K] {
@@ -70,7 +72,7 @@ for (const m of moments) {
   const dot = dots.get(m.id)!;
   const show = () => {
     const { x, y } = spots.get(m.id)!;
-    const words = `${when(m)}: ${title(m, unfold(moments, flipped).get(m.id) ?? null)}`;
+    const words = `${when(m)}: ${title(m, unfold(everything, flipped).get(m.id) ?? null)}`;
     tip.textContent = words;
     // Keep the whole label inside the picture.
     const half = tip.getComputedTextLength() / 2;
@@ -89,6 +91,13 @@ function title(m: Moment, now: Outcome | null): string {
 function select(id: string | null): void {
   selected = id;
   render();
+}
+
+/** A link to the timeline, at the choice that this answer opened. */
+function opens(d: Decision): HTMLAnchorElement {
+  const link = h("a", "", "This opens a timeline with a choice of its own");
+  link.href = pageAddress("history.html", story, flipped);
+  return link;
 }
 
 const altered = (m: Moment) => m.kind === "decision" && picked(m, flipped) > 0;
@@ -132,6 +141,7 @@ function describe(now: ReturnType<typeof unfold>, changed: number): void {
         h("div", "options", ...answers(m, flipped, (index) => choose(m, index))),
         h("h2", "", outcome.title),
         h("p", "", outcome.text),
+        ...(altered(m) ? [h("p", "opened", opens(m))] : []),
         h("p", "reach", n ? `Changing your answer can change ${count(n, "other moment")}.` : "Nothing else here depends on it."),
       );
     } else {
@@ -140,7 +150,7 @@ function describe(now: ReturnType<typeof unfold>, changed: number): void {
     }
     if (outcome !== was) {
       if (was && !altered(m)) body.push(h("p", "reach", `${story.original}${was.title}.`));
-      if (!(m.kind === "decision" && outcome && was)) body.push(h("p", "because", because(moments, flipped, m.id)));
+      if (!(m.kind === "decision" && outcome && was)) body.push(h("p", "because", because(everything, flipped, m.id)));
     }
     detail.replaceChildren(h("div", outcome !== was ? "card changed" : "card", ...body), summary);
   }
@@ -165,7 +175,7 @@ function crossOut(): void {
 }
 
 function render(): void {
-  const now = unfold(moments, flipped);
+  const now = unfold(everything, flipped);
   const live = lit(all, real, now);
   // A choice that the original never had appears when something brings it up.
   const visible = (id: string) => !!(now.get(id) || real.get(id));
@@ -210,7 +220,7 @@ picker.onchange = () => location.assign(pageAddress("butterfly.html", stories.fi
 // Coming back with the Back button can leave the picker on the story you left for.
 addEventListener("pageshow", () => (picker.value = story.id));
 addEventListener("hashchange", () => {
-  flipped = flippedInAddress(moments);
+  flipped = flippedInAddress(everything);
   render();
 });
 render();

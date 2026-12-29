@@ -4,6 +4,7 @@
   --chalk: #eef5f0;
   --mist: #a9c7bf;
   --blush: #ffb3a1;
+  --straw: #ffe08a;
   --serif: "Alegreya", Georgia, serif;
 }
 *, ::before, ::after { box-sizing: border-box; }
@@ -113,7 +114,15 @@ nav a[aria-current] { color: var(--chalk); border-color: var(--blush); }
 .fork .was { top: 6.75rem; }
 .fork::after { top: 4.4rem; }
 .branch { position: absolute; left: 0; top: 0; width: calc(var(--shift) + 4px); height: 4.5rem; overflow: visible; }
+/* A choice from a timeline that branched off yours. */
+.offshoot { padding-top: 4rem; padding-left: calc(var(--shift) + 4.4rem); }
+.offshoot .branch { left: calc(var(--shift) + 2px); width: 2.4rem; height: 4rem; }
+.offshoot .yours::after { content: ""; position: absolute; left: -2rem; top: -0.4rem; bottom: 0; width: 4px; background: var(--straw); }
+.offshoot.decision .yours::before { z-index: 1; border-color: var(--straw); }
+.offshoot .secret, .offshoot.changed h2 { color: var(--straw); }
+.offshoot .options button[aria-pressed="true"] { background: var(--straw); border-color: var(--straw); }
 .branch path { fill: none; stroke: var(--blush); stroke-width: 4; vector-effect: non-scaling-stroke; }
+.offshoot .branch path { stroke: var(--straw); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 @media (prefers-reduced-motion: no-preference) {
   .fresh .yours { animation: rewrite 0.7s ease-out; }
@@ -125,6 +134,9 @@ nav a[aria-current] { color: var(--chalk); border-color: var(--blush); }
   .forked { padding-left: calc(var(--shift) + 1.3rem); }
   .forked .yours::before { left: calc(-1.3rem - 5px); }
   .forked.decision .yours::before { left: calc(-1.3rem - 7px); }
+  .offshoot { padding-left: calc(var(--shift) + 2.2rem); }
+  .offshoot .branch { width: 0.9rem; }
+  .offshoot .yours::after { left: -1.3rem; }
 }
 
 /* Butterfly map. Time runs outwards, and light runs along the threads. */

@@ -1,11 +1,12 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { asks, influences, unfold } from "../src/history.ts";
-import { stories } from "../src/stories.ts";
+import { stories, trunk } from "../src/stories.ts";
 import { RADIUS, boxOf, lit, name as nameDots, reach, spin, strands } from "../src/web.ts";
 import { samples } from "./walk.ts";
 
-for (const { name, moments } of stories) {
+for (const { name, moments: everything } of stories) {
+  const moments = trunk(everything);
   const all = strands(moments);
 
   test(`${name}: every change is reached by light, and light only leads to changes`, () => {
@@ -40,7 +41,8 @@ for (const { name, moments } of stories) {
 }
 
 test("names never cover a dot or each other", () => {
-  for (const { moments } of stories) {
+  for (const { moments: everything } of stories) {
+    const moments = trunk(everything);
     const spots = spin(moments, strands(moments));
     const real = unfold(moments, new Set());
     for (const flipped of samples(moments, 100)) {
@@ -57,7 +59,7 @@ test("names never cover a dot or each other", () => {
 });
 
 test("one turning in Sarajevo reaches further than one bus seat in Montgomery", () => {
-  const { moments } = stories[0]!;
+  const moments = trunk(stories[0]!.moments);
   assert.equal(reach(moments, new Set(), "parks"), 1);
   assert.ok(reach(moments, new Set(), "sarajevo") > 30);
   assert.equal(reach(moments, new Set(["sarajevo"]), "sarajevo"), reach(moments, new Set(), "sarajevo"));

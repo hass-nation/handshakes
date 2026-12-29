@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { asks, unfold } from "../src/history.ts";
-import { stories } from "../src/stories.ts";
+import { stories, trunk } from "../src/stories.ts";
 import { samples } from "./walk.ts";
 
 // This is what lets the other tests skip decisions that never come up.

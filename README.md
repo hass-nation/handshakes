@@ -16,6 +16,8 @@ Handshakes is a zoomable timeline of 14,061 people. Pick anyone and it finds the
 
 [The second section](https://hass-nation.github.io/handshakes/history.html) has 40 real decisions, from a wrong turning in Sarajevo to the scientist who shared the Covid genome, with three choices for each. Change one and your timeline splits from the real one. Later events rewrite themselves, some decisions never come up, and each change names the choice that caused it. It is divided into four eras, and a small timeline at the top shows how far your changes have spread.
 
+Every changed answer also opens a timeline of its own, with a choice that exists nowhere else. Leave Lenin in Zurich, and you decide what he does there. Some of those choices lead back to the history that you left, and some never do. There are 322 of them, in [`src/branches`](src/branches).
+
 [`src/history.ts`](src/history.ts) knows no history. Each moment in [`src/stories/century.ts`](src/stories/century.ts) lists the facts it needs and the facts it creates, and the engine plays them forward. To find what caused a change, it looks for the smallest set of your decisions that would produce the same outcome alone.
 
 ### Butterfly map
@@ -56,20 +58,20 @@ It works for fiction too, and spoils all of it:
 
 | Story | Choices | Hidden choices | Endings |
 | --- | --- | --- | --- |
-| [The Mentalist](https://hass-nation.github.io/handshakes/history.html?story=mentalist) | 14 | 10 | 26 |
-| [Friends](https://hass-nation.github.io/handshakes/history.html?story=friends) | 14 | 5 | 20 |
-| [Breaking Bad](https://hass-nation.github.io/handshakes/history.html?story=breaking-bad) | 9 | 2 | 17 |
-| [Game of Thrones](https://hass-nation.github.io/handshakes/history.html?story=thrones) | 10 | 2 | 17 |
-| [Titanic](https://hass-nation.github.io/handshakes/history.html?story=titanic) | 8 | 2 | 13 |
-| [Star Wars](https://hass-nation.github.io/handshakes/history.html?story=star-wars) | 10 | 2 | 16 |
-| [Harry Potter](https://hass-nation.github.io/handshakes/history.html?story=harry-potter) | 9 | 1 | 15 |
-| [The Office](https://hass-nation.github.io/handshakes/history.html?story=the-office) | 8 | 2 | 16 |
-| [Avengers](https://hass-nation.github.io/handshakes/history.html?story=avengers) | 8 | 2 | 16 |
-| [Shrek](https://hass-nation.github.io/handshakes/history.html?story=shrek) | 6 | 2 | 13 |
-| [The Lion King](https://hass-nation.github.io/handshakes/history.html?story=lion-king) | 6 | 3 | 14 |
-| [Jurassic Park](https://hass-nation.github.io/handshakes/history.html?story=jurassic-park) | 7 | 2 | 12 |
+| [The Mentalist](https://hass-nation.github.io/handshakes/history.html?story=mentalist) | 14 | 48 | 26 |
+| [Friends](https://hass-nation.github.io/handshakes/history.html?story=friends) | 14 | 30 | 20 |
+| [Breaking Bad](https://hass-nation.github.io/handshakes/history.html?story=breaking-bad) | 9 | 22 | 17 |
+| [Game of Thrones](https://hass-nation.github.io/handshakes/history.html?story=thrones) | 10 | 23 | 17 |
+| [Titanic](https://hass-nation.github.io/handshakes/history.html?story=titanic) | 8 | 19 | 13 |
+| [Star Wars](https://hass-nation.github.io/handshakes/history.html?story=star-wars) | 10 | 23 | 16 |
+| [Harry Potter](https://hass-nation.github.io/handshakes/history.html?story=harry-potter) | 9 | 20 | 15 |
+| [The Office](https://hass-nation.github.io/handshakes/history.html?story=the-office) | 8 | 20 | 16 |
+| [Avengers](https://hass-nation.github.io/handshakes/history.html?story=avengers) | 8 | 20 | 16 |
+| [Shrek](https://hass-nation.github.io/handshakes/history.html?story=shrek) | 6 | 16 | 13 |
+| [The Lion King](https://hass-nation.github.io/handshakes/history.html?story=lion-king) | 6 | 17 | 14 |
+| [Jurassic Park](https://hass-nation.github.io/handshakes/history.html?story=jurassic-park) | 7 | 19 | 12 |
 
-Every choice has three answers. Hidden choices only come up once something else has changed. Some choices borrow the premise of a piece of fan fiction, and credit and link it.
+Every choice has three answers. Hidden choices only come up once something else has changed, and every changed answer opens at least one. Some choices borrow the premise of a piece of fan fiction, and credit and link it.
 
 To add another story, write its moments in `src/stories/` and list it in [`src/stories.ts`](src/stories.ts). The tests pick it up by themselves.
 
@@ -101,7 +103,7 @@ In the real history, the decisions are real, but the consequences are guesses, a
 
 The fast search is checked against plain breadth-first search for every person, with three different birth years and ages. That caught a real bug: people born in the same year were handled in an arbitrary order, which made one person unreachable.
 
-The 40 real decisions can be combined in 12 quintillion ways. An early change cancels many later choices, but that still leaves about 10 quadrillion different histories. Nobody could play them all, so the tests take one moment at a time and try everything that could affect it. They check that every outcome can be reached, and that every stated cause is both enough and necessary. Random histories, the same ones on every run, check that nothing else could have mattered.
+Leaving out the choices inside branches, the 40 real decisions can be combined in 12 quintillion ways. An early change cancels many later choices, but that still leaves about 10 quadrillion different histories. Nobody could play them all, so the tests take one moment at a time and try everything that could affect it. They check that every outcome can be reached, and that every stated cause is both enough and necessary. Random histories, the same ones on every run, check that nothing else could have mattered.
 
 ## Run it
 

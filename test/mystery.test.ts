@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { HINT_SIZE, Investigation, Mysteries, TRIP } from "../src/mystery.ts";
-import { stories } from "../src/stories.ts";
+import { stories, trunk } from "../src/stories.ts";
 import { solveAll } from "./solve-all.ts";
 
-const mysteries = new Mysteries(stories[0]!.moments);
+const mysteries = new Mysteries(trunk(stories[0]!.moments));
 
 for (const size of [1, 2]) test(`every case with ${size} wrong can be solved with fuel to spare`, () => solveAll(mysteries, mysteries.cases(size)));
 

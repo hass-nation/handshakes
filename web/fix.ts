@@ -1,10 +1,10 @@
 import type { Decision, Event } from "../src/history.ts";
 import { HINT, HINT_SIZE, Investigation, Mysteries, SPARE, TRIP, par } from "../src/mystery.ts";
-import { stories } from "../src/stories.ts";
+import { stories, trunk } from "../src/stories.ts";
 import { h, pageAddress } from "./shared.ts";
 
 const story = stories[0]!;
-const mysteries = new Mysteries(story.moments);
+const mysteries = new Mysteries(trunk(story.moments));
 const byId = (id: string) => document.getElementById(id)!;
 const levels = ["One wrong", "Two wrong", "Three wrong"];
 const words = ["none", "one", "two", "three"];
