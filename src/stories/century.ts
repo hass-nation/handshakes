@@ -17,11 +17,18 @@ export const century: readonly Moment[] = [
       title: "The Archduke reaches the hospital",
       text: "He visits an officer hurt by a bomb that morning, then leaves Sarajevo alive.",
     },
+    more: [{
+      label: "Turn, but do not stop",
+      title: "The car takes the turning at full speed",
+      text: "Gavrilo Princip fires once. The Archduke is hit in the arm, and is furious about his uniform.",
+      makes: ["wounded"],
+    }],
   },
   {
     kind: "event", id: "war1", year: 1914,
     outcomes: [
       { if: ["assassination"], title: "The First World War begins", text: "Austria-Hungary blames Serbia. Within weeks, alliances pull in most of Europe.", makes: ["war1"] },
+      { if: ["wounded"], title: "Austria-Hungary sends Serbia a very angry letter", text: "The heir to the throne is alive, and has always been against a war with Serbia. He gets his way." },
       { title: "The summer stays quiet", text: "The rivalries and the arms race are still there, but nothing sets them off." },
     ],
   },
@@ -39,6 +46,12 @@ export const century: readonly Moment[] = [
       title: "Lenin stays in Zurich",
       text: "He follows the revolution in the newspapers.",
     },
+    more: [{
+      label: "Send him, and tell the papers",
+      title: "Everybody knows who paid for Lenin's ticket",
+      text: "The newspapers are waiting at the station in Petrograd. They do not ask about the revolution.",
+      makes: ["exposed"],
+    }],
   },
   {
     kind: "decision", id: "zimmermann", year: 1917, who: "Arthur Zimmermann", needs: ["war1"],
@@ -54,6 +67,11 @@ export const century: readonly Moment[] = [
       title: "Zimmermann calls it a British trick",
       text: "Britain cannot easily prove otherwise. It found the telegram by reading other countries' cables.",
     },
+    more: [{
+      label: "No comment",
+      title: "Zimmermann says nothing at all",
+      text: "Half of America takes that as a yes. The other half takes it as a no.",
+    }],
   },
   {
     kind: "event", id: "america", year: 1917,
@@ -66,6 +84,7 @@ export const century: readonly Moment[] = [
     kind: "event", id: "october", year: 1917,
     outcomes: [
       { if: ["lenin"], title: "The Bolsheviks take power", text: "Lenin talks his party into an uprising. The Soviet Union follows in 1922.", makes: ["soviets"] },
+      { if: ["exposed"], title: "Lenin is arrested as a German agent", text: "His party argues about who should lead it. The new government limps on." },
       { if: ["war1"], title: "Russia's new government limps on", text: "The Tsar is gone, but with nobody pushing for an uprising, the Bolsheviks hesitate and miss their moment." },
       { title: "The Tsar keeps his throne", text: "Without a war to break it, the old order bends and carries on." },
     ],
@@ -84,6 +103,39 @@ export const century: readonly Moment[] = [
       title: "A milder peace is signed",
       text: "The treaty redraws borders but asks for no payments and lays no blame.",
     },
+    more: [{
+      label: "Break Germany up",
+      title: "Germany becomes five small countries",
+      text: "Each one gets a flag, a parliament and an argument about the railways.",
+      makes: ["split"],
+    }],
+  },
+  {
+    kind: "decision", id: "carnarvon", year: 1922, who: "Lord Carnarvon",
+    question: "He has paid for years of digging in the Valley of the Kings, and Howard Carter has found almost nothing. One patch is left. Does he pay for another season?",
+    real: {
+      label: "One more",
+      title: "Carter finds the tomb of Tutankhamun",
+      text: "The season is four days old when his team uncovers a stone step.",
+      makes: ["tut"],
+    },
+    other: {
+      label: "No, stop now",
+      title: "The digging stops",
+      text: "The last patch stays covered. There are some old workmen's huts on it.",
+    },
+    more: [{
+      label: "Dig somewhere else",
+      title: "Carter is sent to another valley",
+      text: "He finds a jar. It is a very nice jar.",
+    }],
+  },
+  {
+    kind: "event", id: "egypt", year: 1923,
+    outcomes: [
+      { if: ["tut"], title: "The world goes mad for Tutankhamun", text: "When Lord Carnarvon dies of blood poisoning, the newspapers blame a curse." },
+      { title: "Hardly anybody has heard of Tutankhamun", text: "He is a name on a long list of kings. He died young, and did not do much." },
+    ],
   },
   {
     kind: "decision", id: "fleming", year: 1928, who: "Alexander Fleming",
@@ -99,14 +151,42 @@ export const century: readonly Moment[] = [
       title: "The dish goes in the sink",
       text: "Mould gets into dishes all the time.",
     },
+    more: [{
+      label: "Put it aside for later",
+      title: "The dish goes on a shelf",
+      text: "Fleming writes “look at this” on it. He is a busy man.",
+      makes: ["shelf"],
+    }],
   },
   {
     kind: "event", id: "hitler", year: 1933,
     outcomes: [
       { if: ["harsh"], title: "Hitler becomes chancellor", text: "He feeds on mass unemployment and on anger over Versailles.", makes: ["hitler"] },
+      { if: ["split"], title: "There is no Germany to be chancellor of", text: "Bavaria has some very loud politicians. The other four countries have stopped listening." },
       { if: ["war1"], title: "German democracy survives", text: "The slump still hurts, but the extremists have one grievance fewer to use." },
       { title: "The Kaiser still reigns", text: "Germany never lost a war, so nobody is promising revenge for one." },
     ],
+  },
+  {
+    kind: "decision", id: "superman", year: 1938, who: "Jerry Siegel and Joe Shuster",
+    question: "A publisher will finally print their comic about a man who can lift a car. It will pay $130, and it wants to own him. Do they sign?",
+    real: {
+      label: "Sign",
+      title: "Superman belongs to the publisher",
+      text: "He is a sensation. The two men who made him up are paid by the page.",
+      makes: ["sold"],
+    },
+    other: {
+      label: "Keep the rights",
+      title: "Siegel and Shuster keep Superman",
+      text: "The publisher grumbles, and prints him anyway.",
+      makes: ["owners"],
+    },
+    more: [{
+      label: "Walk away",
+      title: "Superman goes back in the drawer",
+      text: "The publisher puts a magician on the cover instead.",
+    }],
   },
   {
     kind: "decision", id: "einstein", year: 1939, who: "Albert Einstein", needs: ["hitler"],
@@ -122,6 +202,12 @@ export const century: readonly Moment[] = [
       title: "The warning goes out unsigned",
       text: "Without a famous name on it, Szilard's letter sits in a pile.",
     },
+    more: [{
+      label: "Tell the newspapers",
+      title: "The bomb is on the front page",
+      text: "Everyone in the world can now read that it may be possible, including Germany.",
+      makes: ["public"],
+    }],
   },
   {
     kind: "event", id: "war2", year: 1939,
@@ -144,12 +230,46 @@ export const century: readonly Moment[] = [
       text: "He puts Churchill in charge of the war, and hopes that it will be a short one.",
       makes: ["halifax"],
     },
+    more: [{
+      label: "Only for now",
+      title: "Halifax agrees to stand in",
+      text: "He says that he will do it until somebody better turns up. The army is trapped at Dunkirk within weeks, and he hands the job to Churchill.",
+    }],
   },
   {
     kind: "event", id: "alone", year: 1940,
     outcomes: [
       { if: ["war2"], unless: ["halifax"], title: "Britain fights on", text: "Halifax wants to ask Italy to help find peace terms. Churchill wins the argument, in three days of secret meetings." },
       { if: ["war2"], title: "Britain makes peace", text: "Italy passes the terms on. Hitler keeps Europe, and Britain keeps its empire.", makes: ["terms"] },
+    ],
+  },
+  {
+    kind: "decision", id: "bletchley", year: 1941, who: "The codebreakers at Bletchley Park", needs: ["war2"], unless: ["terms"],
+    question: "They can read German messages, but not fast enough, because they are short of clerks and typists. Nobody will listen. Whom do they tell?",
+    real: {
+      label: "Winston Churchill",
+      title: "Churchill writes “Action this day”",
+      text: "Alan Turing and three others went over everybody's head. Within a month, they are getting what they need.",
+      makes: ["helped"],
+    },
+    other: {
+      label: "Their bosses, again",
+      title: "The request joins a pile of requests",
+      text: "Messages wait in a basket, with nobody free to type them.",
+    },
+    more: [{
+      label: "The newspapers",
+      title: "The best-kept secret of the war is on page one",
+      text: "Germany changes its codes by the weekend.",
+      makes: ["leaked"],
+    }],
+  },
+  {
+    kind: "event", id: "atlantic", year: 1943,
+    outcomes: [
+      { if: ["helped"], title: "The U-boats are driven out of the Atlantic", text: "Broken codes are part of the reason. Convoys are steered around the submarines, and aircraft hunt them." },
+      { if: ["leaked"], title: "The convoys sail blind", text: "Nobody can read the new codes. The ships cross at night, and hope." },
+      { if: ["war2"], unless: ["terms"], title: "The Atlantic is still a dangerous place", text: "The messages do get read, a few days late. By then, the submarines have moved." },
     ],
   },
   {
@@ -166,11 +286,18 @@ export const century: readonly Moment[] = [
       title: "The landing craft sail into the storm",
       text: "Every plan needed calm water and a clear sky.",
     },
+    more: [{
+      label: "Wait two weeks",
+      title: "D-Day moves to 19 June",
+      text: "It is the next time that the tides are right. The forecast looks lovely.",
+      makes: ["late"],
+    }],
   },
   {
     kind: "event", id: "normandy", year: 1944,
     outcomes: [
       { if: ["gap"], title: "The Allies land in Normandy", text: "It is the largest invasion by sea in history." },
+      { if: ["late"], title: "The Channel has its worst storm for decades", text: "It arrives on 19 June, without much warning. The landing has to be tried again in August." },
       { if: ["war2"], unless: ["terms"], title: "The landing fails", text: "It takes months to gather the ships again. The Red Army gets further west while it waits." },
     ],
   },
@@ -180,6 +307,7 @@ export const century: readonly Moment[] = [
       { if: ["penicillin", "war2"], unless: ["terms"], title: "Penicillin reaches the front", text: "Wartime factories make enough to treat the wounded of D-Day." },
       { if: ["penicillin", "war2"], title: "Penicillin reaches the Pacific", text: "America is still at war with Japan, and makes enough for its own troops." },
       { if: ["penicillin"], title: "Penicillin is still rare", text: "With no war to pay for factories, it remains a laboratory curiosity for years longer." },
+      { if: ["shelf"], title: "Somebody finds a dish at the back of a shelf", text: "“Look at this”, it says. Penicillin is sixteen years late, but it is on its way." },
       { title: "A scratch can still kill", text: "Until someone else notices the right mould, infections go on killing people antibiotics would have saved." },
     ],
   },
@@ -187,6 +315,7 @@ export const century: readonly Moment[] = [
     kind: "event", id: "bomb", year: 1945,
     outcomes: [
       { if: ["war2", "letter"], title: "Atomic bombs destroy Hiroshima and Nagasaki", text: "The war ends, and the nuclear age begins." },
+      { if: ["war2", "public"], title: "Four countries are close to a bomb", text: "Everyone knew that it could be done, so everyone tried. The war ends first, by a few weeks." },
       { if: ["war2"], title: "The war ends without the bomb", text: "America's project began too late. Atomic weapons arrive a few years after the peace." },
       { title: "Nobody has built a bomb", text: "Splitting the atom is a matter for physicists and power stations." },
     ],
@@ -199,6 +328,26 @@ export const century: readonly Moment[] = [
       { if: ["soviets"], title: "The Soviet Union keeps to itself", text: "Its armies never reached Berlin, so there is no Iron Curtain." },
       { title: "There is no Iron Curtain", text: "Without a Soviet Union, the great powers compete but do not split the world in two." },
     ],
+  },
+  {
+    kind: "decision", id: "salk", year: 1955, who: "Jonas Salk",
+    question: "His polio vaccine works, and he is suddenly the most popular man in America. A reporter asks him on television who owns the patent. What does he say?",
+    real: {
+      label: "The people",
+      title: "“Could you patent the Sun?”",
+      text: "There is no patent. Lawyers had looked into it, and thought that it would probably be refused.",
+      makes: ["free"],
+    },
+    other: {
+      label: "I do",
+      title: "Salk owns the polio vaccine",
+      text: "He builds a wonderful laboratory with the money. The price of a dose goes up.",
+    },
+    more: [{
+      label: "I will ask my lawyers",
+      title: "The answer is a meeting",
+      text: "The meeting leads to another meeting. Factories wait to hear if they are allowed to start.",
+    }],
   },
   {
     kind: "decision", id: "parks", year: 1955, who: "Rosa Parks",
@@ -214,6 +363,11 @@ export const century: readonly Moment[] = [
       title: "The bus drives on",
       text: "Claudette Colvin, who is fifteen, was arrested for refusing in March. Somebody will refuse again.",
     },
+    more: [{
+      label: "Get off the bus",
+      title: "Rosa Parks walks home",
+      text: "She did the same in 1943, when the same driver ordered her off. It is a long walk, and she has time to think.",
+    }],
   },
   {
     kind: "event", id: "boycott", year: 1956,
@@ -242,6 +396,11 @@ export const century: readonly Moment[] = [
       title: "Volvo sells the safest car in the world",
       text: "The others go on fitting a strap across the lap, or nothing.",
     },
+    more: [{
+      label: "Anyone who pays",
+      title: "Volvo rents out its seat belt",
+      text: "Expensive cars have one within a year. Cheap cars have a leaflet about it.",
+    }],
   },
   {
     kind: "decision", id: "kelsey", year: 1960, who: "Frances Kelsey",
@@ -257,6 +416,18 @@ export const century: readonly Moment[] = [
       title: "Thalidomide goes on sale in America",
       text: "It is said to be safe for everyone, and it helps with morning sickness.",
     },
+    more: [{
+      label: "Approve it, with a warning",
+      title: "Thalidomide is sold with a warning label",
+      text: "The label says that it may make your fingers tingle. Nobody has asked what it does to a baby.",
+    }],
+  },
+  {
+    kind: "event", id: "polio", year: 1961,
+    outcomes: [
+      { if: ["free"], title: "Polio has almost gone from America", text: "There were tens of thousands of cases a year before the vaccine. Now there are hundreds." },
+      { title: "Polio is taking its time to leave", text: "Some towns have had the vaccine for years. Others are still saving up." },
+    ],
   },
   {
     kind: "decision", id: "kennedy", year: 1961, who: "John F. Kennedy", needs: ["spacerace"],
@@ -272,6 +443,33 @@ export const century: readonly Moment[] = [
       title: "Kennedy picks a cheaper goal",
       text: "NASA is told to catch up in Earth orbit instead.",
     },
+    more: [{
+      label: "Suggest going together",
+      title: "Kennedy invites the Soviets to share the trip",
+      text: "Khrushchev says no, then maybe. The engineers start by agreeing on a size of screw.",
+      makes: ["joint"],
+    }],
+  },
+  {
+    kind: "decision", id: "decca", year: 1962, who: "Decca Records",
+    question: "Four young men from Liverpool have played fifteen songs at an audition on New Year's Day. Should it sign them?",
+    real: {
+      label: "No",
+      title: "Decca turns down the Beatles",
+      text: "Their manager says he was told that guitar groups were on the way out. Decca signs a different guitar group.",
+      makes: ["emi"],
+    },
+    other: {
+      label: "Yes",
+      title: "Decca signs the Beatles",
+      text: "They are given matching jackets, and songs by somebody else.",
+    },
+    more: [{
+      label: "Only the drummer",
+      title: "Decca signs Pete Best",
+      text: "The other three go home without a drummer. They know somebody called Ringo.",
+      makes: ["emi"],
+    }],
   },
   {
     kind: "event", id: "thalidomide", year: 1962,
@@ -294,6 +492,11 @@ export const century: readonly Moment[] = [
       text: "A US fleet disappears. Washington has minutes to decide what it means.",
       makes: ["launch"],
     },
+    more: [{
+      label: "Ask to see the orders again",
+      title: "Arkhipov plays for time",
+      text: "The orders are in a safe, and the key is in a jacket. By the time that they are read, the air has run out and B-59 has to surface.",
+    }],
   },
   {
     kind: "event", id: "cuba", year: 1962,
@@ -304,9 +507,17 @@ export const century: readonly Moment[] = [
     ],
   },
   {
+    kind: "event", id: "beatles", year: 1964,
+    outcomes: [
+      { if: ["emi"], unless: ["ashes"], title: "73 million Americans watch the Beatles", text: "They are on The Ed Sullivan Show, mostly with songs that they wrote themselves." },
+      { unless: ["ashes"], title: "The Beatles play the end of the pier", text: "Two shows a day, and three on Saturdays. The comedian goes on last." },
+    ],
+  },
+  {
     kind: "event", id: "moon", year: 1969,
     outcomes: [
       { if: ["moonshot"], unless: ["ashes"], title: "People walk on the Moon", text: "Neil Armstrong and Buzz Aldrin land in July." },
+      { if: ["joint"], unless: ["ashes"], title: "Two people step onto the Moon at the same time", text: "One is American and one is Soviet. It took eleven months to agree on that." },
       { if: ["ashes"], title: "Nobody is looking up", text: "The people who would have built the rocket are gone." },
       { if: ["spacerace"], title: "The Moon can wait", text: "Crews circle the Earth. Landing is always twenty years away." },
       { title: "The Moon is out of reach", text: "Nobody has even been to orbit." },
@@ -319,6 +530,76 @@ export const century: readonly Moment[] = [
       { if: ["ashes"], title: "The computers are silent", text: "There is no power to run them." },
       { title: "Computers stay on their own", text: "Phone companies sell separate networks that do not connect." },
     ],
+  },
+  {
+    kind: "decision", id: "apollo13", year: 1970, who: "Gene Kranz", needs: ["moonshot"], unless: ["ashes"],
+    question: "An oxygen tank has blown up on the way to the Moon, with three people on board. Turning round is quicker, but it needs an engine that may be damaged. How do they come home?",
+    real: {
+      label: "Round the Moon",
+      title: "Apollo 13 comes home the long way",
+      text: "The crew spend most of four days in a lander that was built for two people. All three survive.",
+    },
+    other: {
+      label: "Turn round now",
+      title: "Kranz tells them to light the main engine",
+      text: "It is right behind the tank that blew up. Houston calls the crew again, and again.",
+    },
+    more: [{
+      label: "Wait for more facts",
+      title: "Houston waits an hour",
+      text: "The last of the power runs out while people talk. They have to go round the Moon anyway, and it is colder.",
+    }],
+  },
+  {
+    kind: "decision", id: "kodak", year: 1975, who: "Kodak", unless: ["ashes"],
+    question: "A young engineer there has built a camera that needs no film. Kodak sells film. What does it do with his camera?",
+    real: {
+      label: "Keep quiet about it",
+      title: "Kodak puts the digital camera in a cupboard",
+      text: "It is the size of a toaster, and it works. The managers ask why anybody would want to look at photos on a television.",
+      makes: ["cupboard"],
+    },
+    other: {
+      label: "Sell it",
+      title: "Kodak sells the first digital camera",
+      text: "It costs more than a car, and the pictures are terrible. The next one is better.",
+      makes: ["pixels"],
+    },
+    more: [{
+      label: "Let others build it",
+      title: "Kodak rents out the idea",
+      text: "Every camera company in Japan sends a cheque. The film department stops speaking to him.",
+      makes: ["royalties"],
+    }],
+  },
+  {
+    kind: "event", id: "superhero", year: 1978,
+    outcomes: [
+      { if: ["sold"], unless: ["ashes"], title: "Superman flies into the cinema", text: "His owners have recently agreed to print his creators' names again, and to pay them a pension." },
+      { if: ["owners"], unless: ["ashes"], title: "Superman's creators own the studio", text: "Siegel writes the film. Shuster chooses the cape." },
+      { unless: ["ashes"], title: "Cinemas are full of cowboys", text: "The strongest man in the comics is still a sailor who eats spinach." },
+    ],
+  },
+  {
+    kind: "decision", id: "microsoft", year: 1980, who: "Microsoft", unless: ["ashes"],
+    question: "IBM needs an operating system for its first personal computer. Microsoft does not have one, but knows where to buy one. What does it want in return?",
+    real: {
+      label: "The right to sell it to others",
+      title: "Microsoft can sell the same system to everybody",
+      text: "IBM agrees. It thinks that the money is in the machines.",
+      makes: ["dos"],
+    },
+    other: {
+      label: "One big payment",
+      title: "IBM owns the system outright",
+      text: "It is the best week that Microsoft has ever had.",
+      makes: ["ibm"],
+    },
+    more: [{
+      label: "Nothing. Say no",
+      title: "Microsoft tells IBM to try somebody else",
+      text: "It goes back to making software for people who like typing commands.",
+    }],
   },
   {
     kind: "decision", id: "petrov", year: 1983, who: "Stanislav Petrov", needs: ["coldwar"], unless: ["ashes"],
@@ -334,13 +615,39 @@ export const century: readonly Moment[] = [
       text: "The warning goes up the chain at one of the tensest moments of the Cold War.",
       makes: ["alarm"],
     },
+    more: [{
+      label: "I do not know",
+      title: "Petrov asks for more time",
+      text: "Missiles take about half an hour to arrive. He suggests that everybody waits to see if they do.",
+      makes: ["unsure"],
+    }],
   },
   {
     kind: "event", id: "alert", year: 1983,
     outcomes: [
-      { if: ["coldwar"], unless: ["alarm", "ashes"], title: "Nobody hears about it", text: "The false alarm stays secret for years." },
+      { if: ["coldwar"], unless: ["alarm", "unsure", "ashes"], title: "Nobody hears about it", text: "The false alarm stays secret for years." },
       { if: ["alarm"], title: "Nuclear war", text: "This time the leadership believes it, and answers an attack that never came.", makes: ["ashes"] },
+      { if: ["unsure"], title: "The world waits for seventeen minutes, and does not know it", text: "Radar on the ground sees nothing. Petrov is told off for not filling in his logbook." },
     ],
+  },
+  {
+    kind: "decision", id: "coke", year: 1985, who: "Coca-Cola", unless: ["ashes"],
+    question: "It changed its secret recipe, because people liked the new one better in tests. Now the phones will not stop ringing. What does it do?",
+    real: {
+      label: "Bring the old one back",
+      title: "The old Coke is back after 79 days",
+      text: "It interrupts the television news. Sales go up so much that people think it was all a trick.",
+    },
+    other: {
+      label: "Wait for people to calm down",
+      title: "Coca-Cola keeps the new recipe",
+      text: "People fill their basements with the old one. A bottle from 1984 now costs more than wine.",
+    },
+    more: [{
+      label: "Change it again",
+      title: "Coca-Cola launches Newer Coke",
+      text: "It tastes a lot like the old one, but nobody at the company will say so.",
+    }],
   },
   {
     kind: "decision", id: "schabowski", year: 1989, who: "Günter Schabowski", needs: ["coldwar"], unless: ["ashes", "terms"],
@@ -356,6 +663,11 @@ export const century: readonly Moment[] = [
       title: "Schabowski promises to check",
       text: "The evening news leads with something else.",
     },
+    more: [{
+      label: "Tomorrow",
+      title: "Schabowski reads out the whole note",
+      text: "It starts tomorrow, with a passport and a stamp. People go home to look for their passports.",
+    }],
   },
   {
     kind: "event", id: "wall", year: 1989,
@@ -381,6 +693,11 @@ export const century: readonly Moment[] = [
       title: "Linux stays a hobby",
       text: "Companies look at it, read the licence, and buy something else.",
     },
+    more: [{
+      label: "Sell it himself",
+      title: "Linux goes on sale for forty dollars",
+      text: "It comes in a box with a penguin on it. Nobody sends him improvements any more.",
+    }],
   },
   {
     kind: "decision", id: "web", year: 1993, who: "CERN", needs: ["internet"], unless: ["ashes"],
@@ -396,6 +713,40 @@ export const century: readonly Moment[] = [
       title: "The web needs a licence",
       text: "Most people stick with the paid services they already have.",
     },
+    more: [{
+      label: "Keep it for scientists",
+      title: "The web stays inside the laboratories",
+      text: "Physicists think that it is wonderful. They mention it at parties, and people change the subject.",
+    }],
+  },
+  {
+    kind: "event", id: "windows", year: 1995,
+    outcomes: [
+      { if: ["dos"], unless: ["ashes"], title: "People queue at midnight for Windows 95", text: "It runs on nearly everybody's computer, whoever made it." },
+      { if: ["ibm"], unless: ["ashes"], title: "Nearly every computer is made by IBM", text: "They are reliable, beige and expensive. So is the software." },
+      { unless: ["ashes"], title: "No two computers understand each other", text: "There are nine kinds. A disk from one is a coaster for the rest." },
+    ],
+  },
+  {
+    kind: "decision", id: "potter", year: 1996, who: "Bloomsbury", unless: ["ashes"],
+    question: "Other publishers have said no to a book about a boy wizard. The boss lets his daughter read the first chapter. She is eight, and she wants the rest. What does he do?",
+    real: {
+      label: "Listen to her",
+      title: "Bloomsbury buys Harry Potter",
+      text: "It pays £2,500, and prints 500 copies in hardback.",
+      makes: ["potter"],
+    },
+    other: {
+      label: "Send her to bed",
+      title: "The boy wizard goes back in the post",
+      text: "His daughter mentions it every year, on his birthday.",
+    },
+    more: [{
+      label: "Ask for a few changes",
+      title: "Harry Potter is not a wizard any more",
+      text: "Magic is out of fashion, so he solves crimes at a normal school. The first one is about a bicycle.",
+      makes: ["bicycle"],
+    }],
   },
   {
     kind: "decision", id: "apple", year: 1996, who: "Apple", needs: ["internet"], unless: ["ashes"],
@@ -411,6 +762,11 @@ export const century: readonly Moment[] = [
       title: "Apple buys Be instead",
       text: "The software is good. Jobs stays at Pixar and makes films.",
     },
+    more: [{
+      label: "Nobody's",
+      title: "Apple keeps writing its own",
+      text: "It has been nearly finished for years. It will be nearly finished next year too.",
+    }],
   },
   {
     kind: "decision", id: "excite", year: 1999, who: "Excite", needs: ["web"], unless: ["ashes"],
@@ -426,6 +782,12 @@ export const century: readonly Moment[] = [
       title: "Excite buys Google",
       text: "The search box moves to a corner of the Excite home page, under the horoscopes.",
     },
+    more: [{
+      label: "Buy a small share",
+      title: "Excite buys a tenth of Google",
+      text: "It is the only thing that Excite ever does that makes money.",
+      makes: ["google"],
+    }],
   },
   {
     kind: "decision", id: "blockbuster", year: 2000, who: "Blockbuster", needs: ["web"], unless: ["ashes"],
@@ -441,6 +803,32 @@ export const century: readonly Moment[] = [
       title: "Blockbuster buys Netflix",
       text: "It becomes the postal department of a chain of shops.",
     },
+    more: [{
+      label: "Copy it",
+      title: "Blockbuster starts posting DVDs too",
+      text: "It really did this in 2004. Here, it starts four years sooner.",
+      makes: ["rivals"],
+    }],
+  },
+  {
+    kind: "decision", id: "wikipedia", year: 2001, who: "Jimmy Wales and Larry Sanger", needs: ["web"], unless: ["ashes"],
+    question: "Their free online encyclopedia is written by experts, and every article is checked in seven steps. It has finished about twenty in a year. What do they try?",
+    real: {
+      label: "Let anybody write it",
+      title: "Wikipedia opens to everyone",
+      text: "It has 18,000 articles within a year. Some of them are even right.",
+      makes: ["wiki"],
+    },
+    other: {
+      label: "Find more experts",
+      title: "The experts carry on",
+      text: "The next article is excellent. It will be ready in the spring.",
+    },
+    more: [{
+      label: "Charge for it",
+      title: "The encyclopedia gets a price",
+      text: "Now it can pay its experts. Both subscribers are very happy.",
+    }],
   },
   {
     kind: "event", id: "search", year: 2004,
@@ -463,6 +851,20 @@ export const century: readonly Moment[] = [
       title: "Yahoo buys Facebook",
       text: "Everyone who works there can buy a house.",
     },
+    more: [{
+      label: "Ask for two billion",
+      title: "Yahoo laughs, and hangs up",
+      text: "He looks relieved. The board does not.",
+      makes: ["facebook"],
+    }],
+  },
+  {
+    kind: "event", id: "magic", year: 2007,
+    outcomes: [
+      { if: ["potter"], unless: ["ashes"], title: "The last Harry Potter sells 11 million copies in a day", text: "And that is only in America and Britain. Adults queue at midnight in pointed hats." },
+      { if: ["bicycle"], unless: ["ashes"], title: "Harry Potter solves his tenth case", text: "It was the caretaker again." },
+      { unless: ["ashes"], title: "Nobody queues at midnight for a book", text: "There is a pile of paper in a drawer in Edinburgh. One person knows how it ends." },
+    ],
   },
   {
     kind: "event", id: "iphone", year: 2007,
@@ -475,6 +877,7 @@ export const century: readonly Moment[] = [
     kind: "event", id: "streaming", year: 2007,
     outcomes: [
       { if: ["netflix"], unless: ["ashes"], title: "Netflix starts streaming", text: "Three years later, Blockbuster files for bankruptcy." },
+      { if: ["rivals"], unless: ["ashes"], title: "Netflix and Blockbuster both start streaming", text: "The film that you want is always on the other one." },
       { unless: ["ashes"], title: "Friday night means the video shop", text: "The film you wanted is out until Tuesday." },
     ],
   },
@@ -492,6 +895,11 @@ export const century: readonly Moment[] = [
       title: "Lehman Brothers is bailed out",
       text: "The public is furious, and other banks start asking for the same.",
     },
+    more: [{
+      label: "Make the other banks pay",
+      title: "The other banks rescue Lehman Brothers",
+      text: "Fourteen of them did the same for a hedge fund in 1998. This time they check the price twice.",
+    }],
   },
   {
     kind: "event", id: "crash", year: 2008,
@@ -513,6 +921,26 @@ export const century: readonly Moment[] = [
       title: "The plane turns back, and does not reach the runway",
       text: "Investigators later tried this in a simulator. With the time that a real crew needs to decide, it crashed.",
     },
+    more: [{
+      label: "The other airport",
+      title: "The plane heads for Teterboro, in New Jersey",
+      text: "Controllers had cleared a runway for him. In the simulator, only one of the two tries at it worked, and those pilots did not stop to think.",
+    }],
+  },
+  {
+    kind: "event", id: "film", year: 2012,
+    outcomes: [
+      { if: ["cupboard"], unless: ["ashes"], title: "Kodak files for bankruptcy", text: "It invented the digital camera, and was beaten by it." },
+      { if: ["pixels"], unless: ["ashes"], title: "Every phone has a Kodak in it", text: "The film factory is a museum. Children ask what the little plastic pots were for." },
+      { if: ["royalties"], unless: ["ashes"], title: "Kodak is twelve lawyers in an office", text: "It has not made anything for years, and it has never been richer." },
+    ],
+  },
+  {
+    kind: "event", id: "britannica", year: 2012,
+    outcomes: [
+      { if: ["wiki"], unless: ["ashes"], title: "Encyclopaedia Britannica stops printing", text: "The last set was made in 2010, after more than two centuries. Most people look things up on Wikipedia." },
+      { unless: ["ashes"], title: "There is a man at the door with an encyclopedia", text: "It has 32 volumes, and you can pay by the month." },
+    ],
   },
   {
     kind: "event", id: "facebook", year: 2012,
@@ -535,11 +963,37 @@ export const century: readonly Moment[] = [
       title: "Cameron rules out a referendum",
       text: "The argument inside his party goes on.",
     },
+    more: [{
+      label: "Promise a vote with three answers",
+      title: "Cameron promises a referendum with a third box",
+      text: "The choices are to stay, to leave, or to stay and grumble.",
+      makes: ["three"],
+    }],
+  },
+  {
+    kind: "decision", id: "paris", year: 2015, who: "John Kerry", unless: ["ashes"],
+    question: "Nearly every country is about to agree a climate deal. At the last minute, American lawyers notice that a “should” has become a “shall”, which makes a promise into a legal duty. What does he do?",
+    real: {
+      label: "Ask for “should”",
+      title: "One word changes, and the deal is done",
+      text: "It is read out as a typing mistake, in a list of other small corrections. The Paris Agreement passes.",
+    },
+    other: {
+      label: "Leave it as “shall”",
+      title: "America signs something that it cannot keep",
+      text: "A legal duty needs the Senate's approval. The Senate does not even open the envelope.",
+    },
+    more: [{
+      label: "Walk out",
+      title: "America leaves the talks",
+      text: "The others sign without it. In the group photo, there is a gap.",
+    }],
   },
   {
     kind: "event", id: "brexit", year: 2016,
     outcomes: [
       { if: ["referendum"], unless: ["ashes"], title: "Britain votes to leave the EU", text: "The result is 52% to 48%. Britain leaves in 2020." },
+      { if: ["three"], unless: ["ashes"], title: "The referendum has no winner", text: "Stay, leave and grumble get about a third each. There will be another vote to decide what it meant." },
       { if: ["war2"], unless: ["ashes", "terms"], title: "Britain is still in the EU", text: "It is still complaining about it, too." },
       { if: ["terms"], unless: ["ashes"], title: "There is no EU to leave", text: "Britain spent forty years on its own side of the Channel. It is thinking of starting a club." },
     ],
@@ -558,6 +1012,12 @@ export const century: readonly Moment[] = [
       title: "The transformer stays inside Google",
       text: "It makes search and translation better. Nobody outside knows why.",
     },
+    more: [{
+      label: "Rent it out",
+      title: "Google rents out the transformer",
+      text: "Rivals pay by the word. They start writing shorter sentences.",
+      makes: ["rented"],
+    }],
   },
   {
     kind: "event", id: "linux", year: 2017,
@@ -565,6 +1025,25 @@ export const century: readonly Moment[] = [
       { if: ["linux"], unless: ["ashes"], title: "The 500 fastest computers all run Linux", text: "It is free, so every one of them could change it to fit." },
       { if: ["internet"], unless: ["ashes"], title: "Every fast computer runs something different", text: "Each system comes with its own licence, and its own salesman." },
     ],
+  },
+  {
+    kind: "decision", id: "cave", year: 2018, who: "The rescuers at Tham Luang cave", unless: ["ashes"],
+    question: "Twelve boys and their football coach are trapped by floodwater, deep in a cave in Thailand. More rain is coming. How should they get them out?",
+    real: {
+      label: "Dive with them",
+      title: "All thirteen come out alive",
+      text: "They are put to sleep, and divers carry them through the water over three days. A Thai rescuer, Saman Kunan, died while preparing the way.",
+    },
+    other: {
+      label: "Wait for the dry season",
+      title: "The boys stay where they are",
+      text: "It may take months. Food can be carried in, but the water is rising and the air is getting worse.",
+    },
+    more: [{
+      label: "Drill down to them",
+      title: "The drilling starts",
+      text: "There are hundreds of metres of rock above them, and nobody knows exactly where to aim. The divers keep practising.",
+    }],
   },
   {
     kind: "decision", id: "genome", year: 2020, who: "Zhang Yongzhen", needs: ["internet"], unless: ["ashes"],
@@ -580,11 +1059,18 @@ export const century: readonly Moment[] = [
       title: "The genome stays in Shanghai",
       text: "Other labs have to get hold of the virus and decode it themselves.",
     },
+    more: [{
+      label: "Tell a few labs in private",
+      title: "The genome travels by email",
+      text: "A few laboratories start work early. They are not allowed to say how.",
+      makes: ["whisper"],
+    }],
   },
   {
     kind: "event", id: "vaccine", year: 2020,
     outcomes: [
       { if: ["genome"], unless: ["ashes"], title: "Covid vaccines arrive within the year", text: "The first people outside trials are vaccinated in December." },
+      { if: ["whisper"], unless: ["ashes"], title: "The first Covid vaccine arrives, but not many people can have it", text: "A few laboratories had a head start. The rest are still catching up." },
       { if: ["internet"], unless: ["ashes"], title: "The Covid vaccine is late", text: "Tests and vaccines both start behind, and the virus uses the time." },
       { unless: ["ashes"], title: "A new virus spreads in the dark", text: "Laboratories swap samples and results by post." },
     ],
@@ -593,6 +1079,7 @@ export const century: readonly Moment[] = [
     kind: "event", id: "chatgpt", year: 2022,
     outcomes: [
       { if: ["transformer"], unless: ["ashes"], title: "ChatGPT is released", text: "It is built on Google's published idea, by somebody else.", makes: ["chatgpt"] },
+      { if: ["rented"], unless: ["ashes"], title: "There are four hundred chatbots, and they are all the same one", text: "Each has its own name and its own cartoon face. Google sends each of them a bill." },
       { if: ["google"], unless: ["ashes"], title: "Only Google has a computer that can chat", text: "It is cautious about letting anyone try it." },
       { if: ["internet"], unless: ["ashes"], title: "Chatbots still cannot chat", text: "“Sorry, I did not understand that. Please choose from the menu.”" },
     ],
@@ -610,6 +1097,11 @@ export const century: readonly Moment[] = [
       title: "The staff move to Microsoft",
       text: "It had offered jobs to all of them. The board still has a company, and a very quiet office.",
     },
+    more: [{
+      label: "Merge with a rival",
+      title: "The board hands the company to a rival",
+      text: "It did ask one that weekend, and was turned down. Here, the answer is yes.",
+    }],
   },
   {
     kind: "event", id: "today", year: 2026, when: "Today",

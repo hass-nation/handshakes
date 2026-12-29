@@ -1,4 +1,5 @@
-import type { Moment, Outcome, Timeline } from "./history.ts";
+import { endings } from "./history.ts";
+import type { Moment, Timeline } from "./history.ts";
 
 /** Who says it, and what. With nobody's name it is a notice, such as "Nicky left". */
 export type Line = readonly [who: string, text: string];
@@ -32,9 +33,6 @@ export interface Shown {
   /** False if the moment never came about. */
   readonly came: boolean;
 }
-
-/** How a moment can turn out, the real way first. */
-export const endings = (m: Moment): readonly Outcome[] => (m.kind === "event" ? m.outcomes : [m.real, m.other]);
 
 /** The moment that ended the world, if one did. */
 export function lastDay(history: readonly Moment[], timeline: Timeline): Moment | undefined {
@@ -85,6 +83,14 @@ export const chats: readonly Chat[] = [
             ["Sophie", "The officer says thank you for the grapes"],
             ["Franz", "Two stars. Would not visit again"],
           ],
+          [
+            ["Leopold (driver)", "Turning right 👍"],
+            ["Governor Potiorek", "Wrong way, but KEEP GOING"],
+            ["Franz", "OW"],
+            ["Leopold (driver)", "There was a man outside the delicatessen. He's behind us now"],
+            ["Sophie", "It's only his arm"],
+            ["Franz", "It is my GOOD JACKET"],
+          ],
         ],
       },
     ],
@@ -105,6 +111,13 @@ export const chats: readonly Chat[] = [
             ["", "Willy left the group"],
           ],
           [
+            ["Willy (Germany)", "My friend in Vienna would like to invade Serbia"],
+            ["Nicky (Russia)", "Please don't"],
+            ["Willy (Germany)", "Franz says no. He's typing with one hand"],
+            ["Georgie (UK)", "So what are they doing instead?"],
+            ["Willy (Germany)", "A letter. Eleven pages"],
+          ],
+          [
             ["Willy (Germany)", "Look at my boat"],
             ["Georgie (UK)", "It's a warship, Willy"],
             ["Willy (Germany)", "It's a big boat"],
@@ -121,6 +134,11 @@ export const chats: readonly Chat[] = [
             ["Georgie (UK)", "It's a bit awkward at the moment"],
             ["", "Nicky's phone now belongs to the people"],
             ["Nicky (Russia)", "Hello, cousin. This is the people"],
+          ],
+          [
+            ["Nicky (Russia)", "They've arrested the man from the train"],
+            ["Georgie (UK)", "So are you back in charge?"],
+            ["Nicky (Russia)", "No. I'm allowed to use the garden"],
           ],
           [
             ["Nicky (Russia)", "I've been replaced by a committee"],
@@ -162,6 +180,13 @@ export const chats: readonly Chat[] = [
             ["Nadya", "He's on page 400"],
             ["Lenin", "The library here closes at SIX"],
           ],
+          [
+            ["German ambassador", "We have a train for you"],
+            ["Lenin", "Nobody must ever find out"],
+            ["German ambassador", "We've invited a few journalists"],
+            ["Nadya", "There's a brass band on the platform. It's playing the GERMAN one"],
+            ["Lenin", "Turn the train round"],
+          ],
         ],
         never: [
           ["Lenin", "Any news from Russia?"],
@@ -198,6 +223,12 @@ export const chats: readonly Chat[] = [
             ["America", "How do you know?"],
             ["British Intelligence", "We'd rather not say. By the way, happy birthday to your ambassador's wife"],
             ["America", "…are you reading OUR messages?"],
+          ],
+          [
+            ["", "Zimmermann has turned off his phone"],
+            ["America", "He's seen it. There are two blue ticks"],
+            ["British Intelligence", "Interesting. How do you feel about that?"],
+            ["America", "Half of us are furious and the other half are asking what a blue tick is"],
           ],
         ],
         never: [
@@ -246,6 +277,13 @@ export const chats: readonly Chat[] = [
             ["Maynard (Treasury)", "👏"],
             ["Georges (France)", "I'll remember this at dinner"],
           ],
+          [
+            ["Georges (France)", "I love Germany so much that I would like there to be five of them"],
+            ["Woodrow (USA)", "That isn't one of my points"],
+            ["David (UK)", "Who gets the trains?"],
+            ["", "David (UK) added Bavaria, Prussia, Saxony, Hanover and the Rhineland"],
+            ["Maynard (Treasury)", "Which one do I send the bill to?"],
+          ],
         ],
         never: [
           ["", "This group has no messages. There was nothing to make peace about"],
@@ -260,6 +298,12 @@ export const chats: readonly Chat[] = [
             ["Maynard (Treasury)", "I did write it down, in 1919"],
           ],
           [
+            ["Bavaria", "There's a man here who shouts in beer halls"],
+            ["Prussia", "That sounds like a Bavaria problem"],
+            ["Rhineland", "Has he paid for the beer?"],
+            ["", "Four people muted Bavaria"],
+          ],
+          [
             ["Maynard (Treasury)", "Germany has had another election"],
             ["David (UK)", "Who won?"],
             ["Maynard (Treasury)", "Eleven parties. It's very boring"],
@@ -268,6 +312,60 @@ export const chats: readonly Chat[] = [
           [
             ["David (UK)", "The Kaiser has sent everybody a photo of himself on a horse"],
             ["Maynard (Treasury)", "Again?"],
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: "tomb", name: "Dig update 🏺", me: "Howard",
+    parts: [
+      {
+        on: "carnarvon",
+        ask: [
+          ["Lord Carnarvon", "Howard, I've been looking at the bills"],
+          ["Howard", "I've been looking at the map. There's one corner that we haven't tried"],
+          ["Lord Carnarvon", "You said that last year"],
+          ["Howard", "It was a different corner"],
+        ],
+        then: [
+          [
+            ["Howard", "At last we have made wonderful discovery in Valley"],
+            ["Lord Carnarvon", "What is it??"],
+            ["Howard", "A step"],
+            ["Lord Carnarvon", "One step?"],
+            ["Howard", "There are more under it. I've covered them up again until you get here"],
+            ["Lord Carnarvon", "You've WHAT"],
+          ],
+          [
+            ["Lord Carnarvon", "That's it, I'm afraid. It's been a lovely few years of sand"],
+            ["Howard", "There's only the one corner left"],
+            ["Lord Carnarvon", "Is there anything on it?"],
+            ["Howard", "Some old huts"],
+            ["Lord Carnarvon", "Well then"],
+          ],
+          [
+            ["Lord Carnarvon", "Let's try a different valley. One with something in it"],
+            ["Howard", "I've found a jar"],
+            ["Lord Carnarvon", "What's in the jar?"],
+            ["Howard", "Sand"],
+          ],
+        ],
+      },
+      {
+        on: "egypt",
+        then: [
+          [
+            ["Lady Evelyn", "There are reporters in the hotel, in the garden and in the tomb"],
+            ["Howard", "One of them asked me whether the mummy is angry"],
+            ["Lady Evelyn", "I've been sent four hats shaped like a pyramid"],
+            ["", "Lord Carnarvon is offline"],
+            ["Newspapers", "IT'S A CURSE"],
+          ],
+          [
+            ["Newspapers", "Any news from Egypt?"],
+            ["Howard", "I've drawn a very good map of where nothing is"],
+            ["Lady Evelyn", "He's shown it to everybody"],
           ],
         ],
       },
@@ -295,6 +393,11 @@ export const chats: readonly Chat[] = [
             ["The lab", "THANK you"],
             ["Merlin", "Shame. It was quite pretty"],
           ],
+          [
+            ["Alec", "I'll look at it properly later"],
+            ["The lab", "Later WHEN"],
+            ["Merlin", "He's put a note on it. The note is going furry as well"],
+          ],
         ],
       },
       {
@@ -317,9 +420,72 @@ export const chats: readonly Chat[] = [
             ["Alec", "A teaspoon"],
           ],
           [
+            ["The lab", "We're clearing out the cupboards. Alec, is this yours? It says LOOK AT THIS"],
+            ["Alec", "Oh"],
+            ["Merlin", "Oh?"],
+            ["Alec", "Nobody clean ANYTHING"],
+          ],
+          [
             ["The lab", "Reminder: if you cut yourself, even slightly, go to hospital"],
             ["Merlin", "What can they do?"],
             ["The lab", "They can be very kind"],
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: "superman", name: "Comic idea (please reply)", me: "Jerry",
+    parts: [
+      {
+        on: "superman",
+        ask: [
+          ["Jerry", "So he's from another planet, and he can lift a car"],
+          ["Publisher", "Why are his pants on the outside?"],
+          ["Joe", "Movement"],
+          ["Publisher", "OK. $130, and we own him"],
+        ],
+        then: [
+          [
+            ["Jerry", "We've signed. $130!!"],
+            ["Joe", "That's $65 each"],
+            ["Publisher", "😊"],
+            ["Joe", "What does “forever” mean on page 1?"],
+          ],
+          [
+            ["Jerry", "You can print him, but he's ours"],
+            ["Publisher", "Nobody has ever asked for that"],
+            ["Joe", "That's because nobody ever reads the contract"],
+            ["Publisher", "Please don't tell the others"],
+          ],
+          [
+            ["Jerry", "No deal"],
+            ["Publisher", "That's all right. We've got a magician"],
+            ["Joe", "Can he lift a car?"],
+            ["Publisher", "He can say a word backwards"],
+          ],
+        ],
+      },
+      {
+        on: "superhero",
+        then: [
+          [
+            ["Joe", "I've just been to see it. I believed that he could fly"],
+            ["Jerry", "Our names are on the screen"],
+            ["Joe", "I know. I stayed for all of the credits"],
+            ["Publisher", "We're so proud of what you two made"],
+            ["Jerry", "Now he says it"],
+          ],
+          [
+            ["Joe", "I want the cape longer"],
+            ["Jerry", "He owns the studio, so it's getting longer"],
+            ["Publisher", "Could I have two tickets?"],
+            ["Jerry", "It'll cost you $130"],
+          ],
+          [
+            ["Joe", "Saw a film about a cowboy"],
+            ["Jerry", "Another one?"],
+            ["Joe", "He couldn't even lift the horse"],
           ],
         ],
       },
@@ -347,6 +513,12 @@ export const chats: readonly Chat[] = [
             ["Leo", "OK. I'll sign it myself"],
             ["", "The White House: Thank you for your message. We get a lot of messages"],
           ],
+          [
+            ["Albert", "I've told a journalist. It's faster"],
+            ["Leo", "Albert, the whole point was that Germany mustn't hear about it"],
+            ["Albert", "It was only a small newspaper"],
+            ["Edward", "It's on the front page of all of them"],
+          ],
         ],
         never: [
           ["Leo", "I've had a frightening idea"],
@@ -371,6 +543,12 @@ export const chats: readonly Chat[] = [
             ["Leo", "I wrote to ask them not to"],
             ["Albert", "I wish that I had not signed"],
             ["", "Nobody has written anything here for a long time"],
+          ],
+          [
+            ["Leo", "It's over. Nobody finished one"],
+            ["Edward", "We were THREE WEEKS away"],
+            ["Leo", "So were the Russians. And the British. And someone in a shed in Ohio"],
+            ["Albert", "This is the last time that I talk to a journalist"],
           ],
           [
             ["Leo", "It's over, and nobody built one"],
@@ -410,6 +588,13 @@ export const chats: readonly Chat[] = [
             ["Winston", "I am completely fine about it"],
             ["", "Winston has sent a voice message (47:12)"],
           ],
+          [
+            ["Edward (Halifax)", "Fine, but only until somebody better turns up"],
+            ["Winston", "I'm outside"],
+            ["Edward (Halifax)", "Somebody better, Winston"],
+            ["Edward (Halifax)", "Right. The whole army is stuck on a beach. Are you still outside?"],
+            ["Winston", "I never left"],
+          ],
         ],
         never: [
           ["Neville", "Good news. I've fixed the budget for drains"],
@@ -431,6 +616,69 @@ export const chats: readonly Chat[] = [
             ["Winston", "I've left you a voice message"],
             ["Edward (Halifax)", "I've seen it. It's three hours long"],
             ["", "Winston left the group"],
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: "bletchley", name: "Hut 8 (you did not see this group)", me: "Alan",
+    parts: [
+      {
+        on: "bletchley",
+        ask: [
+          ["Alan", "We can read their messages. We just can't read them all, as we've got nobody to type"],
+          ["Hugh", "I asked the boss"],
+          ["The boss", "And I've asked MY boss"],
+          ["Stuart", "We could write to Winston"],
+          ["The boss", "You can't just write to WINSTON"],
+        ],
+        then: [
+          [
+            ["Stuart", "I'm at the door of Number 10. They want to know who I am"],
+            ["Alan", "What did you say?"],
+            ["Stuart", "That I can't tell them"],
+            ["Winston", "ACTION THIS DAY. Give them everything"],
+            ["Hugh", "Forty typists have just walked in"],
+          ],
+          [
+            ["Alan", "I've filled in the form again"],
+            ["The boss", "Thank you. It's in the pile"],
+            ["Hugh", "How big is the pile?"],
+            ["The boss", "It has its own hut"],
+          ],
+          [
+            ["Alan", "I've rung the newspapers"],
+            ["Hugh", "Alan"],
+            ["Stuart", "ALAN"],
+            ["Hugh", "The Germans have changed everything. It's all gone"],
+            ["Alan", "On the other hand, eleven people have applied to be typists"],
+          ],
+        ],
+        never: [
+          ["Alan", "Has anybody got a hard crossword?"],
+          ["Hugh", "Done it"],
+          ["Stuart", "Done it backwards"],
+        ],
+      },
+      {
+        on: "atlantic",
+        then: [
+          [
+            ["A convoy", "Turned left as you said. Didn't see a single submarine"],
+            ["Hugh", "Lucky!"],
+            ["A convoy", "That's the ninth time that we've been lucky"],
+            ["Hugh", "Please stop counting"],
+          ],
+          [
+            ["A convoy", "Which way do we go?"],
+            ["Hugh", "We don't know any more"],
+            ["A convoy", "OK. We'll turn the lights off, and be quiet"],
+          ],
+          [
+            ["Hugh", "Watch out for submarines on Tuesday"],
+            ["A convoy", "It's Friday"],
+            ["Hugh", "Yes. Sorry"],
           ],
         ],
       },
@@ -461,6 +709,12 @@ export const chats: readonly Chat[] = [
             ["Monty", "It's only a bit of wind"],
             ["Monty", "It is not only a bit of wind"],
           ],
+          [
+            ["Ike", "Let's do the 19th. What does that look like?"],
+            ["Stagg (weather)", "Lovely, actually"],
+            ["Monty", "Everybody has to get off the boats now. They're not happy"],
+            ["Stagg (weather)", "I've got a funny feeling about the 19th"],
+          ],
         ],
         never: [
           ["Stagg (weather)", "Rain at first, then more rain"],
@@ -474,6 +728,12 @@ export const chats: readonly Chat[] = [
             ["Monty", "We're on the beach"],
             ["Ike", "I had written a note in case it failed. I can throw it away now"],
             ["Stagg (weather)", "It's raining again, by the way"],
+          ],
+          [
+            ["Stagg (weather)", "About the 19th"],
+            ["Ike", "You said LOVELY"],
+            ["Stagg (weather)", "It's the worst storm for decades. My hat is in Belgium"],
+            ["Monty", "August, then"],
           ],
           [
             ["Ike", "I wrote a note in case it failed. Here it is"],
@@ -518,6 +778,55 @@ export const chats: readonly Chat[] = [
     ],
   },
   {
+    id: "polio", name: "Vaccine day 💉", me: "Jonas",
+    parts: [
+      {
+        on: "salk",
+        ask: [
+          ["", "Church bells are ringing"],
+          ["A parent", "IT WORKS. Thank you thank you thank you"],
+          ["Jonas", "I'd just like to go back to the lab, please"],
+          ["Ed (TV)", "One question, live on air. Who owns the patent?"],
+        ],
+        then: [
+          [
+            ["Jonas", "The people. Could you patent the Sun?"],
+            ["Ed (TV)", "That's the best thing anyone has ever said on my programme"],
+            ["A lawyer", "We did look into patenting it, for the record"],
+            ["Jonas", "Not now, Steve"],
+          ],
+          [
+            ["Jonas", "Me"],
+            ["Ed (TV)", "Oh"],
+            ["Jonas", "I'm going to build a laboratory. By the sea"],
+            ["A parent", "How much is it for three children?"],
+          ],
+          [
+            ["Jonas", "I'd have to ask my lawyers"],
+            ["A lawyer", "Hello! Is everybody free on the 9th?"],
+            ["A factory", "Do we start, or not?"],
+            ["A lawyer", "How about the 16th?"],
+          ],
+        ],
+      },
+      {
+        on: "polio",
+        then: [
+          [
+            ["A parent", "They've opened the swimming pool again"],
+            ["Jonas", "Good. How's the water?"],
+            ["A parent", "Freezing. They won't get out"],
+          ],
+          [
+            ["A parent", "The next town has had it for years. When's our turn?"],
+            ["A factory", "You're on the list"],
+            ["Jonas", "How long is the list?"],
+          ],
+        ],
+      },
+    ],
+  },
+  {
     id: "montgomery", name: "Montgomery bus riders", me: "Rosa",
     parts: [
       {
@@ -541,6 +850,12 @@ export const chats: readonly Chat[] = [
             ["Jo Ann", "Nobody here will ever blame you for that"],
             ["Mr Nixon", "Claudette didn't, in March. She's fifteen"],
             ["Jo Ann", "The leaflet is written. I'm keeping it ready"],
+          ],
+          [
+            ["Rosa", "I got off. I'm walking"],
+            ["Jo Ann", "It's December. How far is it?"],
+            ["Rosa", "Far enough to think"],
+            ["Mr Nixon", "I'm coming to walk with you"],
           ],
         ],
       },
@@ -584,6 +899,12 @@ export const chats: readonly Chat[] = [
             ["Detroit", "We have a strap"],
             ["Paris", "We have a cigarette lighter"],
           ],
+          [
+            ["Volvo", "You can all use it, for a small fee"],
+            ["Detroit", "How small?"],
+            ["Volvo", "Per belt"],
+            ["Paris", "We'll put one in. The passenger can hold on to the driver"],
+          ],
         ],
       },
     ],
@@ -612,6 +933,12 @@ export const chats: readonly Chat[] = [
             ["Drug company", "You're a star!"],
             ["Dr Kelsey", "I'd still like to see those trials"],
             ["", "Drug company has muted this chat"],
+          ],
+          [
+            ["Dr Kelsey", "Approved, but it needs a warning about tingling fingers"],
+            ["Drug company", "Can we write it quite small?"],
+            ["Dr Kelsey", "I still have a bad feeling about this"],
+            ["Drug company", "We can write that small too"],
           ],
         ],
       },
@@ -670,6 +997,13 @@ export const chats: readonly Chat[] = [
             ["NASA", "Thank you for being realistic"],
             ["Nikita (USSR)", "🥱"],
           ],
+          [
+            ["Jack (USA)", "Nikita, do you want to go to the Moon together?"],
+            ["Nikita (USSR)", "Is this a trick?"],
+            ["Jack (USA)", "No"],
+            ["Nikita (USSR)", "That's what somebody would say if it was a trick"],
+            ["NASA", "Sorry, has anybody asked whose spacesuit plugs into whose"],
+          ],
         ],
         never: [
           ["Jack (USA)", "The Moon looks nice tonight"],
@@ -685,6 +1019,13 @@ export const chats: readonly Chat[] = [
             ["Mike", "I'm still in the car"],
             ["NASA", "🎉🎉🎉"],
           ],
+          [
+            ["Neil", "On three. One, two"],
+            ["Alexei", "Is it ON three, or AFTER three?"],
+            ["Neil", "We've had eleven months of meetings about this, Alexei"],
+            ["NASA", "🎉"],
+            ["Nikita (USSR)", "🎉"],
+          ],
           [],
           [
             ["Neil", "Lap 412"],
@@ -694,6 +1035,59 @@ export const chats: readonly Chat[] = [
           [
             ["Neil", "Is anyone else in this group a pilot?"],
             ["Buzz", "Me. I fly to Cleveland"],
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: "beatles", name: "Audition results 🎸", me: "Brian (manager)",
+    parts: [
+      {
+        on: "decca",
+        ask: [
+          ["Brian (manager)", "How did we do? We drove for ten hours, in the snow"],
+          ["John", "We were terrible"],
+          ["Paul", "We were nervous"],
+          ["Pete", "I was fine"],
+        ],
+        then: [
+          [
+            ["Decca", "It's a no. Guitar groups are on the way out"],
+            ["Brian (manager)", "Who did you sign?"],
+            ["Decca", "A guitar group"],
+            ["Decca", "They live nearer"],
+            ["George M (another label)", "Hello, I do comedy records mostly. Could I hear the tape?"],
+          ],
+          [
+            ["Decca", "Welcome! We've bought you matching jackets"],
+            ["John", "Can we play one of our own?"],
+            ["Decca", "You write your OWN?"],
+            ["Decca", "No"],
+          ],
+          [
+            ["Decca", "We'd like the one at the back"],
+            ["Pete", "😎"],
+            ["Paul", "What about us?"],
+            ["Decca", "Good luck!"],
+            ["John", "Does anyone have Ringo's number?"],
+          ],
+        ],
+      },
+      {
+        on: "beatles",
+        then: [
+          [
+            ["Paul", "73 MILLION people"],
+            ["John", "I can't hear anything"],
+            ["George", "What?"],
+            ["Ringo", "WHAT?"],
+            ["Decca", "Hi boys! Remember us?"],
+          ],
+          [
+            ["Paul", "There were eleven people in tonight, and a dog"],
+            ["John", "The dog asked for his money back"],
+            ["Ringo", "I'm at Butlin's all summer, if anyone wants a drummer"],
           ],
         ],
       },
@@ -722,6 +1116,14 @@ export const chats: readonly Chat[] = [
           [
             ["Vasily", "Yes"],
             ["", "Torpedo sent"],
+          ],
+          [
+            ["Vasily", "Could I just read the orders again?"],
+            ["Captain Savitsky", "They're in the safe"],
+            ["Vasily", "Where's the key?"],
+            ["Maslennikov", "In my jacket. My jacket's in the wash"],
+            ["Captain Savitsky", "I can't breathe"],
+            ["Vasily", "There's air upstairs. Just saying"],
           ],
         ],
         never: [
@@ -774,6 +1176,162 @@ export const chats: readonly Chat[] = [
     ],
   },
   {
+    id: "apollo13", name: "Houston 🛠️", me: "Gene (Houston)",
+    parts: [
+      {
+        on: "apollo13",
+        ask: [
+          ["Jack S", "OK Houston, we've had a problem here"],
+          ["Gene (Houston)", "What kind?"],
+          ["Jim", "Something is leaking into space. I think it's the thing that we breathe"],
+          ["Gene (Houston)", "Quick way home, or safe way home?"],
+        ],
+        then: [
+          [
+            ["Gene (Houston)", "Round the Moon. Everybody into the lander"],
+            ["Jim", "It's made for two people"],
+            ["Gene (Houston)", "Be nice to each other"],
+            ["Jack S", "It's 3 degrees in here"],
+            ["Houston engineers", "Do you have a sock, a plastic bag and some tape? We've got an idea"],
+            ["", "Four days later"],
+            ["Jim", "Splashdown 🌊"],
+          ],
+          [
+            ["Gene (Houston)", "Light the main engine"],
+            ["Jim", "OK. In three, two"],
+            ["", "Not delivered"],
+            ["Gene (Houston)", "Apollo 13, this is Houston"],
+          ],
+          [
+            ["Gene (Houston)", "Give me an hour. I want facts"],
+            ["Jim", "The lights are going off"],
+            ["Gene (Houston)", "Fact noted. Get into the lander"],
+            ["Jack S", "Can we have the heating on?"],
+            ["Houston engineers", "No"],
+          ],
+        ],
+        never: [
+          ["Jim", "I'd love to go to the Moon one day"],
+          ["Gene (Houston)", "We've got a very good simulator"],
+          ["Jack S", "It's a cupboard with a window"],
+        ],
+      },
+    ],
+  },
+  {
+    id: "kodak", name: "Camera with no film??", me: "Steve (engineer)",
+    parts: [
+      {
+        on: "kodak",
+        ask: [
+          ["Steve (engineer)", "I've made a camera out of spare parts and a cassette recorder"],
+          ["The boss", "Where does the film go?"],
+          ["Steve (engineer)", "That's the thing"],
+          ["Film department", "Sorry, WHAT?"],
+        ],
+        then: [
+          [
+            ["The boss", "Lovely. Don't tell anyone"],
+            ["Steve (engineer)", "For how long?"],
+            ["The boss", "How long do you think it'll be until people want this?"],
+            ["Steve (engineer)", "Fifteen or twenty years"],
+            ["The boss", "Then we've got ages"],
+          ],
+          [
+            ["The boss", "Put it in the shops"],
+            ["Steve (engineer)", "It weighs as much as a baby"],
+            ["The boss", "Then people will be used to it"],
+            ["Film department", "😡"],
+          ],
+          [
+            ["The boss", "Japan wants to know if they can make one"],
+            ["Steve (engineer)", "Can they?"],
+            ["The boss", "For a dollar each"],
+            ["Film department", "Traitor"],
+          ],
+        ],
+      },
+      {
+        on: "film",
+        then: [
+          [
+            ["The boss", "We're out of money"],
+            ["Steve (engineer)", "I did show you something in 1975"],
+            ["The boss", "Was that the toaster?"],
+            ["", "Film department has left the building"],
+          ],
+          [
+            ["Steve (engineer)", "There's one in every phone"],
+            ["The boss", "And you can still order prints!"],
+            ["Steve (engineer)", "Has anybody?"],
+            ["Film department", "My mum"],
+          ],
+          [
+            ["The boss", "Another cheque"],
+            ["Steve (engineer)", "What do we make these days?"],
+            ["The boss", "Phone calls"],
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: "microsoft", name: "IBM project (wear a tie)", me: "Bill",
+    parts: [
+      {
+        on: "microsoft",
+        ask: [
+          ["IBM", "We require an operating system. In secret. By the summer"],
+          ["Bill", "Of course"],
+          ["Paul A", "Bill, we haven't got one"],
+          ["Bill", "Of COURSE"],
+        ],
+        then: [
+          [
+            ["Bill", "You pay a small fee, and we can sell it to other people as well"],
+            ["IBM", "What other people?"],
+            ["Bill", "Oh, nobody"],
+            ["Paul A", "I've bought one from a man across town. It's called Quick and Dirty"],
+            ["IBM", "Pardon?"],
+          ],
+          [
+            ["Bill", "One big cheque, and it's all yours"],
+            ["IBM", "Done"],
+            ["Paul A", "We're rich"],
+            ["Bill", "Is this the biggest that we'll ever be?"],
+          ],
+          [
+            ["Bill", "We don't do those. Try the man down the coast"],
+            ["IBM", "He was out flying his plane"],
+            ["Bill", "Try again on a cloudy day"],
+          ],
+        ],
+      },
+      {
+        on: "windows",
+        then: [
+          [
+            ["Paul A", "People are queueing at midnight. For an OPERATING SYSTEM"],
+            ["Bill", "I'm dancing"],
+            ["Paul A", "I've seen it. Please stop"],
+            ["IBM", "Could we have a quick look at that contract?"],
+          ],
+          [
+            ["IBM", "Good morning. Your computer is ready. It is beige"],
+            ["Bill", "Do you come in any other colours?"],
+            ["IBM", "Light beige"],
+          ],
+          [
+            ["Paul A", "What kind of computer have you got?"],
+            ["Bill", "A Tandy. You?"],
+            ["Paul A", "An Atari"],
+            ["Bill", "I'll read the file to you over the phone"],
+          ],
+        ],
+      },
+    ],
+  },
+  {
     id: "bunker", name: "Night shift, bunker 15", me: "Stanislav",
     parts: [
       {
@@ -796,6 +1354,13 @@ export const chats: readonly Chat[] = [
             ["Stanislav", "It says that five are coming. I'm reporting what it says"],
             ["Headquarters", "Understood"],
           ],
+          [
+            ["Stanislav", "I don't know"],
+            ["Headquarters", "You don't KNOW?"],
+            ["Stanislav", "If they're real, they'll be here in half an hour. Then we'll know"],
+            ["Headquarters", "That's a terrible plan"],
+            ["Stanislav", "I'm open to others"],
+          ],
         ],
         never: [
           ["Computer", "NOTHING DETECTED"],
@@ -815,6 +1380,46 @@ export const chats: readonly Chat[] = [
             ["Computer", "SORRY. IT WAS THE SUN ON SOME CLOUDS"],
             ["Stanislav", "Headquarters?"],
             ["", "Not delivered"],
+          ],
+          [
+            ["Headquarters", "It's been seventeen minutes. Has anything landed?"],
+            ["Stanislav", "A moth"],
+            ["Headquarters", "We're putting you down as “unhelpful”"],
+            ["Computer", "SORRY. IT WAS THE SUN ON SOME CLOUDS"],
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: "coke", name: "Customer feedback 🥤", me: "Coca-Cola",
+    parts: [
+      {
+        on: "coke",
+        ask: [
+          ["Coca-Cola", "Hi all! We've made it better. Nearly 200,000 people tried it, and most of them liked it more"],
+          ["A customer", "PUT IT BACK"],
+          ["Phone line", "That's 1,500 calls today"],
+          ["Phone line", "One of them was crying"],
+        ],
+        then: [
+          [
+            ["Coca-Cola", "It's back"],
+            ["A customer", "😭😭😭"],
+            ["A customer", "I've bought it for my grandchildren"],
+            ["Pepsi", "So was this the plan all along?"],
+            ["Coca-Cola", "We're not that clever"],
+          ],
+          [
+            ["Coca-Cola", "Give it time. You'll get to love it"],
+            ["A customer", "I've got 900 bottles of the old one, and a dog"],
+            ["Pepsi", "We've given everybody the day off 🎉"],
+          ],
+          [
+            ["Coca-Cola", "Introducing Newer Coke"],
+            ["A customer", "This is just the old one"],
+            ["Coca-Cola", "It's NEWER"],
+            ["Pepsi", "I'm getting some popcorn"],
           ],
         ],
       },
@@ -843,6 +1448,13 @@ export const chats: readonly Chat[] = [
             ["Reporter", "OK"],
             ["Egon", "Thank you for reading the note"],
             ["Harald (border)", "Quiet night. Good sandwich"],
+          ],
+          [
+            ["Günter", "Tomorrow. You need a passport and a stamp"],
+            ["Egon", "You READ it 🥹"],
+            ["Reporter", "Where do you get the stamp?"],
+            ["Harald (border)", "Please don't say here"],
+            ["Günter", "At the border"],
           ],
         ],
       },
@@ -894,6 +1506,11 @@ export const chats: readonly Chat[] = [
             ["Linus", "Rules are rules"],
             ["User 2", "I've posted you the 40 cents"],
           ],
+          [
+            ["Linus", "I've put it in a box. Forty dollars"],
+            ["User 2", "But I fixed half the bugs for you"],
+            ["Linus", "Thirty-five dollars"],
+          ],
         ],
         never: [
           ["Linus", "I've written an operating system. Who wants it?"],
@@ -938,12 +1555,76 @@ export const chats: readonly Chat[] = [
             ["CERN", "Ten francs a link, then"],
             ["", "49 servers left the group"],
           ],
+          [
+            ["CERN", "This is too good for the public"],
+            ["Tim", "They'd love it"],
+            ["CERN", "They'd put pictures of their cats on it"],
+            ["Tim", "What's wrong with that?"],
+            ["", "Physicists have shared 40,000 graphs"],
+          ],
         ],
         never: [
           ["Tim", "I've linked all of our documents together"],
           ["CERN", "On which computer?"],
           ["Tim", "Mine"],
           ["CERN", "We'll come over and look on Thursday"],
+        ],
+      },
+    ],
+  },
+  {
+    id: "potter", name: "Slush pile 📚", me: "Nigel (Bloomsbury)",
+    parts: [
+      {
+        on: "potter",
+        ask: [
+          ["Joanne", "Hello. I've written a book about a boy who finds out that he's a wizard"],
+          ["Barry (editor)", "I like it"],
+          ["Nigel (Bloomsbury)", "It's very long. I'll give a chapter to Alice"],
+          ["Alice (8)", "Dad. Where's the rest?"],
+        ],
+        then: [
+          [
+            ["Nigel (Bloomsbury)", "Fine. We're buying the wizard"],
+            ["Alice (8)", "I TOLD you"],
+            ["Barry (editor)", "Joanne, it's wonderful. Do keep your day job, though"],
+            ["Joanne", "How many are you printing?"],
+            ["Barry (editor)", "500"],
+          ],
+          [
+            ["Nigel (Bloomsbury)", "It's bedtime"],
+            ["Alice (8)", "But what happens to the BOY"],
+            ["Nigel (Bloomsbury)", "Nobody knows. Good night"],
+            ["", "Alice (8) will never forget this"],
+          ],
+          [
+            ["Barry (editor)", "We love it! Could he not be a wizard?"],
+            ["Joanne", "What would he be?"],
+            ["Barry (editor)", "Good at noticing things"],
+            ["Alice (8)", "This is worse"],
+          ],
+        ],
+      },
+      {
+        on: "magic",
+        then: [
+          [
+            ["Barry (editor)", "Eleven million. In a day"],
+            ["Joanne", "I did keep my day job for a bit"],
+            ["Alice (8)", "I'm 19 now, and I'd like my percentage"],
+            ["Nigel (Bloomsbury)", "…"],
+          ],
+          [
+            ["Joanne", "Book ten is done"],
+            ["Barry (editor)", "Is it the caretaker?"],
+            ["Joanne", "It's always the caretaker"],
+            ["Alice (8)", "It should have been a WIZARD"],
+          ],
+          [
+            ["Alice (8)", "I'm 19 now, and I still want to know what happened to the boy"],
+            ["Nigel (Bloomsbury)", "Which boy?"],
+            ["Alice (8)", "You KNOW which boy"],
+          ],
         ],
       },
     ],
@@ -969,6 +1650,12 @@ export const chats: readonly Chat[] = [
             ["Gil (Apple)", "We've chosen Jean-Louis"],
             ["Steve (NeXT)", "OK. I'm going to make a film about a fish"],
             ["Jean-Louis (Be)", "Where do I park?"],
+          ],
+          [
+            ["Gil (Apple)", "Actually, we're going to finish our own"],
+            ["Steve (NeXT)", "How long have you been saying that?"],
+            ["Gil (Apple)", "It's nearly ready"],
+            ["Jean-Louis (Be)", "I sold my car for this meeting"],
           ],
         ],
         never: [
@@ -1014,6 +1701,12 @@ export const chats: readonly Chat[] = [
           [
             ["George (Excite)", "Deal. It can go under the horoscopes"],
             ["Sergey", "Great, I've got an essay due"],
+          ],
+          [
+            ["George (Excite)", "We'll take a tenth"],
+            ["Sergey", "Which tenth?"],
+            ["George (Excite)", "The bit that makes money"],
+            ["Larry", "We haven't got one of those yet"],
           ],
         ],
         never: [
@@ -1064,6 +1757,13 @@ export const chats: readonly Chat[] = [
             ["Reed", "We had some other ideas too"],
             ["Blockbuster", "Do they involve stamps?"],
           ],
+          [
+            ["Blockbuster", "No thanks. We'll just do it ourselves"],
+            ["Marc", "Our idea?"],
+            ["Blockbuster", "Envelopes aren't an IDEA"],
+            ["Reed", "It took us two hundred tries to get the envelope right"],
+            ["", "Blockbuster has posted 4,000 broken DVDs"],
+          ],
         ],
         never: [
           ["Reed", "We post DVDs to people. They order from a catalogue"],
@@ -1080,10 +1780,74 @@ export const chats: readonly Chat[] = [
             ["", "“Are you still there?” Blockbuster has not replied"],
           ],
           [
+            ["Reed", "We've got the first two films"],
+            ["Blockbuster", "And we've got the third one"],
+            ["Reed", "People will need both of us, then"],
+            ["Blockbuster", "Isn't that just cable?"],
+          ],
+          [
             ["Reed", "Have you got the one with the shark?"],
             ["Blockbuster", "It's out until Tuesday"],
             ["Reed", "The other one with the shark?"],
             ["Blockbuster", "You have a fine"],
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: "wikipedia", name: "Encyclopedia editors", me: "Jimmy",
+    parts: [
+      {
+        on: "wikipedia",
+        ask: [
+          ["Larry S", "Good news! Article 21 has passed all seven steps"],
+          ["Jimmy", "How long did that take?"],
+          ["Larry S", "A year"],
+          ["A professor", "I still have some questions about article 4"],
+        ],
+        then: [
+          [
+            ["Jimmy", "Anyone can edit it now"],
+            ["Larry S", "Anyone?"],
+            ["", "The page “Horse” has been changed 400 times"],
+            ["A stranger", "hi. horses have 6 legs"],
+            ["Another stranger", "Fixed it. And I've added a source"],
+            ["Larry S", "Why is this working?"],
+          ],
+          [
+            ["Larry S", "We've found three more professors"],
+            ["A professor", "I've got a few comments on the comma"],
+            ["Jimmy", "Which comma?"],
+            ["A professor", "All of them"],
+          ],
+          [
+            ["Jimmy", "It's ten dollars a month now"],
+            ["A professor", "Finally, I'm being paid"],
+            ["", "2 people subscribed"],
+            ["Larry S", "One of them is my mum"],
+          ],
+        ],
+        never: [
+          ["Jimmy", "I've had an idea for an encyclopedia that writes itself"],
+          ["Larry S", "Where would we put it?"],
+          ["Jimmy", "That's the bit I'm stuck on"],
+        ],
+      },
+      {
+        on: "britannica",
+        then: [
+          [
+            ["Britannica", "We've stopped printing. It was a good couple of centuries"],
+            ["Jimmy", "I'm sorry"],
+            ["Britannica", "I looked myself up on your site. It's quite fair, actually"],
+            ["A stranger", "I wrote that 🙂"],
+          ],
+          [
+            ["Britannica", "Knock knock"],
+            ["Jimmy", "Is it the encyclopedia man again?"],
+            ["Britannica", "32 volumes. There's a free atlas"],
+            ["Larry S", "We've already got a set. It's holding up the table"],
           ],
         ],
       },
@@ -1111,6 +1875,14 @@ export const chats: readonly Chat[] = [
             ["Mark", "OK, yes"],
             ["The board", "🎉🏡🎉"],
             ["Yahoo", "Great! We're putting it between the weather and the crossword"],
+          ],
+          [
+            ["Mark", "Two billion"],
+            ["Yahoo", "😂"],
+            ["", "Yahoo left the group"],
+            ["The board", "Mark"],
+            ["Mark", "Oh no. What a shame"],
+            ["The board", "You're smiling in your picture"],
           ],
         ],
         never: [
@@ -1159,6 +1931,13 @@ export const chats: readonly Chat[] = [
             ["Lehman", "Thank you!! Drinks on us"],
             ["Lehman", "On you"],
             ["Another bank", "Hi! Quick one"],
+          ],
+          [
+            ["US government", "Nobody leaves this room until you've all chipped in"],
+            ["A big bank", "I did it last time"],
+            ["A British bank", "I was only passing"],
+            ["Lehman", "You're all so kind 🥹"],
+            ["Another bank", "What did we just buy?"],
           ],
         ],
         never: [
@@ -1212,6 +1991,13 @@ export const chats: readonly Chat[] = [
             ["Tower", "Flight 1549?"],
             ["", "Not delivered"],
           ],
+          [
+            ["Sully", "Teterboro. Can we get in there?"],
+            ["Tower", "Yes, runway 1"],
+            ["Jeff (co-pilot)", "It's too far"],
+            ["Tower", "Flight 1549, turn right for runway 1"],
+            ["", "Not delivered"],
+          ],
         ],
       },
     ],
@@ -1240,6 +2026,12 @@ export const chats: readonly Chat[] = [
             ["Backbencher 1", "Right, then I'd like to say something about Europe"],
             ["", "Dave muted this group"],
           ],
+          [
+            ["Dave", "Stay, leave, or stay and grumble"],
+            ["Backbencher 1", "Can I have two?"],
+            ["George", "Dave, this is somehow worse"],
+            ["Dave", "Everyone gets what they want 😎"],
+          ],
         ],
         never: [
           ["Backbencher 1", "Bananas should be straight"],
@@ -1258,6 +2050,13 @@ export const chats: readonly Chat[] = [
             ["", "Everyone is typing…"],
           ],
           [
+            ["Backbencher 1", "Leave got 33%, so we won"],
+            ["George", "Stay got 33% as well"],
+            ["Dave", "Grumble got 34%"],
+            ["Backbencher 2", "Grumble is just leave with better manners"],
+            ["", "A poll has started: “What did the poll mean?”"],
+          ],
+          [
             ["Backbencher 2", "Brussels has written to us about kettles"],
             ["George", "Did you read it?"],
             ["Backbencher 2", "I don't need to READ it"],
@@ -1266,6 +2065,41 @@ export const chats: readonly Chat[] = [
             ["Backbencher 1", "What if the countries of Europe had a sort of club?"],
             ["Dave", "Go on"],
             ["Backbencher 2", "I'd like to leave it"],
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: "cave", name: "Tham Luang rescue", me: "Rick (diver)",
+    parts: [
+      {
+        on: "cave",
+        ask: [
+          ["Rick (diver)", "We've found them. All thirteen, alive"],
+          ["Coach Ek", "Thank you. The boys would like to know what day it is"],
+          ["Thai Navy", "More rain is coming. We need to choose a way out"],
+          ["Doctor Harry", "None of the ways are good"],
+        ],
+        then: [
+          [
+            ["Doctor Harry", "They'll be asleep the whole way. They won't be frightened"],
+            ["Rick (diver)", "First one's out"],
+            ["Rick (diver)", "That's four today"],
+            ["Thai Navy", "Twelve boys and the coach. Everybody is out"],
+            ["Thai Navy", "This was for Saman"],
+          ],
+          [
+            ["Thai Navy", "We can carry food in for months, if we have to"],
+            ["Doctor Harry", "The oxygen is down to 15%"],
+            ["Coach Ek", "The boys say not to worry. They'd like some fried chicken"],
+            ["Rick (diver)", "It's raining again"],
+          ],
+          [
+            ["A drilling team", "We've started. It's a very big mountain"],
+            ["Rick (diver)", "Do you know where they are?"],
+            ["A drilling team", "Roughly"],
+            ["Rick (diver)", "We'll keep practising, then"],
           ],
         ],
       },
@@ -1295,6 +2129,12 @@ export const chats: readonly Chat[] = [
             ["A vaccine lab", "Any news?"],
             ["A vaccine lab", "Any news?"],
           ],
+          [
+            ["Dr Zhang", "I'm sending it to six labs. Please don't tell anyone"],
+            ["Eddie (Sydney)", "What do I say if someone asks how I know?"],
+            ["Dr Zhang", "Say that you're very clever"],
+            ["A vaccine lab", "We've cancelled the weekend. We can't say why"],
+          ],
         ],
         never: [
           ["Dr Zhang", "I've decoded it. I'm sending the letters by post"],
@@ -1311,6 +2151,13 @@ export const chats: readonly Chat[] = [
             ["A vaccine lab", "The first person to get it was a grandmother called Margaret. She wore a Christmas jumper"],
           ],
           [
+            ["A vaccine lab", "It works. We've made enough for one town"],
+            ["Eddie (Sydney)", "Which town?"],
+            ["A vaccine lab", "That's what everybody keeps asking"],
+            ["Another lab", "How did you start so early?"],
+            ["A vaccine lab", "We're very clever"],
+          ],
+          [
             ["A vaccine lab", "We've only just started"],
             ["Eddie (Sydney)", "And the tests?"],
             ["A vaccine lab", "Those as well"],
@@ -1318,6 +2165,41 @@ export const chats: readonly Chat[] = [
           [
             ["Eddie (Sydney)", "Page 4 of your letter got wet"],
             ["Dr Zhang", "I'll send it again"],
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: "paris", name: "COP21 (196 members) 🌍", me: "John (USA)",
+    parts: [
+      {
+        on: "paris",
+        ask: [
+          ["France", "Final text, everybody! Shall we?"],
+          ["A lawyer", "Funny that you should say that"],
+          ["A lawyer", "Page 21. It says “shall”. Yesterday it was “should”"],
+          ["John (USA)", "If it's “shall”, I can't sign it"],
+        ],
+        then: [
+          [
+            ["France", "It's a typing mistake. We'll change it"],
+            ["", "France read out eleven boring corrections very quickly"],
+            ["France", "No objections? 🔨"],
+            ["", "196 people are hugging"],
+            ["John (USA)", "What a beautiful word “should” is"],
+          ],
+          [
+            ["John (USA)", "OK. We'll sign it as it is"],
+            ["A lawyer", "Then the Senate has to vote on it"],
+            ["John (USA)", "How do you think that'll go?"],
+            ["A lawyer", "I shall not say"],
+          ],
+          [
+            ["", "John (USA) left the group"],
+            ["France", "Over one WORD?"],
+            ["A small island", "We were nearly there"],
+            ["France", "Let's do it anyway. Someone move the chairs closer together"],
           ],
         ],
       },
@@ -1344,6 +2226,12 @@ export const chats: readonly Chat[] = [
             ["Google", "Let's keep this one to ourselves"],
             ["Researchers", "OK. But we'd made badges"],
           ],
+          [
+            ["Google", "You can publish the title"],
+            ["Google", "The rest is two cents a word"],
+            ["A small lab", "Attention is all we can afford"],
+            ["Researchers", "We'd made badges"],
+          ],
         ],
         never: [
           ["Researchers", "We've made a computer finish a sentence"],
@@ -1357,6 +2245,12 @@ export const chats: readonly Chat[] = [
             ["A small lab", "We've put a chatbot online. It's only a preview"],
             ["", "100 million people joined"],
             ["Google", "Wait, isn't that ours?"],
+          ],
+          [
+            ["A small lab", "Meet our chatbot, Milo!"],
+            ["Another lab", "Meet our chatbot, Luna!"],
+            ["Google", "Hello to you both. Your bills are ready"],
+            ["Computer", "Hi! I'm Milo. I mean Luna. How can I help?"],
           ],
           [
             ["Google", "Ours can chat"],
@@ -1395,6 +2289,13 @@ export const chats: readonly Chat[] = [
             ["The board", "We're standing by our decision"],
             ["", "738 people left"],
             ["The board", "Does anybody know how to turn on the lights?"],
+          ],
+          [
+            ["The board", "Good news, we've found a new owner"],
+            ["Staff", "WHO"],
+            ["", "The board added A rival"],
+            ["A rival", "Hello! We've read your code of conduct. We've got some notes"],
+            ["Sam", "I'm still here, by the way"],
           ],
         ],
         never: [

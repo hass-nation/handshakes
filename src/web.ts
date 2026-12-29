@@ -1,5 +1,5 @@
-import type { Moment, Outcome, Timeline } from "./history.ts";
-import { unfold } from "./history.ts";
+import type { Moment, Timeline } from "./history.ts";
+import { choices, endings, pick, picked, unfold } from "./history.ts";
 
 /** One moment feeding into a later one. */
 export interface Strand {
@@ -10,8 +10,6 @@ export interface Strand {
   readonly threat: boolean;
 }
 
-const outcomes = (m: Moment): readonly Outcome[] => (m.kind === "event" ? m.outcomes : [m.real, m.other]);
-
 /** Every way that one moment can directly affect another, in order. */
 export function strands(history: readonly Moment[]): Strand[] {
   const found: Strand[] = [];
@@ -20,7 +18,7 @@ export function strands(history: readonly Moment[]): Strand[] {
     const wants = new Set(conditions.flatMap(([yes]) => yes ?? []));
     const fears = new Set(conditions.flatMap(([, no]) => no ?? []));
     for (const from of history.slice(0, i)) {
-      const made = new Set(outcomes(from).flatMap((o) => o.makes ?? []));
+      const made = new Set(endings(from).flatMap((o) => o.makes ?? []));
       const facts = [...made].filter((f) => wants.has(f) || fears.has(f));
       if (facts.length) found.push({ from: from.id, to: to.id, facts, threat: !facts.some((f) => wants.has(f)) });
     }
@@ -40,13 +38,18 @@ export function lit(all: readonly Strand[], before: Timeline, after: Timeline): 
   );
 }
 
-/** How many other moments would change if this one decision were flipped back or forth. */
+/** The most other moments that would change if this one decision were answered differently. */
 export function reach(history: readonly Moment[], flipped: ReadonlySet<string>, id: string): number {
+  const d = history.find((m) => m.id === id);
+  if (d?.kind !== "decision") return 0;
   const now = unfold(history, flipped);
-  const toggled = new Set(flipped);
-  if (!toggled.delete(id)) toggled.add(id);
-  const then = unfold(history, toggled);
-  return history.filter((m) => m.id !== id && now.get(m.id) !== then.get(m.id)).length;
+  const current = picked(d, flipped);
+  const changes = choices(d).map((_, i) => {
+    if (i === current) return 0;
+    const then = unfold(history, pick(flipped, d, i));
+    return history.filter((m) => m.id !== id && now.get(m.id) !== then.get(m.id)).length;
+  });
+  return Math.max(...changes);
 }
 
 export interface Point {

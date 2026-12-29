@@ -42,7 +42,7 @@ export const stories: readonly Story[] = [
     id: "history",
     name: "Real history",
     title: "What if they had decided differently?",
-    lead: "Twenty-seven people and groups made choices that shaped the world since 1914. Change any of them, and everything that depended on it changes too, however many years later.",
+    lead: "Forty people and groups made choices that shaped the world since 1914. Change any of them, and everything that depended on it changes too, however many years later.",
     unchanged: "This is history as it happened.",
     original: "What really happened: ",
     undo: "Put history back",

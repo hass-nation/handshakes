@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { blame, unfold } from "../src/history.ts";
+import { blame, choices, endings, unfold } from "../src/history.ts";
 import type { Moment } from "../src/history.ts";
 import { momentsIn, stories } from "../src/stories.ts";
 import { avengers } from "../src/stories/avengers.ts";
@@ -35,7 +35,7 @@ for (const { name, moments } of stories) {
     for (const m of moments) {
       assert.ok(m.year >= year, m.id);
       year = m.year;
-      const outcomes = m.kind === "event" ? m.outcomes : [m.real, m.other];
+      const outcomes = endings(m);
       const uses = m.kind === "event" ? m.outcomes.flatMap((o) => [...(o.if ?? []), ...(o.unless ?? [])]) : [...(m.needs ?? []), ...(m.unless ?? [])];
       for (const f of uses) assert.ok(known.has(f), `${m.id} uses unknown fact "${f}"`);
       for (const o of outcomes) for (const f of o.makes ?? []) known.add(f);
@@ -161,4 +161,19 @@ test("if Halifax makes peace in 1940, the Cold War reaches the Channel", () => {
 test("a student's licence in 1992 decides what the fastest computers run in 2017", () => {
   assert.equal(title(century, ["torvalds"], "linux"), "Every fast computer runs something different");
   assert.deepEqual(blame(century, new Set(["torvalds", "parks"]), "linux"), ["torvalds"]);
+});
+
+test("a third choice can lead somewhere that neither of the others does", () => {
+  assert.equal(title(century, ["kennedy~2"], "moon"), "Two people step onto the Moon at the same time");
+  assert.deepEqual(blame(century, new Set(["kennedy~2", "salk"]), "moon"), ["kennedy~2"]);
+  // Winding up with the same history by a different road is possible too.
+  assert.equal(title(century, ["halifax~2"], "wall"), title(century, [], "wall"));
+});
+
+test("every real decision has at least three choices, each with its own name", () => {
+  for (const m of century) {
+    if (m.kind !== "decision") continue;
+    const labels = choices(m).map((c) => c.label);
+    assert.ok(labels.length >= 3 && new Set(labels).size === labels.length, m.id);
+  }
 });

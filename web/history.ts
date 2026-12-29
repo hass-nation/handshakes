@@ -1,8 +1,8 @@
-import { unfold } from "../src/history.ts";
+import { pick, picked, unfold } from "../src/history.ts";
 import type { Decision, Moment, Outcome } from "../src/history.ts";
 import { momentsIn, stories } from "../src/stories.ts";
 import type { Section } from "../src/stories.ts";
-import { because, flippedInAddress, h, pageAddress, storyMenu, wantedStory } from "./shared.ts";
+import { answers, because, flippedInAddress, h, pageAddress, storyMenu, wantedStory } from "./shared.ts";
 
 const story = wantedStory();
 const { moments, sections } = story;
@@ -32,22 +32,13 @@ function branch(): SVGElement {
   return svg;
 }
 
-function choose(id: string, flip: boolean): void {
-  if (flip) flipped.add(id);
-  else flipped.delete(id);
+function choose(d: Decision, index: number): void {
+  flipped = pick(flipped, d, index);
   render();
 }
 
 function buttons(d: Decision): HTMLElement {
-  const option = (o: Decision["real"], flip: boolean) => {
-    const b = h("button", "", o.label);
-    b.type = "button";
-    b.id = `${d.id}-${flip ? "other" : "real"}`;
-    b.setAttribute("aria-pressed", String(flipped.has(d.id) === flip));
-    b.onclick = () => choose(d.id, flip);
-    return b;
-  };
-  return h("div", "options", option(d.real, false), option(d.other, true));
+  return h("div", "options", ...answers(d, flipped, (index) => choose(d, index)));
 }
 
 function row(m: Moment, now: Outcome | null, forked: boolean): HTMLLIElement {
@@ -154,7 +145,7 @@ function render(): void {
   // Only count choices that still come up. The rest have no effect.
   const hidden = decisions.filter((d) => !real.get(d.id));
   const found = hidden.filter((d) => now.get(d.id)).length;
-  const made = decisions.filter((d) => flipped.has(d.id) && now.get(d.id)).length;
+  const made = decisions.filter((d) => picked(d, flipped) && now.get(d.id)).length;
   const events = moments.filter((m) => m.kind === "event" && (now.get(m.id) || real.get(m.id)));
   const different = events.filter((m) => now.get(m.id) !== real.get(m.id)).length;
   status.textContent = made
@@ -173,7 +164,7 @@ function fromAddress(): void {
   const era = new URLSearchParams(location.search).get("era");
   section =
     sections?.find((s) => s.id === era) ??
-    sections?.find((s) => momentsIn(story, s).some((m) => flipped.has(m.id))) ??
+    sections?.find((s) => momentsIn(story, s).some((m) => m.kind === "decision" && picked(m, flipped))) ??
     sections?.[0];
   render();
 }
