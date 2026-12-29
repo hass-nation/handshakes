@@ -30,6 +30,7 @@ It works for fiction too, and spoils all of it:
 | [Star Wars](https://hass-nation.github.io/handshakes/history.html?story=star-wars) | 10 | 2 | 12 |
 | [Harry Potter](https://hass-nation.github.io/handshakes/history.html?story=harry-potter) | 9 | 1 | 11 |
 | [The Office](https://hass-nation.github.io/handshakes/history.html?story=the-office) | 8 | 2 | 12 |
+| [Avengers](https://hass-nation.github.io/handshakes/history.html?story=avengers) | 8 | 2 | 11 |
 
 Hidden choices only come up once something else has changed. Some choices borrow the premise of a piece of fan fiction, and credit and link it.
 

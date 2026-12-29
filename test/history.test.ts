@@ -3,6 +3,7 @@ import { test } from "node:test";
 import { blame, unfold } from "../src/history.ts";
 import type { Moment } from "../src/history.ts";
 import { stories } from "../src/stories.ts";
+import { avengers } from "../src/stories/avengers.ts";
 import { breakingBad } from "../src/stories/breaking-bad.ts";
 import { century } from "../src/stories/century.ts";
 import { friends } from "../src/stories/friends.ts";
@@ -63,6 +64,7 @@ test("only the shows and films have moments that stay hidden until something cha
   assert.deepEqual(hidden(starWars), ["tell", "sister"]);
   assert.deepEqual(hidden(harryPotter), ["christmas"]);
   assert.deepEqual(hidden(theOffice), ["roy", "film"]);
+  assert.deepEqual(hidden(avengers), ["thor", "photo"]);
   assert.deepEqual(hidden(friends), ["prom", "ban", "leave", "meddle", "party"]);
   assert.deepEqual(hidden(mentalist), ["clinic", "recruit", "suspect", "letter", "cult", "eyes", "house", "dark", "errand", "visit", "island"]);
 });

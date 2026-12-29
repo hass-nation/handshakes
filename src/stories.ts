@@ -1,4 +1,5 @@
 import type { Moment } from "./history.ts";
+import { avengers } from "./stories/avengers.ts";
 import { breakingBad } from "./stories/breaking-bad.ts";
 import { century } from "./stories/century.ts";
 import { friends } from "./stories/friends.ts";
@@ -124,5 +125,16 @@ export const stories: readonly Story[] = [
     undo: "Put the show back",
     note: "The original events are from the series. Everything else is made up. The fan fiction credited above belongs to its author, and one version of it is for adults. This is a fan project with no connection to the makers of the show.",
     moments: theOffice,
+  },
+  {
+    id: "avengers",
+    name: "Avengers",
+    title: "What if Thor had gone for the head?",
+    lead: "Eight choices carry Infinity War and Endgame from a stolen glove to a dance. Change them to uncover two more that the films never had, and eleven different endings. This gives away everything, including who does not come home.",
+    unchanged: "These are the films as they were released.",
+    original: "In the films: ",
+    undo: "Put the films back",
+    note: "The original events are from the films. Everything else is made up. The fan fiction credited above belongs to its author. This is a fan project with no connection to the makers of the films.",
+    moments: avengers,
   },
 ];
