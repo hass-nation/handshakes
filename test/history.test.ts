@@ -4,8 +4,12 @@ import { blame, unfold } from "../src/history.ts";
 import type { Moment } from "../src/history.ts";
 import { stories } from "../src/stories.ts";
 import { century } from "../src/stories/century.ts";
+import { breakingBad } from "../src/stories/breaking-bad.ts";
 import { friends } from "../src/stories/friends.ts";
 import { mentalist } from "../src/stories/mentalist.ts";
+import { starWars } from "../src/stories/star-wars.ts";
+import { thrones } from "../src/stories/thrones.ts";
+import { titanic } from "../src/stories/titanic.ts";
 
 const title = (story: readonly Moment[], flipped: string[], id: string) => unfold(story, new Set(flipped)).get(id)?.title;
 
@@ -48,9 +52,13 @@ test("a decision that never comes up changes nothing", () => {
   assert.deepEqual(unfold(century, new Set(["sarajevo", "petrov"])), unfold(century, new Set(["sarajevo"])));
 });
 
-test("only the shows have moments that stay hidden until something changes", () => {
+test("only the shows and films have moments that stay hidden until something changes", () => {
   const hidden = (story: readonly Moment[]) => story.filter((m) => !unfold(story, new Set()).get(m.id)).map((m) => m.id);
   assert.deepEqual(hidden(century), []);
+  assert.deepEqual(hidden(breakingBad), ["patent", "leave"]);
+  assert.deepEqual(hidden(thrones), ["mother", "march"]);
+  assert.deepEqual(hidden(titanic), ["cheque", "pier"]);
+  assert.deepEqual(hidden(starWars), ["tell", "sister"]);
   assert.deepEqual(hidden(friends), ["prom", "ban", "leave", "meddle", "party"]);
   assert.deepEqual(hidden(mentalist), ["clinic", "recruit", "suspect", "letter", "cult", "eyes", "house", "dark", "errand", "visit", "island"]);
 });
@@ -97,7 +105,7 @@ test("without London, Rachel can still bring Monica and Chandler together", () =
 });
 
 test("the introductions count choices and endings correctly", () => {
-  const words = ["", "", "", "", "", "five", "", "", "", "", "ten", "", "", "", "fourteen", "", "sixteen", "", "eighteen"];
+  const words = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen".split(" ");
   for (const { lead, moments } of stories.filter((s) => s.id !== "history")) {
     const original = unfold(moments, new Set());
     const decisions = moments.filter((m) => m.kind === "decision");
@@ -106,4 +114,18 @@ test("the introductions count choices and endings correctly", () => {
     assert.ok(last.kind === "event");
     for (const n of [decisions.length - hidden, hidden, last.outcomes.length]) assert.ok(words[n] && lead.toLowerCase().includes(words[n]), `${n}: ${lead}`);
   }
+});
+
+test("if the Titanic hits the iceberg head on, it does not matter who fits on the door", () => {
+  assert.equal(title(titanic, ["iceberg"], "sinking"), "The Titanic limps towards New York");
+  assert.equal(title(titanic, ["iceberg"], "door"), undefined);
+  assert.equal(title(titanic, ["iceberg"], "ending"), "Rose walks off the ship with Jack");
+  // The ship meets the iceberg whether or not Jack is on it.
+  assert.equal(title(titanic, ["ticket"], "sinking"), "The Titanic sinks");
+});
+
+test("one choice early on is enough to keep the peace", () => {
+  assert.equal(title(breakingBad, ["job"], "planes"), "Two planes pass each other above Walt's house");
+  assert.equal(title(thrones, ["window"], "night"), "The Wall holds");
+  assert.equal(title(starWars, ["windu"], "empire"), "The war is over by the end of the week");
 });
