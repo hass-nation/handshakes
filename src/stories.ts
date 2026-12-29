@@ -13,6 +13,14 @@ import { theOffice } from "./stories/the-office.ts";
 import { thrones } from "./stories/thrones.ts";
 import { titanic } from "./stories/titanic.ts";
 
+/** Part of a story that is too long to show at once. It runs until the next one starts. */
+export interface Section {
+  readonly id: string;
+  readonly name: string;
+  readonly from: number;
+  readonly years: string;
+}
+
 export interface Story {
   readonly id: string;
   readonly name: string;
@@ -24,7 +32,8 @@ export interface Story {
   readonly original: string;
   readonly undo: string;
   readonly note: string;
-  readonly jump?: { readonly label: string; readonly year: number };
+  /** In order. A change in one section still changes the sections after it. */
+  readonly sections?: readonly Section[];
   readonly moments: readonly Moment[];
 }
 
@@ -33,12 +42,17 @@ export const stories: readonly Story[] = [
     id: "history",
     name: "Real history",
     title: "What if they had decided differently?",
-    lead: "Sixteen people and groups made choices that shaped the world since 1914. Change any of them, and everything that depended on it changes too.",
+    lead: "Sixteen people and groups made choices that shaped the world since 1914. Change any of them, and everything that depended on it changes too, however many years later.",
     unchanged: "This is history as it happened.",
     original: "What really happened: ",
     undo: "Put history back",
     note: "The decisions are real. What follows from changing them is a guess, and historians would argue with every line of it. Big events have many causes, and this keeps only a few.",
-    jump: { label: "Jump to the 1990s", year: 1990 },
+    sections: [
+      { id: "world-wars", name: "The World Wars", from: 1914, years: "1914 to 1945" },
+      { id: "cold-war", name: "The Cold War", from: 1946, years: "1947 to 1989" },
+      { id: "internet", name: "The internet age", from: 1990, years: "1993 to 2007" },
+      { id: "our-times", name: "Our own times", from: 2008, years: "2008 to today" },
+    ],
     moments: century,
   },
   {
@@ -174,3 +188,10 @@ export const stories: readonly Story[] = [
     moments: jurassicPark,
   },
 ];
+
+/** The moments in one section, or all of them if the story is not divided. */
+export function momentsIn(story: Story, section?: Section): readonly Moment[] {
+  if (!section) return story.moments;
+  const next = story.sections![story.sections!.indexOf(section) + 1];
+  return story.moments.filter((m) => m.year >= section.from && (!next || m.year < next.from));
+}

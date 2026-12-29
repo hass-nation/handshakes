@@ -1,10 +1,11 @@
 import { blame, unfold } from "../src/history.ts";
 import type { Decision, Moment, Outcome } from "../src/history.ts";
-import { stories } from "../src/stories.ts";
+import { momentsIn, stories } from "../src/stories.ts";
+import type { Section } from "../src/stories.ts";
 
 const wanted = new URLSearchParams(location.search).get("story");
 const story = stories.find((s) => s.id === wanted) ?? stories[0]!;
-const { moments } = story;
+const { moments, sections } = story;
 
 const list = document.getElementById("moments")!;
 const status = document.querySelector<HTMLElement>("#summary p")!;
@@ -13,6 +14,9 @@ const decisions = moments.filter((m) => m.kind === "decision");
 const real = unfold(moments, new Set());
 let flipped = new Set<string>();
 let shown = real;
+let section = sections?.[0];
+const sectionNav = document.getElementById("sections")!;
+const next = document.getElementById("next")!;
 
 function h<K extends keyof HTMLElementTagNameMap>(
   tag: K,
@@ -96,10 +100,61 @@ function row(m: Moment, now: Outcome | null, forked: boolean): HTMLLIElement {
   return li;
 }
 
+/** The address of a section, with your changes. */
+function address(s: Section | undefined): string {
+  const query = new URLSearchParams(location.search);
+  if (s) query.set("era", s.id);
+  const search = query.size ? `?${query}` : "";
+  return `${location.pathname}${search}${flipped.size ? `#${[...flipped].join(".")}` : ""}`;
+}
+
+function open(s: Section): void {
+  section = s;
+  history.pushState({ era: s.id }, "", address(s));
+  render();
+  sectionNav.scrollIntoView();
+  sectionNav.querySelector<HTMLElement>("[aria-current]")!.focus({ preventScroll: true });
+}
+
+function sectionLink(s: Section, ...children: (Node | string)[]): HTMLAnchorElement {
+  const a = h("a", "", ...children);
+  a.href = address(s);
+  a.onclick = (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    open(s);
+  };
+  return a;
+}
+
+/** The eras on a small timeline of their own, showing how far your changes reach. */
+function renderSections(now: ReadonlyMap<string, Outcome | null>): void {
+  if (!sections || !section) return;
+  const changes = (s: Section) => momentsIn(story, s).filter((m) => now.get(m.id) !== real.get(m.id)).length;
+  sectionNav.hidden = false;
+  sectionNav.replaceChildren(
+    ...sections.map((s) => {
+      const count = changes(s);
+      const a = sectionLink(s, h("b", "", s.name), h("span", "", s.years), h("span", "count", count ? `${count} changed` : ""));
+      a.id = `era-${s.id}`;
+      if (count) a.classList.add("altered");
+      if (s === section) a.setAttribute("aria-current", "page");
+      return a;
+    }),
+  );
+  const after = sections[sections.indexOf(section) + 1];
+  next.hidden = !after;
+  if (after) {
+    const count = changes(after);
+    next.replaceChildren(sectionLink(after, `Go on to ${after.name.replace(/^The /, "the ").replace(/^Our /, "our ")}`), count ? `, where ${count} ${count === 1 ? "thing has" : "things have"} changed` : "");
+  }
+}
+
 function render(): void {
   const focus = document.activeElement?.id;
   const now = unfold(moments, flipped);
   let forked = false;
+  const visible = new Set(momentsIn(story, section));
   list.replaceChildren(
     // Choices the original never had stay hidden until something brings them up.
     ...moments.filter((m) => now.get(m.id) || real.get(m.id)).map((m) => {
@@ -110,9 +165,10 @@ function render(): void {
         li.classList.add("fork");
         li.prepend(branch());
       }
-      return li;
+      return visible.has(m) ? li : "";
     }),
   );
+  renderSections(now);
   if (focus) document.getElementById(focus)?.focus({ preventScroll: true });
 
   // Only count choices that still come up. The rest have no effect.
@@ -126,19 +182,25 @@ function render(): void {
     : story.unchanged;
   reset.hidden = !flipped.size;
   shown = now;
-  history.replaceState(null, "", flipped.size ? `#${[...flipped].join(".")}` : location.pathname + location.search);
+  history.replaceState({ era: section?.id }, "", address(new URLSearchParams(location.search).has("era") ? section : undefined));
 }
 
-function fromHash(): void {
+function fromAddress(): void {
   const ids = location.hash.slice(1).split(".");
   flipped = new Set(decisions.map((d) => d.id).filter((id) => ids.includes(id)));
+  // A link without an era opens at the first change.
+  const era = new URLSearchParams(location.search).get("era");
+  section =
+    sections?.find((s) => s.id === era) ??
+    sections?.find((s) => momentsIn(story, s).some((m) => flipped.has(m.id))) ??
+    sections?.[0];
   render();
 }
 
 reset.onclick = () => {
   flipped.clear();
   render();
-  document.getElementById(`${decisions[0]!.id}-other`)?.focus({ preventScroll: true });
+  list.querySelector<HTMLElement>(".options button")?.focus({ preventScroll: true });
 };
 
 document.title = story === stories[0] ? document.title : `${story.name}: ${story.title}`;
@@ -160,14 +222,11 @@ document.getElementById("stories")!.replaceChildren(
   const current = row.querySelector<HTMLElement>("[aria-current]");
   if (current) row.scrollLeft = current.offsetLeft - (row.clientWidth - current.offsetWidth) / 2;
 }
-const jump = document.getElementById("jump") as HTMLButtonElement;
-jump.hidden = !story.jump;
-jump.textContent = story.jump?.label ?? "";
-jump.onclick = () => {
-  const first = moments.find((m) => m.year >= story.jump!.year)!;
-  document.getElementById(`moment-${first.id}`)!.scrollIntoView({
-    behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-  });
-};
-addEventListener("hashchange", fromHash);
-fromHash();
+addEventListener("popstate", (e) => {
+  // Going back moves between eras, and keeps the changes you have made since.
+  const era = (e.state as { era?: string } | null)?.era;
+  if (!era) return fromAddress();
+  section = sections?.find((s) => s.id === era);
+  render();
+});
+fromAddress();
