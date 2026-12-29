@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The Mentalist casebook: name the killer before Patrick Jane does</title>
+    <meta name="description" content="Every murder from season 1 of The Mentalist as a case to solve. Follow the leads, rule people out, and accuse someone before your tea runs out." />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%233c2018'/><path d='M3 5h8v3a4 4 0 0 1-8 0zM11 6h1.5a1.5 1.5 0 0 1 0 3H11M2 13h10' stroke='%2386d3cd' stroke-width='1.5' fill='none'/></svg>" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="cases">
+    <div id="board">
+      <header>
+        <p><a href="history.html?story=mentalist">Back to the timeline</a></p>
+        <h1>The Mentalist casebook</h1>
+        <p class="lead">
+          Each case is an episode of the show. Follow the leads, rule people out and name the killer. Every lead costs a sip of Patrick Jane's tea, so the fewer you need, the better. You can be wrong once, but it costs two sips.
+        </p>
+        <p id="progress"></p>
+      </header>
+      <main id="seasons"></main>
+    </div>
+    <div id="case" hidden>
+      <header>
+        <p><a href="cases.html" id="to-board">All cases</a></p>
+        <div>
+          <h1 id="title" tabindex="-1"></h1>
+          <p class="lead" id="scene"></p>
+        </div>
+        <div id="tea">
+          <svg viewBox="0 0 150 110" aria-hidden="true">
+            <defs><clipPath id="bowl"><path d="M17 14h90c0 42-14 66-45 66S17 56 17 14z" /></clipPath></defs>
+            <path class="china" d="M106 26c36-8 38 36-8 34" fill="none" stroke-width="8" />
+            <path class="china" d="M10 8h104c0 50-16 80-52 80S10 58 10 8z" />
+            <path class="inside" d="M17 14h90c0 42-14 66-45 66S17 56 17 14z" />
+            <g clip-path="url(#bowl)"><rect id="level" x="10" y="0" width="110" height="80" /></g>
+            <path class="china" d="M8 96h108" stroke-width="8" stroke-linecap="round" />
+          </svg>
+          <p id="sips"></p>
+        </div>
+      </header>
+      <p id="verdict" role="status"></p>
+      <main>
+        <section id="answer-box" hidden></section>
+        <section aria-labelledby="leads-title">
+          <h2 id="leads-title">The leads</h2>
+          <ol id="leads"></ol>
+        </section>
+        <section aria-labelledby="suspects-title">
+          <h2 id="suspects-title"></h2>
+          <ul id="suspects"></ul>
+        </section>
+      </main>
+    </div>
+    <footer>
+      <p>
+        A fan project that spoils the show, and not connected to its makers. The plots were checked against the
+        <a href="https://thementalist.fandom.com/">Mentalist fan wiki</a>. The wording is new, and some details are simplified.
+      </p>
+      <p><a href="https://github.com/hass-nation/handshakes">Source and how it works</a>.</p>
+    </footer>
+    <script type="module" src="cases.js"></script>
+  </body>
+</html>
