@@ -54,14 +54,18 @@ nav a:hover { color: var(--chalk); }
 nav a[aria-current] { color: var(--chalk); border-color: var(--blush); }
 
 /* Change history. One line runs down the page, and splits at the first change. */
+#stories { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.2rem; }
+#stories a { padding: 0.35rem 1rem; border-radius: 1.4rem; background: var(--deep); color: var(--mist); text-decoration: none; }
+#stories a:hover { color: var(--chalk); }
+#stories a[aria-current] { background: var(--chalk); color: var(--deep); }
 .history .lead { max-width: 58ch; margin: 0.7rem 0 0; }
 #summary { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 1.4rem; min-height: 3.6rem; padding: 0.5rem clamp(1rem, 5vw, 4rem); background: var(--deep); }
 #summary p { margin: 0; font: 700 1.35rem/1.3 var(--serif); }
-#recent, #summary button, .options button { font: 500 1.1rem/1.2 "Alegreya Sans", sans-serif; padding: 0.5rem 1rem; border: 2px solid var(--mist); border-radius: 1.4rem; background: none; color: var(--chalk); cursor: pointer; }
+#jump, #summary button, .options button { font: 500 1.1rem/1.2 "Alegreya Sans", sans-serif; padding: 0.5rem 1rem; border: 2px solid var(--mist); border-radius: 1.4rem; background: none; color: var(--chalk); cursor: pointer; }
 #summary button { padding: 0.3rem 0.9rem; }
-#recent:hover, #summary button:hover, .options button:hover { border-color: var(--blush); }
+#jump:hover, #summary button:hover, .options button:hover { border-color: var(--blush); }
 #moments { --shift: clamp(8.5rem, 28vw, 21rem); margin: 0; padding: 2rem 0 0; list-style: none; }
-#recent { margin-top: 1rem; }
+#jump { margin-top: 1rem; }
 .moment { position: relative; scroll-margin-top: 5rem; min-height: 4rem; padding: 0 0 2.2rem 2rem; }
 .moment::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--mist); }
 .yours { position: relative; max-width: 36rem; }
@@ -76,6 +80,7 @@ nav a[aria-current] { color: var(--chalk); border-color: var(--blush); }
 .options button[aria-pressed="true"] { background: var(--chalk); border-color: var(--chalk); color: var(--deep); }
 .changed .options button[aria-pressed="true"] { background: var(--blush); border-color: var(--blush); }
 .decision h2 { font-size: 1.25rem; }
+.secret { color: var(--blush); font-weight: 700; }
 .because { color: var(--mist); }
 
 .forked { padding-left: calc(var(--shift) + 2rem); }

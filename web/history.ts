@@ -1,6 +1,10 @@
 import { blame, unfold } from "../src/history.ts";
 import type { Decision, Moment, Outcome } from "../src/history.ts";
-import { moments } from "../src/moments.ts";
+import { stories } from "../src/stories.ts";
+
+const wanted = new URLSearchParams(location.search).get("story");
+const story = stories.find((s) => s.id === wanted) ?? stories[0]!;
+const { moments } = story;
 
 const list = document.getElementById("moments")!;
 const status = document.querySelector<HTMLElement>("#summary p")!;
@@ -57,7 +61,7 @@ function buttons(d: Decision): HTMLElement {
 }
 
 function row(m: Moment, now: Outcome | null, forked: boolean): HTMLLIElement {
-  const was = real.get(m.id)!;
+  const was = real.get(m.id);
   const changed = now !== was;
   const classes = ["moment", m.kind];
   if (forked) classes.push("forked");
@@ -65,20 +69,24 @@ function row(m: Moment, now: Outcome | null, forked: boolean): HTMLLIElement {
   if (now !== shown.get(m.id)) classes.push("fresh");
 
   const body = h("div", "yours");
-  body.append(h("span", "year", m.id === "today" ? "Today" : String(m.year)));
+  body.append(h("span", "year", m.when ?? String(m.year)));
+  if (m.kind === "decision" && now && !was) body.append(h("p", "secret", "A choice the original never had"));
   if (m.kind === "decision" && now) body.append(h("p", "question", h("b", "", m.who), ` ${m.question}`), buttons(m));
   body.append(h("h2", "", now?.title ?? (m.kind === "decision" ? `${m.who} never faces this choice` : "This never happens")));
   if (now) body.append(h("p", "", now.text));
-  if (changed && !(m.kind === "decision" && now)) {
-    const causes = blame(moments, flipped, m.id).map((id) => {
+  // A decision you changed yourself needs no explanation. One that is new does.
+  if (changed && !(m.kind === "decision" && now && was)) {
+    // Explain why a new choice came up, not what you then chose.
+    const others = new Set([...flipped].filter((id) => id !== m.id));
+    const causes = blame(moments, others, m.id).map((id) => {
       const d = choice(id);
-      return `${d.who.replace(/^The /, "the ")} chose “${d.other.label}” in ${d.year}`;
+      return `${d.who.replace(/^The /, "the ")} chose “${d.other.label}” ${d.when ? `(${d.when.toLowerCase()})` : `in ${d.year}`}`;
     });
     body.append(h("p", "because", `Because ${and(causes)}.`));
   }
   const li = h("li", classes.join(" "));
   li.id = `moment-${m.id}`;
-  if (forked) li.append(h("div", "was", h("span", "sr", "What really happened: "), was.title));
+  if (forked) li.append(h("div", "was", h("span", "sr", story.original), was?.title ?? "Never came up"));
   li.append(body);
   return li;
 }
@@ -88,10 +96,11 @@ function render(): void {
   const now = unfold(moments, flipped);
   let forked = false;
   list.replaceChildren(
-    ...moments.map((m) => {
+    // Choices the original never had stay hidden until something brings them up.
+    ...moments.filter((m) => now.get(m.id) || real.get(m.id)).map((m) => {
       const first = !forked && now.get(m.id) !== real.get(m.id);
       forked ||= first;
-      const li = row(m, now.get(m.id)!, forked);
+      const li = row(m, now.get(m.id) ?? null, forked);
       if (first) {
         li.classList.add("fork");
         li.prepend(branch());
@@ -102,12 +111,14 @@ function render(): void {
   if (focus) document.getElementById(focus)?.focus({ preventScroll: true });
 
   // Only count choices that still come up. The rest have no effect.
+  const hidden = decisions.filter((d) => !real.get(d.id));
+  const found = hidden.filter((d) => now.get(d.id)).length;
   const made = decisions.filter((d) => flipped.has(d.id) && now.get(d.id)).length;
-  const events = moments.filter((m) => m.kind === "event");
+  const events = moments.filter((m) => m.kind === "event" && (now.get(m.id) || real.get(m.id)));
   const different = events.filter((m) => now.get(m.id) !== real.get(m.id)).length;
   status.textContent = made
-    ? `You changed ${made} ${made === 1 ? "decision" : "decisions"}. ${different} of ${events.length} events turned out differently.`
-    : "This is history as it happened.";
+    ? `You changed ${made} ${made === 1 ? "decision" : "decisions"}. ${different} of ${events.length} events turned out differently.${found ? ` You found ${found} of ${hidden.length} hidden choices.` : ""}`
+    : story.unchanged;
   reset.hidden = !flipped.size;
   shown = now;
   history.replaceState(null, "", flipped.size ? `#${[...flipped].join(".")}` : location.pathname + location.search);
@@ -124,8 +135,25 @@ reset.onclick = () => {
   render();
   document.getElementById(`${decisions[0]!.id}-other`)?.focus({ preventScroll: true });
 };
-document.getElementById("recent")!.onclick = () => {
-  const first = moments.find((m) => m.year >= 1990)!;
+
+document.title = story === stories[0] ? document.title : `${story.name}: ${story.title}`;
+document.querySelector("h1")!.textContent = story.title;
+document.querySelector(".lead")!.textContent = story.lead;
+document.getElementById("note")!.textContent = story.note;
+reset.textContent = story.undo;
+document.getElementById("stories")!.replaceChildren(
+  ...stories.map((s) => {
+    const a = h("a", "", s.name);
+    a.href = s === stories[0] ? "history.html" : `history.html?story=${s.id}`;
+    if (s === story) a.setAttribute("aria-current", "page");
+    return a;
+  }),
+);
+const jump = document.getElementById("jump") as HTMLButtonElement;
+jump.hidden = !story.jump;
+jump.textContent = story.jump?.label ?? "";
+jump.onclick = () => {
+  const first = moments.find((m) => m.year >= story.jump!.year)!;
   document.getElementById(`moment-${first.id}`)!.scrollIntoView({
     behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
   });
