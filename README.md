@@ -34,6 +34,14 @@ Nobody drew the threads. [`src/web.ts`](src/web.ts) finds them by matching the f
 
 [`src/mystery.ts`](src/mystery.ts) works out every world that up to three wrong decisions can lead to, and only uses those that a single explanation fits. A solver plays each case first: it looks up whatever splits the remaining explanations best, and travels only when sure or when the records can tell it nothing more. You get the fuel it needed, plus 6. The tests solve all 1,155, and play 1,500 random games to check that the people to blame are never ruled out.
 
+### History's group chat
+
+[![A group chat between the Tsar, the Kaiser and King George V in the summer of 1914](docs/group-chat.jpg)](https://hass-nation.github.io/handshakes/chat.html?chat=cousins)
+
+[History's group chat](https://hass-nation.github.io/handshakes/chat.html) tells the same history as 31 group chats between the people who were there. Change a decision inside a chat, and every chat that depended on it is rewritten. If Franz Ferdinand's driver stays by the river, 27 of them change.
+
+The messages in [`src/chats.ts`](src/chats.ts) are attached to the outcomes in the history, so the engine decides which ones you see. The tests check that every outcome has its own messages, that no chat goes quiet in any history that could affect it, and that after a nuclear war nobody writes at all. The messages are made up. The events and decisions are real.
+
 ### The Mentalist casebook
 
 [![A murder case with a list of leads, a list of suspects and a teacup that empties as you play](docs/casebook.jpg)](https://hass-nation.github.io/handshakes/cases.html#1x13)

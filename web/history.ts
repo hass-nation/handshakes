@@ -163,6 +163,7 @@ function render(): void {
   reset.hidden = !flipped.size;
   shown = now;
   document.querySelector<HTMLAnchorElement>("#to-map")!.href = pageAddress("butterfly.html", story, flipped);
+  document.querySelector<HTMLAnchorElement>("#gossip a")!.href = pageAddress("chat.html", stories[0]!, story === stories[0] ? flipped : new Set());
   history.replaceState({ era: section?.id }, "", address(new URLSearchParams(location.search).has("era") ? section : undefined));
 }
 
@@ -190,6 +191,7 @@ document.getElementById("note")!.textContent = story.note;
 reset.textContent = story.undo;
 storyMenu(story);
 document.getElementById("play")!.hidden = story !== stories[0];
+document.getElementById("gossip")!.hidden = story !== stories[0];
 document.getElementById("solve")!.hidden = story.id !== "mentalist";
 addEventListener("popstate", (e) => {
   // Going back moves between eras, and keeps the changes you have made since.

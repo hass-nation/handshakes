@@ -215,8 +215,8 @@ nav a[aria-current] { color: var(--chalk); border-color: var(--blush); }
 #ending { grid-column: 1 / -1; margin-top: 1rem; padding: 0.4rem 1.4rem 0.6rem; background: var(--deep); }
 #ending[hidden] { display: none; }
 #ending h2 { margin-top: 0.6rem; }
-#play, #solve { margin: 0.7rem 0 0; }
-#play[hidden], #solve[hidden] { display: none; }
+#play, #solve, #gossip { margin: 0.7rem 0 0; }
+#play[hidden], #solve[hidden], #gossip[hidden] { display: none; }
 @media (max-width: 52rem) {
   .fix main { grid-template-columns: minmax(0, 1fr); }
   .pips i { width: 6px; }
@@ -282,4 +282,57 @@ path.china:not([stroke-width]) { stroke: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   #level { transition: none; }
+}
+
+/* History's group chat. Notepad yellow and biro blue. */
+.chat { --wall: #f4c93d; --deep: #e2b322; --chalk: #17264d; --mist: #4a4a3a; --blush: #17264d; --sheet: #fffdf5; }
+.chat [hidden] { display: none; }
+.chat header > p:first-child { margin: 0 0 0.8rem; }
+.chat .lead { max-width: 62ch; margin: 0.5rem 0 0; }
+.chat button { font: 500 1.1rem/1.25 "Alegreya Sans", sans-serif; padding: 0.45rem 0.95rem; border: 2px solid var(--chalk); border-radius: 1.4rem; background: none; color: var(--chalk); cursor: pointer; }
+.chat button:hover { background: var(--sheet); }
+.chat button[aria-pressed="true"] { background: var(--chalk); color: var(--sheet); }
+#changes { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.2rem; min-height: 3.6rem; padding: 0.5rem clamp(1rem, 5vw, 4rem); background: var(--wall); border-bottom: 2px solid var(--chalk); }
+#changes p { margin: 0; font-weight: 700; }
+.chat main { display: grid; grid-template-columns: minmax(15rem, 22rem) minmax(0, 1fr); padding: 0; }
+#chats { display: block; position: sticky; top: 3.6rem; align-self: start; height: calc(100vh - 3.6rem); overflow-y: auto; padding: 0; border-right: 2px solid var(--chalk); }
+#chats ol { margin: 0; padding: 0; list-style: none; }
+#chats a { color: var(--chalk); opacity: 1; font-weight: 400; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 0.8rem; padding: 0.6rem 1.2rem 0.6rem clamp(1rem, 5vw, 4rem); border-bottom: 1px solid var(--deep); text-decoration: none; outline-offset: -3px; }
+#chats a:hover { background: var(--deep); }
+#chats a[aria-current] { background: var(--sheet); }
+#chats b { font: 700 1.2rem/1.3 var(--serif); }
+#chats .year { color: var(--mist); font-size: 1.05rem; }
+#chats .last { grid-column: 1; overflow: hidden; color: var(--mist); font-size: 1.05rem; white-space: nowrap; text-overflow: ellipsis; }
+#chats .rewritten { font-size: 1rem; font-weight: 700; }
+#open { min-height: calc(100vh - 3.6rem); padding: 1.2rem clamp(1rem, 4vw, 3rem) 3rem; background: var(--deep); }
+#open > * { max-width: 44rem; margin-inline: auto; }
+#open h2 { margin-top: 0; margin-bottom: 0; }
+#open h2:focus { outline: 0; }
+#members { margin-top: 0.2rem; margin-bottom: 0; }
+#back { display: none; }
+.day { margin: 1.8rem 0 0.8rem; text-align: center; font: 700 1.2rem/1.3 var(--serif); }
+.log { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.log li { max-width: 80%; margin-top: 0.25rem; padding: 0.4rem 0.9rem 0.45rem; border-radius: 1.1rem; background: var(--sheet); align-self: flex-start; overflow-wrap: anywhere; }
+.log li.first { margin-top: 0.7rem; border-top-left-radius: 0.2rem; }
+.log li b { display: block; font-size: 1.02rem; line-height: 1.3; color: var(--ink); }
+.log li.mine { align-self: flex-end; background: var(--chalk); color: var(--sheet); }
+.log li.mine b { color: inherit; }
+.log li.mine.first { border-top-left-radius: 1.1rem; border-top-right-radius: 0.2rem; }
+.log li.notice { align-self: center; margin: 0.8rem 0 0.2rem; padding: 0; background: none; text-align: center; font-size: 1.08rem; }
+.choice { margin: 1.1rem 0 0.5rem; padding: 0.8rem 0; border-block: 2px dashed var(--chalk); text-align: center; }
+.choice p { margin: 0 0 0.6rem; font: 700 1.2rem/1.35 var(--serif); }
+.choice div { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; }
+.why { margin: 0.8rem 0 0; text-align: center; font-weight: 700; }
+.chat footer { padding-top: 1rem; border-top: 2px solid var(--chalk); }
+@media (prefers-reduced-motion: no-preference) {
+  .arriving li { animation: arrive 0.25s calc(var(--i) * 0.45s) ease-out backwards; }
+}
+@keyframes arrive { from { opacity: 0; transform: translateY(0.6rem); } }
+@media (max-width: 52rem) {
+  .chat main { grid-template-columns: minmax(0, 1fr); }
+  #chats { position: static; height: auto; border-right: 0; }
+  .chat:not(.reading) #chats a[aria-current] { background: none; }
+  .chat.reading #chats, .chat.reading header, .chat:not(.reading) #open { display: none; }
+  .chat #back { display: inline-block; margin-bottom: 1rem; }
+  .log li { max-width: 88%; }
 }

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>History's group chat: big moments, one message at a time</title>
+    <meta name="description" content="Read a century of history as group chats between the people who were there. Change a decision, and the messages change too." />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%23f4c93d'/><path d='M2 3h12v8H7l-3 3v-3H2z' fill='%2317264d'/></svg>" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="chat">
+    <header>
+      <p><a href="history.html" id="to-timeline">Back to the timeline</a></p>
+      <h1>History's group chat</h1>
+      <p class="lead" id="lead"></p>
+    </header>
+    <div id="changes"><p role="status"></p><button type="button" id="reset">Put history back</button></div>
+    <main>
+      <nav id="chats" aria-label="Chats"><ol></ol></nav>
+      <section id="open" aria-labelledby="name">
+        <a href="chat.html" id="back">All chats</a>
+        <h2 id="name" tabindex="-1"></h2>
+        <p id="members"></p>
+        <div id="log"></div>
+      </section>
+    </main>
+    <footer>
+      <p>
+        The events and the decisions are real. The messages are made up, though a few borrow something that was really said or written.
+        What follows from a different decision is a guess.
+      </p>
+      <p><a href="https://github.com/hass-nation/handshakes">Source and how it works</a>.</p>
+    </footer>
+    <script type="module" src="chat.js"></script>
+  </body>
+</html>
