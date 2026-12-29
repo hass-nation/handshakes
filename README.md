@@ -28,6 +28,7 @@ It works for fiction too, and spoils all of it:
 | [Game of Thrones](https://hass-nation.github.io/handshakes/history.html?story=thrones) | 10 | 2 | 12 |
 | [Titanic](https://hass-nation.github.io/handshakes/history.html?story=titanic) | 8 | 2 | 11 |
 | [Star Wars](https://hass-nation.github.io/handshakes/history.html?story=star-wars) | 10 | 2 | 12 |
+| [Harry Potter](https://hass-nation.github.io/handshakes/history.html?story=harry-potter) | 9 | 1 | 11 |
 
 Hidden choices only come up once something else has changed. Some choices borrow the premise of a piece of fan fiction, and credit and link it.
 
@@ -61,7 +62,7 @@ In the real history, the decisions are real, but the consequences are guesses, a
 
 The fast search is checked against plain breadth-first search for every person, with three different birth years and ages. That caught a real bug: people born in the same year were handled in an arbitrary order, which made one person unreachable.
 
-Sixteen decisions can be combined in 65,536 ways, but an early change cancels many later choices, so only 934 of the histories are different. The Mentalist has 1,184, Friends has 442, and the other shows and films have between 12 and 18 each. The tests walk through each one once, instead of trying every combination. They check that every outcome can be reached, and that every stated cause is both enough and necessary.
+Sixteen decisions can be combined in 65,536 ways, but an early change cancels many later choices, so only 934 of the histories are different. The Mentalist has 1,184, Friends has 442, and the others have fewer. The tests walk through each one once, instead of trying every combination. They check that every outcome can be reached, and that every stated cause is both enough and necessary.
 
 ## Run it
 
