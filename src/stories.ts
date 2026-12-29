@@ -92,7 +92,7 @@ export const stories: readonly Story[] = [
     id: "thrones",
     name: "Game of Thrones",
     title: "What if Ned Stark had stayed at home?",
-    lead: "Ten choices carry Game of Thrones from a tower window to an empty throne. Change them to uncover two more that the show never had, and twelve different endings. This gives away everything, including who dies and who wins.",
+    lead: "Ten choices carry Game of Thrones from a tower window to an empty throne. Change them to uncover two more that the show never had, and seventeen different endings. This gives away everything, including who dies and who wins.",
     unchanged: "This is the show as it aired.",
     original: "In the show: ",
     undo: "Put the show back",
