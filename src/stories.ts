@@ -5,6 +5,7 @@ import { friends } from "./stories/friends.ts";
 import { harryPotter } from "./stories/harry-potter.ts";
 import { mentalist } from "./stories/mentalist.ts";
 import { starWars } from "./stories/star-wars.ts";
+import { theOffice } from "./stories/the-office.ts";
 import { thrones } from "./stories/thrones.ts";
 import { titanic } from "./stories/titanic.ts";
 
@@ -112,5 +113,16 @@ export const stories: readonly Story[] = [
     undo: "Put the books back",
     note: "The original events are from the books. Everything else is made up. The fan fiction credited above belongs to its author. This is a fan project with no connection to the makers of the books.",
     moments: harryPotter,
+  },
+  {
+    id: "the-office",
+    name: "The Office",
+    title: "What if Jim had stayed in Scranton?",
+    lead: "Eight choices carry The Office from a casino night to a wedding. Change them to uncover two more that the show never had, and twelve different endings. This gives away who ends up together, and who comes back.",
+    unchanged: "This is the show as it aired.",
+    original: "In the show: ",
+    undo: "Put the show back",
+    note: "The original events are from the series. Everything else is made up. The fan fiction credited above belongs to its author, and one version of it is for adults. This is a fan project with no connection to the makers of the show.",
+    moments: theOffice,
   },
 ];
