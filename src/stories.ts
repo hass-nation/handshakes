@@ -125,7 +125,7 @@ export const stories: readonly Story[] = [
     id: "harry-potter",
     name: "Harry Potter",
     title: "What if the hat had said Slytherin?",
-    lead: "Nine choices carry Harry Potter from a talking hat to a railway platform. Change them to uncover one more that the books never had, and eleven different endings. This gives away everything, including who dies and who only looks dead.",
+    lead: "Nine choices carry Harry Potter from a talking hat to a railway platform. Change them to uncover one more that the books never had, and fifteen different endings. This gives away everything, including who dies and who only looks dead.",
     unchanged: "This is the story as it was written.",
     original: "In the books: ",
     undo: "Put the books back",

@@ -20,6 +20,12 @@ export const harryPotter: readonly Moment[] = [
       text: "Nobody claps for some time. Then Snape does, once.",
       makes: ["green"],
     },
+    more: [{
+      label: "What about Hufflepuff?",
+      title: "The hat shouts “Hufflepuff!”",
+      text: "They have already saved him a seat, and some cake.",
+      makes: ["yellow"],
+    }],
   },
   {
     kind: "decision", id: "troll", year: 1991, when: "First year", who: "Ron Weasley", needs: ["red"],
@@ -36,6 +42,12 @@ export const harryPotter: readonly Moment[] = [
       text: "She is fine. She sits somewhere else after that.",
       makes: ["duo"],
     },
+    more: [{
+      label: "Tell a teacher",
+      title: "Professor McGonagall knocks out the troll",
+      text: "Ron goes with her, to say sorry. He does it so badly that Hermione laughs.",
+      makes: ["trio"],
+    }],
   },
   {
     kind: "decision", id: "christmas", year: 1991, when: "First year", who: "Harry Potter", needs: ["green"],
@@ -51,6 +63,12 @@ export const harryPotter: readonly Moment[] = [
       text: "Draco has never had a friend who was not paid to be there. They stay up until four.",
       makes: ["malfoy"],
     },
+    more: [{
+      label: "Only if Hagrid can come",
+      title: "Hagrid meets the peacocks",
+      text: "He goes home with one under his coat. Draco has never laughed so much, and does not tell his father.",
+      makes: ["malfoy"],
+    }],
   },
   {
     kind: "decision", id: "rat", year: 1994, when: "Third year", who: "Harry Potter", unless: ["duo"],
@@ -67,6 +85,12 @@ export const harryPotter: readonly Moment[] = [
       text: "Sirius Black is a free man by breakfast. Ron needs a new pet.",
       makes: ["justice"],
     },
+    more: [{
+      label: "Let the cat in",
+      title: "Hermione's cat has been waiting for this all year",
+      text: "It carries the rat to the Minister for Magic, and drops him on the desk. Sirius Black is a free man by lunchtime.",
+      makes: ["justice"],
+    }],
   },
   {
     kind: "decision", id: "cup", year: 1995, when: "Fourth year", who: "Harry Potter", needs: ["rat"],
@@ -83,6 +107,12 @@ export const harryPotter: readonly Moment[] = [
       text: "He says that some people in a graveyard were very disappointed to see him.",
       makes: ["wrong"],
     },
+    more: [{
+      label: "Leave it there",
+      title: "They both walk out without it",
+      text: "The judges are furious. One of the teachers is a great deal more upset than the others.",
+      makes: ["left"],
+    }],
   },
   {
     kind: "event", id: "return", year: 1995, when: "Fourth year",
@@ -107,6 +137,12 @@ export const harryPotter: readonly Moment[] = [
       text: "He is a much better fighter than he has ever let on.",
       makes: ["alive"],
     },
+    more: [{
+      label: "Miss",
+      title: "Snape misses by a metre",
+      text: "He says that it was the wind. Dumbledore lies down anyway, to be polite.",
+      makes: ["alive"],
+    }],
   },
   {
     kind: "decision", id: "locket", year: 1997, when: "Seventh year", who: "Ron Weasley", needs: ["alone", "trio"],
@@ -122,6 +158,11 @@ export const harryPotter: readonly Moment[] = [
       text: "He listens to the news every night. He tells himself that they are better off.",
       makes: ["sofa"],
     },
+    more: [{
+      label: "Send a message first",
+      title: "A small silver dog arrives at the tent",
+      text: "It says sorry in Ron's voice, and asks if there is anything to eat. Harry sends back a map.",
+    }],
   },
   {
     kind: "decision", id: "forest", year: 1998, when: "Seventh year", who: "Harry Potter", needs: ["alone"],
@@ -138,6 +179,12 @@ export const harryPotter: readonly Moment[] = [
       text: "It comes out in the cellar of a sweet shop. He sits there for some time.",
       makes: ["ran"],
     },
+    more: [{
+      label: "Say goodbye first",
+      title: "Harry's friends walk with him as far as the trees",
+      text: "Nobody can think of a joke. He goes on by himself, and it does not kill him after all.",
+      makes: ["walked"],
+    }],
   },
   {
     kind: "decision", id: "neville", year: 1998, when: "Seventh year", who: "Neville Longbottom", needs: ["walked"],
@@ -154,6 +201,12 @@ export const harryPotter: readonly Moment[] = [
       text: "His grandmother is watching.",
       makes: ["knelt"],
     },
+    more: [{
+      label: "Ask about the holidays",
+      title: "Neville asks how many days off they get",
+      text: "Voldemort begins to answer. It gives Harry time to stand up.",
+      makes: ["stalled"],
+    }],
   },
   {
     kind: "decision", id: "name", year: 2006, when: "Eight years later", who: "Harry Potter", needs: ["snake", "trio"], unless: ["sofa"],
@@ -170,19 +223,29 @@ export const harryPotter: readonly Moment[] = [
       text: "Hagrid cries so much that a window breaks.",
       makes: ["rubeus"],
     },
+    more: [{
+      label: "Dobby",
+      title: "He is named after an elf",
+      text: "Everyone sends him socks.",
+      makes: ["dobby"],
+    }],
   },
   {
     kind: "event", id: "ending", year: 2017, when: "The end",
     outcomes: [
       { if: ["albus"], title: "Harry sees his son off to school", text: "His scar has not hurt for nineteen years. All is well." },
       { if: ["rubeus"], title: "Rubeus Potter takes something alive to school", text: "It is in his trunk. It has eaten his socks." },
+      { if: ["dobby"], title: "Dobby Potter wears eleven hats to school", text: "He has odd socks on, and nobody has told him to change. His father could not be prouder." },
       { if: ["sofa", "snake"], title: "Harry and Hermione win without Ron", text: "They invite him to everything. He always brings a present, and it is always too expensive." },
       { if: ["malfoy", "snake"], title: "Draco Malfoy is godfather to all of Harry's children", text: "He sends each of them a peacock. Nobody has asked him to stop." },
+      { if: ["yellow", "snake"], title: "Hufflepuff wins the war", text: "They have not made a fuss about it. There was a small buffet." },
       { if: ["snake"], title: "Slytherin puts up a statue of Harry", text: "It is the first one that they have had to dust for years. People keep touching it for luck." },
+      { if: ["stalled"], title: "Voldemort is beaten in the middle of a sentence", text: "It was about unpaid leave. Neville says that he would not have taken the job." },
       { if: ["knelt"], title: "Harry sits up", text: "He had been pretending. He asks Neville what he thinks he is doing." },
       { if: ["ran"], title: "There is a new man at the sweet shop", text: "He has a fringe, and he will not say where he is from. He gives the children extra." },
       { if: ["alive"], title: "Dumbledore explains everything", text: "He has one good month left. It takes him all of it, and there are slides." },
       { if: ["wrong"], title: "Cedric Diggory plays for England", text: "He still has the cup. He picks it up with tongs." },
+      { if: ["left"], title: "The cup is still in the maze", text: "Three gardeners have gone in to fetch it. The school has stopped asking for a fourth." },
       { if: ["justice"], title: "Harry lives with Sirius", text: "Neither of them can cook. They have a motorcycle that flies." },
       { title: "Harry and Ron never get past the riddle", text: "It was made of logic. Behind the next door, Professor Quirrell is still staring at the mirror." },
     ],
