@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { influences, unfold } from "../src/history.ts";
 import { stories } from "../src/stories.ts";
-import { subsets } from "./subsets.ts";
+import { walk } from "./walk.ts";
 
 for (const { name, moments } of stories) {
   test(`${name}: across every possible timeline, each outcome can happen, and only influences matter`, () => {
@@ -11,16 +11,17 @@ for (const { name, moments } of stories) {
     const seen = new Set<unknown>();
     const checks = moments.map((m) => ({
       id: m.id,
-      mask: decisions.reduce((bits, d, i) => (behind.get(m.id)!.has(d) ? bits | (1 << i) : bits), 0),
+      relevant: decisions.map((d) => behind.get(m.id)!.has(d)),
       outcomes: new Map<number, unknown>(),
     }));
-    for (const [flipped, bits] of subsets(decisions)) {
+    for (const flipped of walk(moments)) {
       const timeline = unfold(moments, flipped);
-      for (const { id, mask, outcomes } of checks) {
+      for (const { id, relevant, outcomes } of checks) {
         const outcome = timeline.get(id);
         seen.add(outcome);
         // Same relevant choices, same outcome, whatever else was changed.
-        const key = bits & mask;
+        let key = 0;
+        decisions.forEach((d, i) => { if (relevant[i] && flipped.has(d)) key |= 1 << i; });
         if (!outcomes.has(key)) outcomes.set(key, outcome);
         else if (outcomes.get(key) !== outcome) assert.fail(`${id} depends on something outside its influences`);
       }

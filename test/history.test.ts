@@ -50,7 +50,7 @@ test("a decision that never comes up changes nothing", () => {
 test("only The Mentalist has moments that stay hidden until something changes", () => {
   const hidden = (story: readonly Moment[]) => story.filter((m) => !unfold(story, new Set()).get(m.id)).map((m) => m.id);
   assert.deepEqual(hidden(century), []);
-  assert.deepEqual(hidden(mentalist), ["recruit", "suspect", "letter", "cult", "dark", "visit", "island"]);
+  assert.deepEqual(hidden(mentalist), ["clinic", "recruit", "suspect", "letter", "cult", "eyes", "house", "dark", "errand", "visit", "island"]);
 });
 
 test("if Jane never mocks Red John, it depends on whom Lisbon calls", () => {
@@ -62,6 +62,15 @@ test("if Jane never mocks Red John, it depends on whom Lisbon calls", () => {
 
 test("if Lisbon dies, Jane can become Red John", () => {
   assert.equal(title(mentalist, ["hardy", "dark"], "ending"), "Red John is Patrick Jane");
+});
+
+test("a decision that never came up is not blamed", () => {
+  assert.deepEqual(blame(mentalist, new Set(["taunt", "hardy"]), "offer"), ["taunt"]);
+});
+
+test("if Red John takes Charlotte, Jane can find her", () => {
+  assert.equal(title(mentalist, ["spare"], "ending"), "Jane and Lisbon get married");
+  assert.equal(title(mentalist, ["spare", "eyes"], "ending"), "Charlotte is the bridesmaid");
 });
 
 test("without Lisbon, Red John is never found", () => {

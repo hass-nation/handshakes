@@ -74,6 +74,11 @@ function row(m: Moment, now: Outcome | null, forked: boolean): HTMLLIElement {
   if (m.kind === "decision" && now) body.append(h("p", "question", h("b", "", m.who), ` ${m.question}`), buttons(m));
   body.append(h("h2", "", now?.title ?? (m.kind === "decision" ? `${m.who} never faces this choice` : "This never happens")));
   if (now) body.append(h("p", "", now.text));
+  if (m.kind === "decision" && now && m.credit) {
+    const link = h("a", "", m.credit.title);
+    link.href = m.credit.url;
+    body.append(h("p", "credit", "Inspired by ", link, `, fan fiction by ${m.credit.author}`));
+  }
   // A decision you changed yourself needs no explanation. One that is new does.
   if (changed && !(m.kind === "decision" && now && was)) {
     // Explain why a new choice came up, not what you then chose.

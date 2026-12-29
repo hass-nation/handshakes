@@ -3,7 +3,8 @@ import type { Moment } from "../history.ts";
 // As with real history, the first outcome of every moment is the one that
 // aired. The rest are guesses, some of them inspired by ideas that fans of the
 // show like to write about: Frye getting the job, Jane going bad, Jane being Red
-// John all along. Some choices only come up once the story has changed.
+// John all along. Some choices only come up once the story has changed. A choice
+// that borrows the premise of a particular story credits it. The words are ours.
 export const mentalist: readonly Moment[] = [
   {
     kind: "decision", id: "taunt", year: 2003, when: "Before season 1", who: "Patrick Jane",
@@ -21,9 +22,26 @@ export const mentalist: readonly Moment[] = [
     },
   },
   {
+    kind: "decision", id: "spare", year: 2003, when: "Before season 1", who: "Red John", needs: ["taunted"],
+    question: "Patrick Jane has insulted him on television, so he drives to Jane's house. Jane is out. His wife and daughter are not. What does he do?",
+    credit: { title: "The Same Blue Eyes", author: "lisbonandjanealways", url: "https://www.fanfiction.net/s/6759285/1/The-Same-Blue-Eyes" },
+    real: {
+      label: "Leave nobody alive",
+      title: "Red John is gone before Jane gets home",
+      text: "He leaves a note on the bedroom door.",
+    },
+    other: {
+      label: "Take the daughter",
+      title: "Red John carries Charlotte out to his car",
+      text: "He wants Jane to spend the rest of his life wondering.",
+      makes: ["taken"],
+    },
+  },
+  {
     kind: "event", id: "family", year: 2003, when: "Before season 1",
     outcomes: [
-      { if: ["taunted"], title: "Red John murders Jane's wife and daughter", text: "Jane comes home to a smiling face painted on the wall." },
+      { if: ["taunted"], unless: ["taken"], title: "Red John murders Jane's wife and daughter", text: "Jane comes home to a smiling face painted on the wall." },
+      { if: ["taunted"], title: "Red John murders Jane's wife, and Charlotte is missing", text: "The police search for a year. Jane never stops." },
       { title: "Jane goes home to his family", text: "It is an ordinary evening." },
     ],
   },
@@ -43,7 +61,23 @@ export const mentalist: readonly Moment[] = [
     },
   },
   {
-    kind: "decision", id: "recruit", year: 2008, when: "Season 1", who: "Teresa Lisbon", unless: ["taunted"],
+    kind: "decision", id: "clinic", year: 2004, when: "Before season 1", who: "Patrick Jane", unless: ["taunted"],
+    question: "He is tired of lying to sad people for money. What does he do about it?",
+    credit: { title: "The Psychologist", author: "Donnamour1969", url: "https://www.fanfiction.net/s/9706131/1/The-Mentalist-The-Psychologist" },
+    real: {
+      label: "Keep going",
+      title: "Jane signs up for another season",
+      text: "It is a lot of money.",
+    },
+    other: {
+      label: "Get a real degree",
+      title: "Patrick Jane becomes a psychologist",
+      text: "He is still guessing, but now he has to write down why.",
+      makes: ["doctor"],
+    },
+  },
+  {
+    kind: "decision", id: "recruit", year: 2008, when: "Season 1", who: "Teresa Lisbon", unless: ["taunted", "doctor"],
     question: "The Red John case is going nowhere, and her boss suggests trying a psychic. Whom does she call?",
     real: {
       label: "Patrick Jane",
@@ -138,6 +172,37 @@ export const mentalist: readonly Moment[] = [
       title: "Jane joins Visualize",
       text: "He says it is only to look through their records. Stiles says that is what everyone says.",
       makes: ["cult"],
+    },
+  },
+  {
+    kind: "decision", id: "eyes", year: 2011, when: "Season 3", who: "Patrick Jane", needs: ["taken", "cbi"],
+    question: "A teenage witness keeps guessing what he is about to say. She remembers nothing from before she was six. What does he do?",
+    real: {
+      label: "Let her go home",
+      title: "Jane tells himself it was a coincidence",
+      text: "He has thought he saw Charlotte before. He is always wrong.",
+    },
+    other: {
+      label: "Show her a coin trick",
+      title: "She knows how the trick ends",
+      text: "He made it up himself, and only ever taught it to one person.",
+      makes: ["found"],
+    },
+  },
+  {
+    kind: "decision", id: "house", year: 2011, when: "Season 3", who: "Teresa Lisbon", needs: ["found", "lisbon"],
+    question: "Jane has moved back into his old house with Charlotte. It is large, dark and far too quiet, and he asks Lisbon to stay for a while. Does she?",
+    credit: { title: "Jane's Error", author: "Donnamour1969", url: "https://www.fanfiction.net/s/11081040/1/The-Mentalist-Jane-s-Error" },
+    real: {
+      label: "Say no",
+      title: "Lisbon comes for dinner instead",
+      text: "She says she would be no use with teenagers. Charlotte asks when she is coming back.",
+    },
+    other: {
+      label: "Move in",
+      title: "Lisbon takes the room at the end of the corridor",
+      text: "She says it is for security. She paints the bedroom wall herself.",
+      makes: ["household"],
     },
   },
   {
@@ -264,13 +329,30 @@ export const mentalist: readonly Moment[] = [
   {
     kind: "event", id: "after", year: 2013, when: "Season 6",
     outcomes: [
-      { if: ["killer"], title: "Jane hides on an island for two years", text: "It has a beach, no extradition, and nobody who speaks much English." },
+      { if: ["killer"], unless: ["found"], title: "Jane hides on an island for two years", text: "It has a beach, no extradition, and nobody who speaks much English." },
+      { if: ["killer"], title: "Jane and Charlotte hide on an island for two years", text: "She speaks Spanish within a month. He still points at things." },
       { if: ["list"], title: "Red John goes on trial", text: "Half the police in California turn out to have worked for him, and the other half have to arrest them." },
       { if: ["cbi"], title: "The case stays open", text: "Jane still sleeps on the couch in the office, when he sleeps." },
     ],
   },
   {
-    kind: "decision", id: "fbi", year: 2013, when: "Season 6", who: "Patrick Jane", needs: ["killer"],
+    kind: "decision", id: "fetch", year: 2013, when: "Season 6", who: "Dennis Abbott", needs: ["killer"],
+    question: "He runs an FBI team, and he wants Jane to come and work for it. Whom should he send to the island?",
+    credit: { title: "That Certain Smile", author: "Donnamour1969", url: "https://www.fanfiction.net/s/9966274/1/The-Mentalist-That-Certain-Smile" },
+    real: {
+      label: "Kim Fischer",
+      title: "A woman called Kim makes friends with Jane",
+      text: "She does not mention that she works for the FBI.",
+    },
+    other: {
+      label: "Teresa Lisbon",
+      title: "Lisbon gets off the boat",
+      text: "She says she is on holiday. She has brought handcuffs.",
+      makes: ["sent"],
+    },
+  },
+  {
+    kind: "decision", id: "fbi", year: 2013, when: "Season 6", who: "Patrick Jane", needs: ["killer"], unless: ["sent"],
     question: "The FBI will drop the charges if he comes home and works for them. Does he?",
     real: {
       label: "Go home",
@@ -283,6 +365,22 @@ export const mentalist: readonly Moment[] = [
       title: "Jane tears up the offer",
       text: "The tea is terrible, but the FBI is worse.",
       makes: ["castaway"],
+    },
+  },
+  {
+    kind: "decision", id: "errand", year: 2013, when: "Season 6", who: "Teresa Lisbon", needs: ["sent"],
+    question: "She was sent to bring Jane back. He makes her a cup of tea, and does not ask why she came. What does she do?",
+    real: {
+      label: "Tell him the truth",
+      title: "Jane is packed before she finishes",
+      text: "He says he worked it out when he saw her shoes.",
+      makes: ["near"],
+    },
+    other: {
+      label: "Drink the tea",
+      title: "Lisbon's week off lasts a month",
+      text: "The FBI stops calling after that.",
+      makes: ["reunion"],
     },
   },
   {
@@ -332,17 +430,23 @@ export const mentalist: readonly Moment[] = [
   {
     kind: "event", id: "ending", year: 2015, when: "Series finale",
     outcomes: [
-      { if: ["love"], title: "Jane and Lisbon get married", text: "It is a small wedding by a lake, and she has some news for him." },
+      { if: ["love"], unless: ["found"], title: "Jane and Lisbon get married", text: "It is a small wedding by a lake, and she has some news for him." },
+      { if: ["love"], title: "Charlotte is the bridesmaid", text: "She knew that he would propose before he did. She also knows Lisbon's news." },
+      { if: ["reunion", "found"], title: "There are three people on the island", text: "Charlotte is teaching Lisbon to cheat at cards. Jane says he has never been so proud." },
       { if: ["reunion"], title: "There are two people on the island", text: "She is the new chief of police. There is no crime, apart from what he does at cards." },
       { if: ["near", "lisbon"], title: "Lisbon starts again in Washington", text: "She and Jane talk on the phone, about work." },
       { if: ["killer", "lisbon"], title: "Lisbon only gets letters", text: "They have no return address." },
       { if: ["exposed"], title: "Red John is Patrick Jane", text: "The old one died quietly last spring. Van Pelt comes to arrest the new one, and he offers her tea." },
+      { if: ["household"], unless: ["castaway"], title: "Three people live in the old house", text: "Red John is still out there. There are new locks, a large dog, and a light in every window." },
+      { if: ["found"], unless: ["castaway"], title: "Jane has stopped looking", text: "Red John is still out there. Jane drives Charlotte to school, and drives her home again." },
+      { if: ["taken", "cbi"], unless: ["lisbon"], title: "Jane has two graves to visit", text: "His wife's and Lisbon's. He looks at every girl he passes on the way." },
       { if: ["cbi"], unless: ["lisbon"], title: "Jane has three graves to visit", text: "His wife's, his daughter's and Lisbon's." },
       { if: ["cbi"], title: "Jane is still looking for Red John", text: "Lisbon still pretends not to worry about what happens if he finds him." },
       { if: ["leverage"], title: "Patrick Jane leads Visualize", text: "He has half a million followers and one very obedient sheriff. He cannot remember which of them he came for." },
       { if: ["taunted"], title: "Jane is still alone", text: "He has followed Red John for twelve years and is no closer." },
       { if: ["grief"], title: "It happened anyway", text: "Jane sits under a smiling face on a bedroom wall. Tomorrow he will ask Lisbon for a job." },
       { if: ["caught"], title: "Patrick Jane is home for dinner", text: "He has told his audience he was never psychic. Lisbon comes round on Sundays, and his daughter wants to join the police." },
+      { if: ["doctor"], title: "Dr Jane has a new patient", text: "She is a tired police officer called Teresa Lisbon. She says that she is fine, and he writes it down." },
       { title: "Patrick Jane, psychic, is on tour", text: "He tells every audience that Kristina Frye is a fraud. He would know. She has solved forty murders." },
     ],
   },
