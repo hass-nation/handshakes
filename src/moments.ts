@@ -240,6 +240,162 @@ export const moments: readonly Moment[] = [
     },
   },
   {
+    kind: "decision", id: "apple", year: 1996, who: "Apple", needs: ["internet"], unless: ["ashes"],
+    question: "It is losing money and needs a new operating system. Whose company should it buy?",
+    real: {
+      label: "Steve Jobs's",
+      title: "Apple buys NeXT, and Jobs comes with it",
+      text: "Eleven years after he was pushed out, he is back. Within a year he is running the company.",
+      makes: ["jobs"],
+    },
+    other: {
+      label: "A rival's",
+      title: "Apple buys Be instead",
+      text: "The software is good. Jobs stays at Pixar and makes films.",
+    },
+  },
+  {
+    kind: "decision", id: "excite", year: 1999, who: "Excite", needs: ["web"], unless: ["ashes"],
+    question: "Two students will sell their search engine, Google, for under a million dollars. Does the web portal want it?",
+    real: {
+      label: "Turn it down",
+      title: "Excite says no to Google",
+      text: "Larry Page and Sergey Brin keep the company and carry on.",
+      makes: ["google"],
+    },
+    other: {
+      label: "Buy it",
+      title: "Excite buys Google",
+      text: "The search box moves to a corner of the Excite home page, under the horoscopes.",
+    },
+  },
+  {
+    kind: "decision", id: "blockbuster", year: 2000, who: "Blockbuster", needs: ["web"], unless: ["ashes"],
+    question: "A struggling DVD-by-post company called Netflix offers itself for $50 million. Should the video rental giant buy it?",
+    real: {
+      label: "Turn it down",
+      title: "Blockbuster says no to Netflix",
+      text: "Netflix's founders fly home without a deal.",
+      makes: ["netflix"],
+    },
+    other: {
+      label: "Buy it",
+      title: "Blockbuster buys Netflix",
+      text: "It becomes the postal department of a chain of shops.",
+    },
+  },
+  {
+    kind: "event", id: "search", year: 2004,
+    outcomes: [
+      { if: ["google"], unless: ["ashes"], title: "Google goes public", text: "Its name is already a verb." },
+      { if: ["web"], unless: ["ashes"], title: "Finding things online is a chore", text: "Portals sell the top results to whoever pays most." },
+    ],
+  },
+  {
+    kind: "event", id: "iphone", year: 2007,
+    outcomes: [
+      { if: ["jobs"], unless: ["ashes"], title: "Apple releases the iPhone", text: "Within a few years most people carry the internet in a pocket." },
+      { unless: ["ashes"], title: "Phones keep their buttons", text: "They are for calls, texts and a game about a snake." },
+    ],
+  },
+  {
+    kind: "event", id: "streaming", year: 2007,
+    outcomes: [
+      { if: ["netflix"], unless: ["ashes"], title: "Netflix starts streaming", text: "Three years later, Blockbuster files for bankruptcy." },
+      { unless: ["ashes"], title: "Friday night means the video shop", text: "The film you wanted is out until Tuesday." },
+    ],
+  },
+  {
+    kind: "decision", id: "lehman", year: 2008, who: "The US government", needs: ["war2"], unless: ["ashes"],
+    question: "Lehman Brothers is about to run out of money, and no buyer can be found. Should the state step in?",
+    real: {
+      label: "Let it fail",
+      title: "Lehman Brothers goes bankrupt",
+      text: "It is the largest bankruptcy in American history.",
+      makes: ["lehman"],
+    },
+    other: {
+      label: "Rescue it",
+      title: "Lehman Brothers is bailed out",
+      text: "The public is furious, and other banks start asking for the same.",
+    },
+  },
+  {
+    kind: "event", id: "crash", year: 2008,
+    outcomes: [
+      { if: ["lehman"], unless: ["ashes"], title: "The financial crisis goes global", text: "Banks stop lending to each other, and governments spend fortunes to keep them open." },
+      { if: ["war2"], unless: ["ashes"], title: "The crisis comes slowly", text: "The bad loans are still there. There is a recession, but no single week of panic." },
+    ],
+  },
+  {
+    kind: "decision", id: "cameron", year: 2013, who: "David Cameron", needs: ["war2"], unless: ["ashes"],
+    question: "His party is split over the European Union. Should he promise the country a vote on leaving?",
+    real: {
+      label: "Promise a vote",
+      title: "Cameron promises a referendum",
+      text: "He plans to win it and settle the argument.",
+      makes: ["referendum"],
+    },
+    other: {
+      label: "Refuse",
+      title: "Cameron rules out a referendum",
+      text: "The argument inside his party goes on.",
+    },
+  },
+  {
+    kind: "event", id: "brexit", year: 2016,
+    outcomes: [
+      { if: ["referendum"], unless: ["ashes"], title: "Britain votes to leave the EU", text: "The result is 52% to 48%. Britain leaves in 2020." },
+      { if: ["war2"], unless: ["ashes"], title: "Britain is still in the EU", text: "It is still complaining about it, too." },
+    ],
+  },
+  {
+    kind: "decision", id: "transformer", year: 2017, who: "Google", needs: ["google"], unless: ["ashes"],
+    question: "Its researchers have found a much better way for computers to handle language. Should they tell everyone?",
+    real: {
+      label: "Publish it",
+      title: "Google publishes the transformer",
+      text: "The paper is called “Attention Is All You Need”. Anyone can build on it, and rivals do.",
+      makes: ["transformer"],
+    },
+    other: {
+      label: "Keep it secret",
+      title: "The transformer stays inside Google",
+      text: "It makes search and translation better. Nobody outside knows why.",
+    },
+  },
+  {
+    kind: "decision", id: "genome", year: 2020, who: "Zhang Yongzhen", needs: ["internet"], unless: ["ashes"],
+    question: "His lab in Shanghai has decoded a new virus from Wuhan, but he has no permission to share it. Does he?",
+    real: {
+      label: "Share it now",
+      title: "The virus's genome goes online",
+      text: "A colleague in Australia posts it on 11 January. Vaccine design starts within days.",
+      makes: ["genome"],
+    },
+    other: {
+      label: "Wait for approval",
+      title: "The genome stays in Shanghai",
+      text: "Other labs have to get hold of the virus and decode it themselves.",
+    },
+  },
+  {
+    kind: "event", id: "vaccine", year: 2020,
+    outcomes: [
+      { if: ["genome"], unless: ["ashes"], title: "Covid vaccines arrive within the year", text: "The first people outside trials are vaccinated in December." },
+      { if: ["internet"], unless: ["ashes"], title: "The Covid vaccine is late", text: "Tests and vaccines both start behind, and the virus uses the time." },
+      { unless: ["ashes"], title: "A new virus spreads in the dark", text: "Laboratories swap samples and results by post." },
+    ],
+  },
+  {
+    kind: "event", id: "chatgpt", year: 2022,
+    outcomes: [
+      { if: ["transformer"], unless: ["ashes"], title: "ChatGPT is released", text: "It is built on Google's published idea, by somebody else." },
+      { if: ["google"], unless: ["ashes"], title: "Only Google has a computer that can chat", text: "It is cautious about letting anyone try it." },
+      { if: ["internet"], unless: ["ashes"], title: "Chatbots still cannot chat", text: "“Sorry, I did not understand that. Please choose from the menu.”" },
+    ],
+  },
+  {
     kind: "event", id: "today", year: 2026,
     outcomes: [
       { if: ["web"], unless: ["ashes"], title: "You are reading this page", text: "A stranger made it, and it cost you nothing to open." },

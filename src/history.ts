@@ -56,6 +56,23 @@ export function unfold(history: readonly Moment[], flipped: ReadonlySet<string>)
   return timeline;
 }
 
+/** For each moment, the decisions that could possibly affect it, itself included. */
+export function influences(history: readonly Moment[]): ReadonlyMap<string, ReadonlySet<string>> {
+  const behindFact = new Map<string, Set<string>>();
+  const behindMoment = new Map<string, Set<string>>();
+  for (const m of history) {
+    const conditions = m.kind === "event" ? m.outcomes.map((o) => [o.if, o.unless]) : [[m.needs, m.unless]];
+    const uses = conditions.flat().flatMap((facts) => facts ?? []);
+    const behind = new Set(uses.flatMap((f) => [...(behindFact.get(f) ?? [])]));
+    if (m.kind === "decision") behind.add(m.id);
+    behindMoment.set(m.id, behind);
+    for (const o of m.kind === "event" ? m.outcomes : [m.real, m.other]) {
+      for (const f of o.makes ?? []) behindFact.set(f, new Set([...(behindFact.get(f) ?? []), ...behind]));
+    }
+  }
+  return behindMoment;
+}
+
 /**
  * Which of the flipped decisions are to blame for how a moment turned out: the
  * smallest set of them that is enough, alone, to bring about the same outcome.
@@ -63,7 +80,8 @@ export function unfold(history: readonly Moment[], flipped: ReadonlySet<string>)
  */
 export function blame(history: readonly Moment[], flipped: ReadonlySet<string>, id: string): string[] {
   const actual = unfold(history, flipped).get(id);
-  const order = history.filter((m) => flipped.has(m.id)).map((m) => m.id);
+  const relevant = influences(history).get(id)!;
+  const order = history.filter((m) => flipped.has(m.id) && relevant.has(m.id)).map((m) => m.id);
   const search = (size: number, from: number, chosen: string[]): string[] | null => {
     if (chosen.length === size) {
       return unfold(history, new Set(chosen)).get(id) === actual ? chosen : null;
