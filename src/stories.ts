@@ -180,7 +180,7 @@ export const stories: readonly Story[] = [
     id: "jurassic-park",
     name: "Jurassic Park",
     title: "What if they had paid the computer man?",
-    lead: "Seven choices carry Jurassic Park from a helicopter to a helicopter. Change them to uncover two more that the film never had, and nine different endings. This gives away who gets eaten.",
+    lead: "Seven choices carry Jurassic Park from a helicopter to a helicopter. Change them to uncover two more that the film never had, and twelve different endings. This gives away who gets eaten.",
     unchanged: "This is the film as it was released.",
     original: "In the film: ",
     undo: "Put the film back",
