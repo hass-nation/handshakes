@@ -80,6 +80,7 @@ nav a[aria-current] { color: var(--chalk); border-color: var(--blush); }
 .options button[aria-pressed="true"] { background: var(--chalk); border-color: var(--chalk); color: var(--deep); }
 .changed .options button[aria-pressed="true"] { background: var(--blush); border-color: var(--blush); }
 .decision h2 { font-size: 1.25rem; }
+.secret { color: var(--blush); font-weight: 700; }
 .because { color: var(--mist); }
 
 .forked { padding-left: calc(var(--shift) + 2rem); }

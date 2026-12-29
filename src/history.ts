@@ -19,7 +19,8 @@ export interface Decision {
   readonly when?: string;
   readonly who: string;
   readonly question: string;
-  /** Without these facts the decision never comes up. */
+  /** Without these facts the decision never comes up. If the original never has
+   *  them, the choice is a hidden one, found only by changing something else. */
   readonly needs?: readonly string[];
   /** With any of these it never comes up either. */
   readonly unless?: readonly string[];

@@ -34,11 +34,11 @@ export const stories: readonly Story[] = [
     id: "mentalist",
     name: "The Mentalist",
     title: "What if Patrick Jane had kept quiet?",
-    lead: "Nine choices carry The Mentalist from its first scene to its last. Change any of them and see what is left of the story. This gives away everything, including who Red John is.",
+    lead: "Twelve choices carry The Mentalist from its first scene to its last. Change them to uncover six more that the show never had, and twelve different endings. This gives away everything, including who Red John is.",
     unchanged: "This is the show as it aired.",
     original: "In the show: ",
     undo: "Put the show back",
-    note: "The original events are from the series. Everything else is made up. This is a fan project with no connection to the makers of the show.",
+    note: "The original events are from the series. Everything else is made up, with a nod to the theories and what-ifs fans enjoy. This is a fan project with no connection to the makers of the show.",
     moments: mentalist,
   },
 ];
