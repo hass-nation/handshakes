@@ -189,6 +189,7 @@ document.querySelector(".lead")!.textContent = story.lead;
 document.getElementById("note")!.textContent = story.note;
 reset.textContent = story.undo;
 storyMenu(story);
+document.getElementById("play")!.hidden = story !== stories[0];
 addEventListener("popstate", (e) => {
   // Going back moves between eras, and keeps the changes you have made since.
   const era = (e.state as { era?: string } | null)?.era;

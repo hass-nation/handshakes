@@ -26,6 +26,14 @@ Handshakes is a zoomable timeline of 14,061 people. Pick anyone and it finds the
 
 Nobody drew the threads. [`src/web.ts`](src/web.ts) finds them by matching the facts one moment creates with the facts a later one looks for. It then places each dot at the angle that keeps its threads short without crowding the others. The tests check that no moment ever changes without a lit thread reaching it, unless you changed it yourself.
 
+### Fix the timeline
+
+[![A broken world with a fuel gauge, a list of records to look up and a list of people to visit](docs/fix-the-timeline.jpg)](https://hass-nation.github.io/handshakes/fix.html#2-3)
+
+[Fix the timeline](https://hass-nation.github.io/handshakes/fix.html) plays it backwards. You wake up in a world that is already wrong, because one, two or three people decided differently. Look up events, work out who it was, and travel back before your fuel runs out. There are 1,155 cases, and each has its own link.
+
+[`src/mystery.ts`](src/mystery.ts) works out every world that up to three wrong decisions can lead to, and only uses those that a single explanation fits. A solver plays each case first: it looks up whatever splits the remaining explanations best, and travels only when sure or when the records can tell it nothing more. You get the fuel it needed, plus 6. The tests solve all 1,155, and play 1,500 random games to check that the people to blame are never ruled out.
+
 ### Shows and films
 
 It works for fiction too, and spoils all of it:
