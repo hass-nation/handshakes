@@ -54,12 +54,23 @@ export function drawTrack({ stops, changed, split, deepest }: Track): SVGElement
 
   const dots: SVGElement[] = [];
   let column = -1;
-  for (const x of stops) {
-    if (!x.depth) column++;
+  const columns = stops.map((x) => (x.depth ? column : ++column));
+  for (const [i, x] of stops.entries()) {
+    const column = columns[i]!;
     const onYours = changed && (!split || column >= first);
     const cx = margin + gap * column + reach * x.depth;
     const cy = onYours ? yours + twig * x.depth : top;
-    if (x.depth) svg.append(line(`M${cx - reach} ${cy - twig}C${cx - reach} ${cy - twig / 3} ${cx} ${cy - twig / 1.5} ${cx} ${cy}`, `d${x.depth}${x.fresh ? " fresh" : ""}`));
+    if (x.depth) {
+      // A branch runs on beside your line, until another one takes its place.
+      const next = stops.findIndex((y, j) => j > i && y.depth === x.depth);
+      const end = next < 0 ? wide : margin + gap * columns[next]! + reach * x.depth - 14;
+      const path = `M${cx - reach} ${cy - twig}C${cx - reach} ${cy - twig / 3} ${cx} ${cy - twig / 1.5} ${cx} ${cy}H${Math.max(end, cx)}`;
+      svg.append(line(path, `d${x.depth}${x.fresh ? " fresh" : ""}`));
+      const light = line(path, "runner");
+      // The same speed on every line, however long it is.
+      light.style.animationDuration = `${(1.2 + (end - cx) / 140).toFixed(2)}s`;
+      svg.append(light);
+    }
     const title = s("title", {});
     title.textContent = x.name;
     const dot = s("g", { "data-to": `moment-${x.id}`, class: x.depth || (onYours && x.changed) ? `d${x.depth}` : "" },
