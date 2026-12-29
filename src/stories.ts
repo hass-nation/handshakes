@@ -70,7 +70,7 @@ export const stories: readonly Story[] = [
     id: "friends",
     name: "Friends",
     title: "What if Rachel had married Barry?",
-    lead: "Fourteen choices carry Friends from the wedding dress to the last cup of coffee. Change them to uncover five more that the show never had, and sixteen different endings. This gives away how everything turns out.",
+    lead: "Fourteen choices carry Friends from the wedding dress to the last cup of coffee. Change them to uncover five more that the show never had, and twenty different endings. This gives away how everything turns out.",
     unchanged: "This is the show as it aired.",
     original: "In the show: ",
     undo: "Put the show back",

@@ -57,7 +57,7 @@ It works for fiction too, and spoils all of it:
 | Story | Choices | Hidden choices | Endings |
 | --- | --- | --- | --- |
 | [The Mentalist](https://hass-nation.github.io/handshakes/history.html?story=mentalist) | 14 | 10 | 26 |
-| [Friends](https://hass-nation.github.io/handshakes/history.html?story=friends) | 14 | 5 | 16 |
+| [Friends](https://hass-nation.github.io/handshakes/history.html?story=friends) | 14 | 5 | 20 |
 | [Breaking Bad](https://hass-nation.github.io/handshakes/history.html?story=breaking-bad) | 9 | 2 | 12 |
 | [Game of Thrones](https://hass-nation.github.io/handshakes/history.html?story=thrones) | 10 | 2 | 12 |
 | [Titanic](https://hass-nation.github.io/handshakes/history.html?story=titanic) | 8 | 2 | 11 |
