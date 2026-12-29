@@ -14,7 +14,7 @@ Handshakes is a zoomable timeline of 14,061 people. Pick anyone and it finds the
 
 [![A timeline splitting in two after a milder Treaty of Versailles](docs/change-history.jpg)](https://hass-nation.github.io/handshakes/history.html)
 
-[The second section](https://hass-nation.github.io/handshakes/history.html) has nine real decisions, from a wrong turning in Sarajevo to CERN giving away the web. Change one and your timeline splits from the real one. Later events rewrite themselves, some decisions never come up, and each change names the choice that caused it.
+[The second section](https://hass-nation.github.io/handshakes/history.html) has sixteen real decisions, from a wrong turning in Sarajevo to the scientist who shared the Covid genome. Change one and your timeline splits from the real one. Later events rewrite themselves, some decisions never come up, and each change names the choice that caused it.
 
 [`src/history.ts`](src/history.ts) knows no history. Each moment in [`src/moments.ts`](src/moments.ts) lists the facts it needs and the facts it creates, and the engine plays them forward. To find what caused a change, it looks for the smallest set of your decisions that would produce the same outcome alone.
 
@@ -46,7 +46,7 @@ The decisions are real, but the consequences are guesses, and heavily simplified
 
 The fast search is checked against plain breadth-first search for every person, with three different birth years and ages. That caught a real bug: people born in the same year were handled in an arbitrary order, which made one person unreachable.
 
-Nine decisions make 512 possible histories, so the tests play all of them. They check that every outcome can be reached, and that every stated cause is both enough and necessary.
+Sixteen decisions make 65,536 possible histories, and the tests play all of them. They check that every outcome can be reached, and that every stated cause is both enough and necessary.
 
 ## Run it
 

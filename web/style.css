@@ -57,11 +57,12 @@ nav a[aria-current] { color: var(--chalk); border-color: var(--blush); }
 .history .lead { max-width: 58ch; margin: 0.7rem 0 0; }
 #summary { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 1.4rem; min-height: 3.6rem; padding: 0.5rem clamp(1rem, 5vw, 4rem); background: var(--deep); }
 #summary p { margin: 0; font: 700 1.35rem/1.3 var(--serif); }
-#summary button, .options button { font: 500 1.1rem/1.2 "Alegreya Sans", sans-serif; padding: 0.5rem 1rem; border: 2px solid var(--mist); border-radius: 1.4rem; background: none; color: var(--chalk); cursor: pointer; }
+#recent, #summary button, .options button { font: 500 1.1rem/1.2 "Alegreya Sans", sans-serif; padding: 0.5rem 1rem; border: 2px solid var(--mist); border-radius: 1.4rem; background: none; color: var(--chalk); cursor: pointer; }
 #summary button { padding: 0.3rem 0.9rem; }
-#summary button:hover, .options button:hover { border-color: var(--blush); }
+#recent:hover, #summary button:hover, .options button:hover { border-color: var(--blush); }
 #moments { --shift: clamp(8.5rem, 28vw, 21rem); margin: 0; padding: 2rem 0 0; list-style: none; }
-.moment { position: relative; min-height: 4rem; padding: 0 0 2.2rem 2rem; }
+#recent { margin-top: 1rem; }
+.moment { position: relative; scroll-margin-top: 5rem; min-height: 4rem; padding: 0 0 2.2rem 2rem; }
 .moment::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--mist); }
 .yours { position: relative; max-width: 36rem; }
 .yours::before { content: ""; position: absolute; left: calc(-2rem - 5px); top: 0.45rem; width: 14px; height: 14px; border-radius: 50%; background: var(--mist); }

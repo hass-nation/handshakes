@@ -70,10 +70,14 @@ function row(m: Moment, now: Outcome | null, forked: boolean): HTMLLIElement {
   body.append(h("h2", "", now?.title ?? (m.kind === "decision" ? `${m.who} never faces this choice` : "This never happens")));
   if (now) body.append(h("p", "", now.text));
   if (changed && !(m.kind === "decision" && now)) {
-    const causes = blame(moments, flipped, m.id).map((id) => `“${choice(id).other.label}” (${choice(id).year})`);
-    body.append(h("p", "because", `Because of ${and(causes)}.`));
+    const causes = blame(moments, flipped, m.id).map((id) => {
+      const d = choice(id);
+      return `${d.who.replace(/^The /, "the ")} chose “${d.other.label}” in ${d.year}`;
+    });
+    body.append(h("p", "because", `Because ${and(causes)}.`));
   }
   const li = h("li", classes.join(" "));
+  li.id = `moment-${m.id}`;
   if (forked) li.append(h("div", "was", h("span", "sr", "What really happened: "), was.title));
   li.append(body);
   return li;
@@ -119,6 +123,12 @@ reset.onclick = () => {
   flipped.clear();
   render();
   document.getElementById(`${decisions[0]!.id}-other`)?.focus({ preventScroll: true });
+};
+document.getElementById("recent")!.onclick = () => {
+  const first = moments.find((m) => m.year >= 1990)!;
+  document.getElementById(`moment-${first.id}`)!.scrollIntoView({
+    behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+  });
 };
 addEventListener("hashchange", fromHash);
 fromHash();
