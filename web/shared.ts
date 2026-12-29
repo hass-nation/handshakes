@@ -52,18 +52,18 @@ export function pageAddress(page: string, story: Story, flipped: ReadonlySet<str
 }
 
 export function storyMenu(current: Story): void {
-  const row = document.getElementById("stories")!;
-  row.replaceChildren(
+  const select = document.getElementById("story") as HTMLSelectElement;
+  select.replaceChildren(
     ...stories.map((s) => {
-      const a = h("a", "", s.name);
-      a.href = pageAddress("history.html", s, new Set());
-      if (s === current) a.setAttribute("aria-current", "page");
-      return a;
+      const option = h("option", "", s.name);
+      option.value = s.id;
+      option.selected = s === current;
+      return option;
     }),
   );
-  // On a phone the stories are one long row, so bring the current one into view.
-  const pill = row.querySelector<HTMLElement>("[aria-current]");
-  if (pill) row.scrollLeft = pill.offsetLeft - (row.clientWidth - pill.offsetWidth) / 2;
+  select.onchange = () => {
+    location.href = pageAddress("history.html", stories.find((s) => s.id === select.value)!, new Set());
+  };
 }
 
 const smallWord = /^(Season|Series|Before|The|That|In|On|Opening|Years|Five|Eight|First|Third|Fourth|Fifth|Sixth|Seventh)\b/;
