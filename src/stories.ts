@@ -103,7 +103,7 @@ export const stories: readonly Story[] = [
     id: "titanic",
     name: "Titanic",
     title: "What if there had been room for two?",
-    lead: "Eight choices carry Titanic from a game of cards to the bottom of the sea. Change them to uncover two more that the film never had, and eleven different endings. This gives away everything, and not only that the ship sinks.",
+    lead: "Eight choices carry Titanic from a game of cards to the bottom of the sea. Change them to uncover two more that the film never had, and thirteen different endings. This gives away everything, and not only that the ship sinks.",
     unchanged: "This is the film as it was released.",
     original: "In the film: ",
     undo: "Put the film back",
