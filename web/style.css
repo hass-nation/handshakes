@@ -215,8 +215,8 @@ nav a[aria-current] { color: var(--chalk); border-color: var(--blush); }
 #ending { grid-column: 1 / -1; margin-top: 1rem; padding: 0.4rem 1.4rem 0.6rem; background: var(--deep); }
 #ending[hidden] { display: none; }
 #ending h2 { margin-top: 0.6rem; }
-#play { margin: 0.7rem 0 0; }
-#play[hidden] { display: none; }
+#play, #solve { margin: 0.7rem 0 0; }
+#play[hidden], #solve[hidden] { display: none; }
 @media (max-width: 52rem) {
   .fix main { grid-template-columns: minmax(0, 1fr); }
   .pips i { width: 6px; }
@@ -224,4 +224,61 @@ nav a[aria-current] { color: var(--chalk); border-color: var(--blush); }
   #news { font-size: 1.1rem; }
   .fix button { padding: 0.35rem 0.8rem; font-size: 1.05rem; }
   #hint { margin-left: 0; }
+}
+
+/* The Mentalist casebook. Jane's brown leather sofa, and his turquoise teacup. */
+.cases { --wall: #3c2018; --deep: #2b150f; --chalk: #f6e9dc; --mist: #cda893; --blush: #86d3cd; --tea: #c9772b; }
+.cases [hidden] { display: none; }
+.cases header > p:first-child { margin: 0 0 0.8rem; }
+.cases .lead { max-width: 62ch; margin: 0.5rem 0 0; }
+.cases #progress { margin: 0.8rem 0 0; color: var(--blush); font-weight: 700; }
+#seasons h2 { margin-top: 0.6rem; }
+#seasons ol { margin: 0; padding: 0; list-style: none; columns: 21rem; column-gap: clamp(1.5rem, 5vw, 4rem); counter-reset: episode; }
+#seasons li { display: flex; align-items: baseline; gap: 0.9rem; break-inside: avoid; padding: 0.45rem 0; border-bottom: 2px solid var(--deep); counter-increment: episode; }
+#seasons li::before { content: counter(episode); min-width: 1.4em; color: var(--mist); font-variant-numeric: tabular-nums; }
+#seasons a { font: 700 1.35rem/1.3 var(--serif); text-decoration: none; }
+#seasons a:hover { color: var(--blush); text-decoration: underline; }
+#seasons span { margin-left: auto; text-align: right; color: var(--mist); font-size: 1.05rem; }
+#seasons .won span { color: var(--blush); }
+
+#case header { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 clamp(1.5rem, 5vw, 4rem); align-items: center; }
+#case header > p { grid-column: 1 / -1; }
+#title:focus, #verdict:focus, #answer-title:focus, #leads li:focus { outline: 0; }
+#tea { width: 11rem; text-align: center; }
+#tea svg { display: block; width: 100%; }
+#tea p { margin: 0.3rem 0 0; font: 700 1.35rem/1.3 var(--serif); color: var(--blush); }
+.china { fill: var(--blush); stroke: var(--blush); }
+path.china[fill="none"] { fill: none; }
+path.china:not([stroke-width]) { stroke: none; }
+.inside { fill: var(--deep); }
+#level { fill: var(--tea); transition: transform 0.5s ease-out; }
+#verdict { margin: 0; padding: 0 clamp(1rem, 5vw, 4rem); font: 700 1.35rem/1.35 var(--serif); color: var(--blush); }
+#case main { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(1.5rem, 5vw, 4rem); }
+#case h2 { margin-top: 1rem; }
+#case ol, #case ul { margin: 0; padding: 0; list-style: none; }
+#case h3 { margin: 0; font: 700 1.25rem/1.3 var(--serif); }
+#leads li { margin-bottom: 0.7rem; }
+#leads li p, #suspects li p { margin: 0.1rem 0 0; }
+.cases button, #answer-box a { font: 500 1.1rem/1.2 "Alegreya Sans", sans-serif; padding: 0.45rem 0.95rem; border: 2px solid var(--mist); border-radius: 1.4rem; background: none; color: var(--chalk); cursor: pointer; text-decoration: none; }
+.cases button:hover, #answer-box a:hover { border-color: var(--blush); }
+#leads button { width: 100%; padding: 0.7rem 1rem; border: 0; border-radius: 0.3rem; background: var(--deep); font: 700 1.25rem/1.3 var(--serif); text-align: left; }
+#leads button:hover { color: var(--blush); }
+#leads .read, #leads .unread { padding: 0.2rem 0 0.4rem 1rem; border-left: 4px solid var(--tea); }
+#leads .unread { border-color: var(--deep); color: var(--mist); }
+#suspects li { padding: 0.6rem 0 0.8rem; border-top: 2px solid var(--deep); }
+#suspects li div, #answer-box div { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.6rem; }
+#suspects .out h3 { text-decoration: line-through; }
+#suspects .out h3, #suspects .out p:not(.mark) { color: var(--mist); }
+.cases .mark { font-weight: 700; color: var(--blush); }
+.cases .sure, #answer-box a { background: var(--blush); border-color: var(--blush); color: var(--deep); }
+#answer-box { grid-column: 1 / -1; max-width: 62rem; margin-top: 0.6rem; padding: 0.4rem 1.4rem 1.2rem; background: var(--deep); }
+#answer-box h2 { margin-top: 0.6rem; color: var(--blush); }
+@media (max-width: 52rem) {
+  #case main { grid-template-columns: minmax(0, 1fr); }
+  #case header { grid-template-columns: minmax(0, 1fr); }
+  #tea { display: flex; align-items: center; gap: 0.8rem; width: auto; margin-top: 0.9rem; }
+  #tea svg { width: 5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #level { transition: none; }
 }
