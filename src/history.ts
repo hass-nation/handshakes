@@ -24,6 +24,8 @@ export interface Decision {
   readonly needs?: readonly string[];
   /** With any of these it never comes up either. */
   readonly unless?: readonly string[];
+  /** A story by someone else that the idea came from. */
+  readonly credit?: { readonly title: string; readonly author: string; readonly url: string };
   readonly real: Outcome & { readonly label: string };
   readonly other: Outcome & { readonly label: string };
 }
@@ -81,12 +83,14 @@ export function influences(history: readonly Moment[]): ReadonlyMap<string, Read
 /**
  * Which of the flipped decisions are to blame for how a moment turned out: the
  * smallest set of them that is enough, alone, to bring about the same outcome.
- * Empty if it turned out as it really did.
+ * Empty if it turned out as it really did. Flipped decisions that never came up
+ * are not to blame for anything.
  */
 export function blame(history: readonly Moment[], flipped: ReadonlySet<string>, id: string): string[] {
-  const actual = unfold(history, flipped).get(id);
+  const timeline = unfold(history, flipped);
+  const actual = timeline.get(id);
   const relevant = influences(history).get(id)!;
-  const order = history.filter((m) => flipped.has(m.id) && relevant.has(m.id)).map((m) => m.id);
+  const order = history.filter((m) => flipped.has(m.id) && relevant.has(m.id) && timeline.get(m.id)).map((m) => m.id);
   const search = (size: number, from: number, chosen: string[]): string[] | null => {
     if (chosen.length === size) {
       return unfold(history, new Set(chosen)).get(id) === actual ? chosen : null;
