@@ -29,6 +29,8 @@ export interface Decision {
   readonly needs?: readonly string[];
   /** With any of these it never comes up either. */
   readonly unless?: readonly string[];
+  /** The answer that opened the timeline this choice belongs to. */
+  readonly from?: { readonly id: string; readonly index: number };
   /** A story by someone else that the idea came from. */
   readonly credit?: { readonly title: string; readonly author: string; readonly url: string };
   readonly real: Choice;
@@ -83,8 +85,8 @@ export function pick(flipped: ReadonlySet<string>, d: Decision, index: number): 
 const holds = (facts: Facts, all: readonly string[] = [], none: readonly string[] = []): boolean =>
   all.every((f) => facts.has(f)) && !none.some((f) => facts.has(f));
 
-/** Play history forward with the given answers changed. */
-export function unfold(history: readonly Moment[], flipped: ReadonlySet<string>): Timeline {
+/** Play history forward with the given answers changed, as far as one moment if that is all you need. */
+export function unfold(history: readonly Moment[], flipped: ReadonlySet<string>, until?: string): Timeline {
   const facts = new Set<string>();
   const timeline = new Map<string, Outcome | null>();
   for (const m of history) {
@@ -93,13 +95,18 @@ export function unfold(history: readonly Moment[], flipped: ReadonlySet<string>)
     else if (!holds(facts, m.needs, m.unless)) outcome = null;
     else outcome = choices(m)[picked(m, flipped)]!;
     timeline.set(m.id, outcome);
+    if (m.id === until) break;
     for (const f of outcome?.makes ?? []) facts.add(f);
   }
   return timeline;
 }
 
-/** For each moment, the decisions that could possibly affect it, itself included. */
+const worked = new WeakMap<readonly Moment[], ReadonlyMap<string, ReadonlySet<string>>>();
+
+/** For each moment, the decisions that could possibly affect it, itself included. Worked out once for each history. */
 export function influences(history: readonly Moment[]): ReadonlyMap<string, ReadonlySet<string>> {
+  const known = worked.get(history);
+  if (known) return known;
   const behindFact = new Map<string, Set<string>>();
   const behindMoment = new Map<string, Set<string>>();
   for (const m of history) {
@@ -112,6 +119,7 @@ export function influences(history: readonly Moment[]): ReadonlyMap<string, Read
       for (const f of o.makes ?? []) behindFact.set(f, new Set([...(behindFact.get(f) ?? []), ...behind]));
     }
   }
+  worked.set(history, behindMoment);
   return behindMoment;
 }
 
@@ -132,7 +140,7 @@ export function blame(history: readonly Moment[], flipped: ReadonlySet<string>, 
   });
   const search = (size: number, from: number, chosen: string[]): string[] | null => {
     if (chosen.length === size) {
-      return unfold(history, new Set(chosen)).get(id) === actual ? chosen : null;
+      return unfold(history, new Set(chosen), id).get(id) === actual ? chosen : null;
     }
     for (let i = from; i < order.length; i++) {
       const found = search(size, i + 1, [...chosen, order[i]!]);
