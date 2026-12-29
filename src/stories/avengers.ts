@@ -19,6 +19,12 @@ export const avengers: readonly Moment[] = [
       text: "Then Quill hits him, for quite a long time.",
       makes: ["glove"],
     },
+    more: [{
+      label: "Start dancing",
+      title: "Quill dances, and everybody else pulls",
+      text: "It is mostly to calm himself down. The glove comes off in the second verse.",
+      makes: ["danced"],
+    }],
   },
   {
     kind: "decision", id: "stone", year: 2018, when: "Infinity War, on Titan", who: "Doctor Strange", needs: ["awake"],
@@ -35,6 +41,12 @@ export const avengers: readonly Moment[] = [
       text: "That was not the one.",
       makes: ["kept"],
     },
+    more: [{
+      label: "Give him a fake",
+      title: "Thanos puts a green paperweight in his glove",
+      text: "He goes away very pleased. Strange tells the others to act surprised.",
+      makes: ["fake"],
+    }],
   },
   {
     kind: "decision", id: "axe", year: 2018, when: "Infinity War, in Wakanda", who: "Thor", needs: ["traded"],
@@ -52,6 +64,12 @@ export const avengers: readonly Moment[] = [
       text: "It is over before Thanos can say anything about it.",
       makes: ["head"],
     },
+    more: [{
+      label: "The hand",
+      title: "Thor cuts off the glove",
+      text: "It lands in a tree. A raccoon has it within a minute.",
+      makes: ["raccoon"],
+    }],
   },
   {
     kind: "event", id: "dust", year: 2018, when: "Infinity War",
@@ -74,6 +92,12 @@ export const avengers: readonly Moment[] = [
       text: "Every cup in the universe is now full of beer.",
       makes: ["beer"],
     },
+    more: [{
+      label: "Wish for his brother",
+      title: "Loki is standing right behind him",
+      text: "He says that he was never really dead. He asks if he can see the glove.",
+      makes: ["loki"],
+    }],
   },
   {
     kind: "decision", id: "mouse", year: 2023, when: "Five years later", who: "A rat", needs: ["snap"],
@@ -90,6 +114,12 @@ export const avengers: readonly Moment[] = [
       text: "It is a good day for the rat.",
       makes: ["biscuit"],
     },
+    more: [{
+      label: "Chew the wires",
+      title: "The van starts by itself",
+      text: "Ant-Man comes out backwards, and rather small. It is a minute before anyone sees him.",
+      makes: ["scott"],
+    }],
   },
   {
     kind: "decision", id: "tony", year: 2023, when: "Endgame", who: "Tony Stark", needs: ["scott"],
@@ -106,6 +136,12 @@ export const avengers: readonly Moment[] = [
       text: "They eat it on the porch. Nobody says very much.",
       makes: ["lake"],
     },
+    more: [{
+      label: "Ask his daughter",
+      title: "Morgan says yes",
+      text: "She is four. She also says yes to an ice lolly, and Tony has to do both.",
+      makes: ["plan"],
+    }],
   },
   {
     kind: "decision", id: "photo", year: 2023, when: "That night", who: "Tony Stark", needs: ["lake"],
@@ -121,6 +157,11 @@ export const avengers: readonly Moment[] = [
       text: "He is gone for eleven seconds. He comes back with grey hair, six stones and a boy.",
       makes: ["alone"],
     },
+    more: [{
+      label: "Show it to his daughter",
+      title: "Tony tells Morgan about Peter",
+      text: "She asks when he is coming to visit. Tony says that it is time for bed.",
+    }],
   },
   {
     kind: "decision", id: "cliff", year: 2023, when: "Endgame, on Vormir", who: "Natasha Romanoff", needs: ["plan"],
@@ -136,6 +177,11 @@ export const avengers: readonly Moment[] = [
       text: "He was always slightly faster than he let her think.",
       makes: ["clint"],
     },
+    more: [{
+      label: "Push the guide",
+      title: "The man with the red face falls",
+      text: "It does not count, because nobody loves him. While Clint is laughing, Natasha lets go.",
+    }],
   },
   {
     kind: "decision", id: "snap", year: 2023, when: "Endgame", who: "Tony Stark", needs: ["plan"],
@@ -152,6 +198,12 @@ export const avengers: readonly Moment[] = [
       text: "She catches them with one hand. She says that it tickles.",
       makes: ["home"],
     },
+    more: [{
+      label: "Throw them to the Hulk",
+      title: "The Hulk wins the war",
+      text: "He had already ruined one arm doing this. He says that he was only using the other one for lunch.",
+      makes: ["home"],
+    }],
   },
   {
     kind: "decision", id: "dance", year: 2023, when: "Endgame", who: "Steve Rogers", needs: ["plan"],
@@ -168,6 +220,12 @@ export const avengers: readonly Moment[] = [
       text: "He looks as if he has been crying. He says that it was the wind.",
       makes: ["prompt"],
     },
+    more: [{
+      label: "Do both",
+      title: "Steve is back in five seconds, with lipstick on his collar",
+      text: "He says that they are taking it slowly. He would like to borrow the machine again on Saturday.",
+      makes: ["saturday"],
+    }],
   },
   {
     kind: "event", id: "ending", year: 2023, when: "The end",
@@ -175,13 +233,18 @@ export const avengers: readonly Moment[] = [
       { if: ["hero", "bench"], unless: ["clint"], title: "Steve gives his shield to Sam", text: "There is music playing in an old house. He got his dance." },
       { if: ["home"], title: "Tony is home in time for dinner", text: "He tells the story every night. In his version, the throw was much harder." },
       { if: ["clint"], title: "Natasha teaches Clint's children to shoot", text: "She drives out to the farm every Sunday. She is never late." },
+      { if: ["saturday"], title: "Captain America is always busy on Saturdays", text: "Nobody asks. He comes back humming, and the songs are all from 1948." },
       { if: ["prompt"], title: "Captain America is back at work on Monday", text: "He has put his watch away. There is a photograph in it." },
       { if: ["alone"], title: "Tony says that it was nothing", text: "He has already told eleven people how much of a nothing it was. Peter has missed five years of homework." },
       { if: ["lake"], title: "It is quiet at the lake", text: "There are a great many birds now. Tony has learned their names." },
       { if: ["biscuit"], title: "The rat has eleven children", text: "None of them will ever know." },
+      { if: ["loki"], title: "There is a gold statue of Loki in every town", text: "He says that he is only looking after the glove. Thor has asked for it back eleven times." },
       { if: ["beer"], title: "Nobody can find any water", text: "Thor says that he will fix it tomorrow. He has said that since Tuesday." },
       { if: ["head"], title: "Thor is unbearable at parties", text: "He has had the axe mounted. There is a plaque, and it says “the head”." },
+      { if: ["raccoon"], title: "Rocket owns half of everything", text: "He did not need to snap his fingers. He had a lawyer do it." },
+      { if: ["fake"], title: "Thanos is still snapping his fingers", text: "He has tried the other hand. Doctor Strange says that it may need time to warm up." },
       { if: ["kept"], title: "Thanos has five stones and a problem", text: "He is looking for a man in a cape. He has looked in fourteen million places." },
+      { if: ["danced"], title: "Thanos would like a rematch", text: "He is in a cell, and he has been practising. The guards say that he is getting quite good." },
       { title: "Peter Quill has saved the universe", text: "He tells everyone that waiting was his idea. For once, it was." },
     ],
   },

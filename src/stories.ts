@@ -147,7 +147,7 @@ export const stories: readonly Story[] = [
     id: "avengers",
     name: "Avengers",
     title: "What if Thor had gone for the head?",
-    lead: "Eight choices carry Infinity War and Endgame from a stolen glove to a dance. Change them to uncover two more that the films never had, and eleven different endings. This gives away everything, including who does not come home.",
+    lead: "Eight choices carry Infinity War and Endgame from a stolen glove to a dance. Change them to uncover two more that the films never had, and sixteen different endings. This gives away everything, including who does not come home.",
     unchanged: "These are the films as they were released.",
     original: "In the films: ",
     undo: "Put the films back",

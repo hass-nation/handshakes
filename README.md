@@ -64,7 +64,7 @@ It works for fiction too, and spoils all of it:
 | [Star Wars](https://hass-nation.github.io/handshakes/history.html?story=star-wars) | 10 | 2 | 16 |
 | [Harry Potter](https://hass-nation.github.io/handshakes/history.html?story=harry-potter) | 9 | 1 | 15 |
 | [The Office](https://hass-nation.github.io/handshakes/history.html?story=the-office) | 8 | 2 | 16 |
-| [Avengers](https://hass-nation.github.io/handshakes/history.html?story=avengers) | 8 | 2 | 11 |
+| [Avengers](https://hass-nation.github.io/handshakes/history.html?story=avengers) | 8 | 2 | 16 |
 | [Shrek](https://hass-nation.github.io/handshakes/history.html?story=shrek) | 6 | 2 | 10 |
 | [The Lion King](https://hass-nation.github.io/handshakes/history.html?story=lion-king) | 6 | 3 | 10 |
 | [Jurassic Park](https://hass-nation.github.io/handshakes/history.html?story=jurassic-park) | 7 | 2 | 9 |
