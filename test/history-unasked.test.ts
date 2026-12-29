@@ -2,19 +2,16 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { unfold } from "../src/history.ts";
 import { stories } from "../src/stories.ts";
-import { walk } from "./walk.ts";
+import { samples } from "./walk.ts";
 
-// This is what lets the other tests skip decisions that never come up. Flipping
-// one gives the same timeline, so by repetition flipping any number does.
+// This is what lets the other tests skip decisions that never come up.
 for (const { name, moments } of stories) {
   test(`${name}: flipping a decision that never comes up changes nothing`, () => {
-    for (const flipped of walk(moments)) {
+    for (const flipped of samples(moments, 2000)) {
       const timeline = unfold(moments, flipped);
-      for (const d of moments) {
-        if (d.kind !== "decision" || timeline.get(d.id)) continue;
-        for (const [id, outcome] of unfold(moments, new Set([...flipped, d.id]))) {
-          if (outcome !== timeline.get(id)) assert.fail(`${d.id} changed ${id}`);
-        }
+      const asked = new Set([...flipped].filter((d) => timeline.get(d)));
+      for (const [id, outcome] of unfold(moments, asked)) {
+        if (outcome !== timeline.get(id)) assert.fail(`${id} depends on a decision that never came up`);
       }
     }
   });

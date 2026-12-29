@@ -14,7 +14,7 @@ Handshakes is a zoomable timeline of 14,061 people. Pick anyone and it finds the
 
 [![A timeline splitting in two after a milder Treaty of Versailles](docs/change-history.jpg)](https://hass-nation.github.io/handshakes/history.html)
 
-[The second section](https://hass-nation.github.io/handshakes/history.html) has sixteen real decisions, from a wrong turning in Sarajevo to the scientist who shared the Covid genome. Change one and your timeline splits from the real one. Later events rewrite themselves, some decisions never come up, and each change names the choice that caused it. It is divided into four eras, and a small timeline at the top shows how far your changes have spread.
+[The second section](https://hass-nation.github.io/handshakes/history.html) has 27 real decisions, from a wrong turning in Sarajevo to the scientist who shared the Covid genome. Change one and your timeline splits from the real one. Later events rewrite themselves, some decisions never come up, and each change names the choice that caused it. It is divided into four eras, and a small timeline at the top shows how far your changes have spread.
 
 [`src/history.ts`](src/history.ts) knows no history. Each moment in [`src/stories/century.ts`](src/stories/century.ts) lists the facts it needs and the facts it creates, and the engine plays them forward. To find what caused a change, it looks for the smallest set of your decisions that would produce the same outcome alone.
 
@@ -39,7 +39,7 @@ Hidden choices only come up once something else has changed. Some choices borrow
 
 To add another story, write its moments in `src/stories/` and list it in [`src/stories.ts`](src/stories.ts). The tests pick it up by themselves.
 
-In the real history, the decisions are real, but the consequences are guesses, and heavily simplified ones.
+In the real history, the decisions are real, but the consequences are guesses, and heavily simplified ones. Sources for the newest eleven: [the Zimmermann telegram](https://en.wikipedia.org/wiki/Zimmermann_telegram), [Lord Halifax](https://en.wikipedia.org/wiki/Edward_Wood,_1st_Earl_of_Halifax), [the 1940 war cabinet](https://en.wikipedia.org/wiki/May_1940_British_war_cabinet_crisis), [James Stagg](https://en.wikipedia.org/wiki/James_Stagg), [the Montgomery bus boycott](https://en.wikipedia.org/wiki/Montgomery_bus_boycott), [Nils Bohlin](https://en.wikipedia.org/wiki/Nils_Bohlin), [Frances Kelsey](https://en.wikipedia.org/wiki/Frances_Oldham_Kelsey), [Günter Schabowski](https://en.wikipedia.org/wiki/G%C3%BCnter_Schabowski), [Linux](https://en.wikipedia.org/wiki/History_of_Linux), [Flight 1549](https://en.wikipedia.org/wiki/US_Airways_Flight_1549), [Sam Altman](https://en.wikipedia.org/wiki/Removal_of_Sam_Altman_from_OpenAI), and [Yahoo's offer for Facebook](https://techcrunch.com/2006/12/12/yahoos-project-fraternity-docs-leaked/).
 
 ## How it works
 
@@ -67,7 +67,7 @@ In the real history, the decisions are real, but the consequences are guesses, a
 
 The fast search is checked against plain breadth-first search for every person, with three different birth years and ages. That caught a real bug: people born in the same year were handled in an arbitrary order, which made one person unreachable.
 
-Sixteen decisions can be combined in 65,536 ways, but an early change cancels many later choices, so only 934 of the histories are different. The Mentalist has 1,184, Friends has 442, and the others have fewer. The tests walk through each one once, instead of trying every combination. They check that every outcome can be reached, and that every stated cause is both enough and necessary.
+The 27 real decisions can be combined in 134 million ways, but an early change cancels many later choices, so 628,896 of the histories are different. Playing each one would be slow, so the tests take one moment at a time and try everything that could affect it. They check that every outcome can be reached, and that every stated cause is both enough and necessary. Random histories, the same ones on every run, check that nothing else could have mattered.
 
 ## Run it
 

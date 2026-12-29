@@ -4,13 +4,25 @@ import { unfold } from "../src/history.ts";
 /**
  * Every distinct timeline, once each, as the set of decisions flipped to get it.
  * Only decisions that come up are flipped, because the rest have no effect.
- * history-timelines.test.ts checks that too.
+ * Given `only`, no other decision is flipped, which is how a test can look at
+ * everything that could happen to one moment without playing out the rest.
  */
-export function* walk(history: readonly Moment[], from = 0, flipped: ReadonlySet<string> = new Set()): Generator<ReadonlySet<string>> {
+export function* walk(history: readonly Moment[], only?: ReadonlySet<string>, from = 0, flipped: ReadonlySet<string> = new Set()): Generator<ReadonlySet<string>> {
   const timeline = unfold(history, flipped);
   for (let i = from; i < history.length; i++) {
     const m = history[i]!;
-    if (m.kind === "decision" && timeline.get(m.id)) yield* walk(history, i + 1, new Set([...flipped, m.id]));
+    if (m.kind === "decision" && (!only || only.has(m.id)) && timeline.get(m.id)) yield* walk(history, only, i + 1, new Set([...flipped, m.id]));
   }
   yield flipped;
+}
+
+/** Sets of decisions picked at random, the same ones on every run. */
+export function* samples(history: readonly Moment[], count: number): Generator<ReadonlySet<string>> {
+  const decisions = history.filter((m) => m.kind === "decision").map((m) => m.id);
+  let seed = 1;
+  const random = () => (seed = (seed * 48271) % 2147483647) / 2147483647;
+  for (let i = 0; i < count; i++) {
+    const often = random();
+    yield new Set(decisions.filter(() => random() < often));
+  }
 }
