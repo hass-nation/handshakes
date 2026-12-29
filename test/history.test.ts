@@ -117,14 +117,15 @@ test("without London, Rachel can still bring Monica and Chandler together", () =
 });
 
 test("the introductions count choices and endings correctly", () => {
-  const words = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen".split(" ");
+  const small = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(" ");
+  const words = [...small, "twenty", ...small.slice(1, 10).map((n) => `twenty-${n}`)];
   for (const { lead, moments } of stories.filter((s) => s.id !== "history")) {
     const original = unfold(moments, new Set());
     const decisions = moments.filter((m) => m.kind === "decision");
     const hidden = decisions.filter((m) => !original.get(m.id)).length;
     const last = moments.at(-1)!;
     assert.ok(last.kind === "event");
-    for (const n of [decisions.length - hidden, hidden, last.outcomes.length]) assert.ok(words[n] && lead.toLowerCase().includes(words[n]), `${n}: ${lead}`);
+    for (const n of [decisions.length - hidden, hidden, last.outcomes.length]) assert.ok(words[n] && lead.toLowerCase().includes(` ${words[n]} `) || lead.startsWith(`${words[n]?.[0]?.toUpperCase()}${words[n]?.slice(1)} `), `${n}: ${lead}`);
   }
 });
 
