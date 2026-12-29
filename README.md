@@ -38,9 +38,9 @@ Nobody drew the threads. [`src/web.ts`](src/web.ts) finds them by matching the f
 
 [![A murder case with a list of leads, a list of suspects and a teacup that empties as you play](docs/casebook.jpg)](https://hass-nation.github.io/handshakes/cases.html#1x13)
 
-[The casebook](https://hass-nation.github.io/handshakes/cases.html) turns episodes of The Mentalist into cases to solve. Follow the leads, rule people out and name the killer. Every lead costs a sip of tea, and you can be wrong once. All 23 episodes of season 1 are in, and each case has its own link.
+[The casebook](https://hass-nation.github.io/handshakes/cases.html) turns every episode of The Mentalist into a case to solve. Follow the leads, rule people out and name the killer. Every lead costs a sip of tea, and you can be wrong once. All seven seasons are in, 151 cases in total, and each case has its own link.
 
-Each lead in [`src/cases/season1.ts`](src/cases/season1.ts) lists who it clears and who it counts against. The tests use that to check that every case is fair: following every lead leaves the culprit and nobody else, and no single lead gives it away by elimination. The plots were checked against the [Mentalist fan wiki](https://thementalist.fandom.com/). The wording is new, and some details are simplified.
+Each lead in [`src/cases`](src/cases) lists who it clears and who it counts against. The tests use that to check that every case is fair: following every lead leaves the culprit and nobody else, and no single lead gives it away by elimination. The plots were checked against the [Mentalist fan wiki](https://thementalist.fandom.com/). The wording is new, and some details are simplified.
 
 ### Shows and films
 
