@@ -20,6 +20,12 @@ export const mentalist: readonly Moment[] = [
       title: "Jane talks to somebody's dead aunt instead",
       text: "The aunt forgives everyone. Red John is not mentioned.",
     },
+    more: [{
+      label: "Say that he admires him",
+      title: "Jane calls Red John an artist",
+      text: "The studio goes very quiet. Somebody watching at home turns up the volume.",
+      makes: ["flattered"],
+    }],
   },
   {
     kind: "decision", id: "spare", year: 2003, when: "Before season 1", who: "Red John", needs: ["taunted"],
@@ -36,12 +42,20 @@ export const mentalist: readonly Moment[] = [
       text: "He wants Jane to spend the rest of his life wondering.",
       makes: ["taken"],
     },
+    more: [{
+      label: "Let the daughter sleep",
+      title: "Red John closes Charlotte's door on his way out",
+      text: "She sleeps through all of it. He does not know why he did that, and it annoys him.",
+      makes: ["asleep", "found"],
+    }],
   },
   {
     kind: "event", id: "family", year: 2003, when: "Before season 1",
     outcomes: [
-      { if: ["taunted"], unless: ["taken"], title: "Red John murders Jane's wife and daughter", text: "Jane comes home to a smiling face painted on the wall." },
+      { if: ["taunted"], unless: ["taken", "asleep"], title: "Red John murders Jane's wife and daughter", text: "Jane comes home to a smiling face painted on the wall." },
+      { if: ["asleep"], title: "Red John murders Jane's wife", text: "Charlotte wakes up when the police arrive. She asks why everyone is whispering." },
       { if: ["taunted"], title: "Red John murders Jane's wife, and Charlotte is missing", text: "The police search for a year. Jane never stops." },
+      { if: ["flattered"], title: "Jane gets a thank-you card", text: "It has a smiling face on it, and no name. His wife puts it on the fridge." },
       { title: "Jane goes home to his family", text: "It is an ordinary evening." },
     ],
   },
@@ -59,6 +73,12 @@ export const mentalist: readonly Moment[] = [
       title: "Jane goes after Red John by himself",
       text: "He has no files, no badge and nobody to stop him doing something stupid.",
     },
+    more: [{
+      label: "Give out his address",
+      title: "Jane goes back on television and says where he lives",
+      text: "Then he sits up all night with the lights off, and waits.",
+      makes: ["bait"],
+    }],
   },
   {
     kind: "decision", id: "clinic", year: 2004, when: "Before season 1", who: "Patrick Jane", unless: ["taunted"],
@@ -75,9 +95,15 @@ export const mentalist: readonly Moment[] = [
       text: "He is still guessing, but now he has to write down why.",
       makes: ["doctor"],
     },
+    more: [{
+      label: "Tell the audience",
+      title: "Jane explains every trick, one by one",
+      text: "Half of them want their money back. The other half think that this is a trick as well.",
+      makes: ["honest"],
+    }],
   },
   {
-    kind: "decision", id: "recruit", year: 2008, when: "Season 1", who: "Teresa Lisbon", unless: ["taunted", "doctor"],
+    kind: "decision", id: "recruit", year: 2008, when: "Season 1", who: "Teresa Lisbon", unless: ["taunted", "doctor", "honest"],
     question: "The Red John case is going nowhere, and her boss suggests trying a psychic. Whom does she call?",
     real: {
       label: "Patrick Jane",
@@ -91,10 +117,17 @@ export const mentalist: readonly Moment[] = [
       text: "She says the dead tell her things. Lisbon does not believe it, but the arrests are real.",
       makes: ["frye"],
     },
+    more: [{
+      label: "Both of them",
+      title: "Jane and Kristina Frye share a desk",
+      text: "He explains how she does it. She tells him what his grandmother thinks of him.",
+      makes: ["guest", "both"],
+    }],
   },
   {
     kind: "event", id: "suspect", year: 2009, when: "Season 1",
     outcomes: [
+      { if: ["bait"], title: "Eleven men are arrested in Jane's garden", text: "They all say that they are Red John. Lisbon has to interview every one of them." },
       { if: ["taunted"], unless: ["cbi"], title: "Lisbon opens a file on Patrick Jane", text: "He keeps reaching Red John's crime scenes before the police do. She begins to wonder if he is Red John." },
     ],
   },
@@ -112,6 +145,12 @@ export const mentalist: readonly Moment[] = [
       title: "Hardy shoots Lisbon",
       text: "He is arrested a minute later, and never says a word about Red John.",
     },
+    more: [{
+      label: "Talk to him",
+      title: "Jane talks until the others arrive",
+      text: "He says that Red John will kill Hardy whatever happens. Hardy puts down his gun, and is dead in his cell by the morning.",
+      makes: ["lisbon"],
+    }],
   },
   {
     kind: "decision", id: "frye", year: 2010, when: "Season 2 finale", who: "Kristina Frye", needs: ["cbi"],
@@ -127,6 +166,11 @@ export const mentalist: readonly Moment[] = [
       text: "She sends Jane a note instead. It says he will shake the killer's hand, or already has.",
       makes: ["note"],
     },
+    more: [{
+      label: "Send Jane instead",
+      title: "Jane pretends to hear from Red John",
+      text: "He does all of the voices. Red John does not come, but he does write to complain.",
+    }],
   },
   {
     kind: "decision", id: "letter", year: 2010, when: "Season 2", who: "Patrick Jane", needs: ["guest"],
@@ -143,6 +187,12 @@ export const mentalist: readonly Moment[] = [
       text: "The audience loves it.",
       makes: ["fate"],
     },
+    more: [{
+      label: "Write back",
+      title: "Jane sends a signed photograph",
+      text: "He gets a longer letter. It has some notes on his act.",
+      makes: ["penpals"],
+    }],
   },
   {
     kind: "decision", id: "proposal", year: 2011, when: "Season 3", who: "Grace Van Pelt", needs: ["cbi"],
@@ -158,6 +208,12 @@ export const mentalist: readonly Moment[] = [
       title: "Van Pelt gives the ring back",
       text: "O'Laughlin takes it well, asks for a transfer, and is never suspected of anything.",
     },
+    more: [{
+      label: "Ask for a month",
+      title: "Van Pelt says that she will think about it",
+      text: "O'Laughlin tells her to take as long as she likes. He waits for her at the office every day, and gets to know everyone.",
+      makes: ["mole"],
+    }],
   },
   {
     kind: "decision", id: "cult", year: 2011, when: "Season 3", who: "Patrick Jane", needs: ["taunted"], unless: ["cbi"],
@@ -173,6 +229,12 @@ export const mentalist: readonly Moment[] = [
       text: "He says it is only to look through their records. Stiles says that is what everyone says.",
       makes: ["cult"],
     },
+    more: [{
+      label: "Offer to play him for it",
+      title: "Jane and Stiles play chess",
+      text: "If Jane wins, he gets a name. If Stiles wins, he gets another game.",
+      makes: ["chess"],
+    }],
   },
   {
     kind: "decision", id: "eyes", year: 2011, when: "Season 3", who: "Patrick Jane", needs: ["taken", "cbi"],
@@ -188,6 +250,11 @@ export const mentalist: readonly Moment[] = [
       text: "He made it up himself, and only ever taught it to one person.",
       makes: ["found"],
     },
+    more: [{
+      label: "Follow her home",
+      title: "Jane sits outside a nice house",
+      text: "There is a dog, and there are two parents who wave at him. He drives away, and does not tell anyone.",
+    }],
   },
   {
     kind: "decision", id: "house", year: 2011, when: "Season 3", who: "Teresa Lisbon", needs: ["found", "lisbon"],
@@ -204,6 +271,11 @@ export const mentalist: readonly Moment[] = [
       text: "She says it is for security. She paints the bedroom wall herself.",
       makes: ["household"],
     },
+    more: [{
+      label: "Send a dog",
+      title: "Lisbon turns up with an enormous dog",
+      text: "She says that it is from the whole team. It sleeps on Jane.",
+    }],
   },
   {
     kind: "decision", id: "mall", year: 2011, when: "Season 3 finale", who: "Patrick Jane", needs: ["mole"],
@@ -219,6 +291,11 @@ export const mentalist: readonly Moment[] = [
       title: "Timothy Carter leaves in handcuffs",
       text: "He smiles the whole way to the car.",
     },
+    more: [{
+      label: "Ask him a question",
+      title: "Jane asks what his wife was singing that night",
+      text: "Carter gets it wrong. Jane calls Lisbon, and finishes his tea.",
+    }],
   },
   {
     kind: "event", id: "trial", year: 2011, when: "Season 4 opening",
@@ -227,6 +304,7 @@ export const mentalist: readonly Moment[] = [
       { if: ["mole"], title: "Carter turns out to be a follower", text: "Jane finds that out from an interview room instead of a prison cell. Red John is still free." },
       { if: ["cbi"], title: "There is still a spy in the building", text: "Red John knows about every raid before it happens, and nobody can work out how." },
       { if: ["fate"], title: "Red John visits Jane's house after all", text: "It comes eight years later than it might have. His wife is home, and so is his daughter.", makes: ["grief"] },
+      { if: ["penpals"], title: "Red John comes to see the show", text: "He sits in the front row. Jane tells him that he has lost somebody. He says that he has not, and that he is quite sure." },
       { if: ["guarded"], title: "A man is caught in Jane's garden", text: "He has a knife and a sheriff's badge. His name is Thomas McAllister.", makes: ["caught"] },
     ],
   },
@@ -243,6 +321,11 @@ export const mentalist: readonly Moment[] = [
       title: "Panzer has a lovely interview",
       text: "His blog doubles its readers. A month later there is another body.",
     },
+    more: [{
+      label: "Bait him, with police outside",
+      title: "The police watch Panzer's house all night",
+      text: "Red John sends them a pizza. Panzer is found in the car park at work.",
+    }],
   },
   {
     kind: "decision", id: "offer", year: 2012, when: "Season 4 finale", who: "Patrick Jane", needs: ["cbi", "lisbon"],
@@ -258,6 +341,12 @@ export const mentalist: readonly Moment[] = [
       title: "Jane turns the offer down",
       text: "Lorelei is gone by morning. So is any trace of who sent her.",
     },
+    more: [{
+      label: "Ask to meet him first",
+      title: "Red John sends Lorelei Martins instead",
+      text: "She brings a bottle of wine and his apologies. Lisbon is standing behind the door.",
+      makes: ["lorelei"],
+    }],
   },
   {
     kind: "decision", id: "dark", year: 2012, when: "Season 4 finale", who: "Patrick Jane", needs: ["cbi"], unless: ["lisbon"],
@@ -273,6 +362,12 @@ export const mentalist: readonly Moment[] = [
       text: "He tells himself it is a trick. He used to be able to tell.",
       makes: ["apprentice"],
     },
+    more: [{
+      label: "Say yes, and record it",
+      title: "Jane shakes Red John's hand with a tape running",
+      text: "The voice on it is quite clear. Nobody in the office has ever heard it before.",
+      makes: ["wire"],
+    }],
   },
   {
     kind: "decision", id: "breakout", year: 2012, when: "Season 5", who: "Patrick Jane", needs: ["lorelei"],
@@ -288,6 +383,12 @@ export const mentalist: readonly Moment[] = [
       title: "Lorelei says nothing",
       text: "She has all the time in the world.",
     },
+    more: [{
+      label: "Visit her every week",
+      title: "Lorelei begins to look forward to Tuesdays",
+      text: "He brings a pack of cards, and never asks. In the spring, she says that he has already shaken the man's hand.",
+      makes: ["handshake"],
+    }],
   },
   {
     kind: "event", id: "list", year: 2013, when: "Season 5 finale",
@@ -295,6 +396,7 @@ export const mentalist: readonly Moment[] = [
       { if: ["handshake"], title: "Jane has a list of seven names", text: "Everyone else he has ever shaken hands with is ruled out.", makes: ["list"] },
       { if: ["note", "lisbon"], title: "Jane finally understands Frye's note", text: "He writes down everyone whose hand he has shaken. It comes to seven names.", makes: ["list"] },
       { if: ["apprentice"], title: "Jane does not need a list", text: "He has the phone number." },
+      { if: ["wire"], title: "Jane has a tape", text: "It is four minutes long. He knows it by heart." },
       { if: ["cbi"], title: "Jane has a list of everyone in California", text: "Without knowing that they have met, he has nowhere to start." },
     ],
   },
@@ -303,6 +405,7 @@ export const mentalist: readonly Moment[] = [
     outcomes: [
       { if: ["list"], title: "Red John is Sheriff Thomas McAllister", text: "He faked his death in an explosion, then came to meet Jane in a chapel." },
       { if: ["apprentice"], title: "The smiling faces start to look different", text: "They are drawn more neatly now, by someone left-handed. Van Pelt has seen that handwriting on a whiteboard.", makes: ["exposed"] },
+      { if: ["wire"], title: "Red John is a voice that somebody knows", text: "Van Pelt plays the tape in every police station in the state. In Napa, Sheriff McAllister asks her to turn it off." },
       { if: ["cult"], title: "Jane finds Red John in the church records", text: "He was a member once, before he was a sheriff. Jane does not tell anybody.", makes: ["leverage"] },
       { if: ["caught"], title: "McAllister confesses to everything", text: "He asks for Jane to be in the room. Jane sends a signed photograph." },
       { if: ["frye"], title: "Kristina Frye says his name out loud", text: "She shakes hands with Sheriff McAllister at a crime scene and will not let go." },
@@ -325,13 +428,21 @@ export const mentalist: readonly Moment[] = [
       text: "It is the hardest thing he has ever done, and it takes her eleven minutes to get there.",
       makes: ["near", "prisoner"],
     },
+    more: [{
+      label: "Walk away",
+      title: "Jane leaves Red John on the grass",
+      text: "He tells Lisbon himself, an hour later. By then there is nobody left to arrest.",
+      makes: ["near", "bled"],
+    }],
   },
   {
     kind: "event", id: "after", year: 2013, when: "Season 6",
     outcomes: [
       { if: ["killer"], unless: ["found"], title: "Jane hides on an island for two years", text: "It has a beach, no extradition, and nobody who speaks much English." },
       { if: ["killer"], title: "Jane and Charlotte hide on an island for two years", text: "She speaks Spanish within a month. He still points at things." },
+      { if: ["bled"], title: "Nobody can decide what to charge Jane with", text: "He did not do anything. That is the problem. Dennis Abbott of the FBI offers him a job while they think about it." },
       { if: ["list"], title: "Red John goes on trial", text: "Half the police in California turn out to have worked for him, and the other half have to arrest them." },
+      { if: ["wire"], title: "The tape is played in court", text: "McAllister's lawyer asks if they have to hear it again. Jane says that he would like to." },
       { if: ["cbi"], title: "The case stays open", text: "Jane still sleeps on the couch in the office, when he sleeps." },
     ],
   },
@@ -350,6 +461,11 @@ export const mentalist: readonly Moment[] = [
       text: "She says she is on holiday. She has brought handcuffs.",
       makes: ["sent"],
     },
+    more: [{
+      label: "Nobody",
+      title: "Abbott posts Jane a murder",
+      text: "It comes in a brown envelope, with no letter. Jane sends back a name and the word “obviously”.",
+    }],
   },
   {
     kind: "decision", id: "fbi", year: 2013, when: "Season 6", who: "Patrick Jane", needs: ["killer"], unless: ["sent"],
@@ -366,6 +482,12 @@ export const mentalist: readonly Moment[] = [
       text: "The tea is terrible, but the FBI is worse.",
       makes: ["castaway"],
     },
+    more: [{
+      label: "Ask for every other month off",
+      title: "The FBI says yes to everything",
+      text: "He wears shoes in the months when he is at work.",
+      makes: ["near"],
+    }],
   },
   {
     kind: "decision", id: "errand", year: 2013, when: "Season 6", who: "Teresa Lisbon", needs: ["sent"],
@@ -382,6 +504,12 @@ export const mentalist: readonly Moment[] = [
       text: "The FBI stops calling after that.",
       makes: ["reunion"],
     },
+    more: [{
+      label: "Arrest him",
+      title: "Lisbon puts Jane in handcuffs",
+      text: "He is out of them before the boat leaves. He puts them back on, to be polite.",
+      makes: ["near"],
+    }],
   },
   {
     kind: "decision", id: "visit", year: 2014, when: "Season 6", who: "Patrick Jane", needs: ["prisoner"],
@@ -396,6 +524,11 @@ export const mentalist: readonly Moment[] = [
       title: "Red John says it was a magic trick",
       text: "He will not explain it. Jane drives home angry, then starts to laugh, because he used to say the same thing.",
     },
+    more: [{
+      label: "Send a postcard",
+      title: "Jane sends Red John a picture of a lake",
+      text: "It says “Wish you were here”, with a smiling face. Red John does not like it at all.",
+    }],
   },
   {
     kind: "decision", id: "island", year: 2014, when: "Season 6", who: "Teresa Lisbon", needs: ["castaway", "lisbon"],
@@ -411,6 +544,12 @@ export const mentalist: readonly Moment[] = [
       text: "Jane has already put a second cup out. He says he does it every day.",
       makes: ["reunion"],
     },
+    more: [{
+      label: "Send Cho",
+      title: "Kimball Cho gets off the boat",
+      text: "He says “She misses you.” Then he has some fish, and goes home.",
+      makes: ["cho"],
+    }],
   },
   {
     kind: "decision", id: "plane", year: 2014, when: "Season 6 finale", who: "Patrick Jane", needs: ["near", "lisbon"],
@@ -426,6 +565,12 @@ export const mentalist: readonly Moment[] = [
       title: "Jane watches the plane take off",
       text: "He tells himself she will be happier. He is good at making people believe things.",
     },
+    more: [{
+      label: "Invent a murder",
+      title: "Jane has the plane stopped for a case",
+      text: "Lisbon needs four minutes to work out that there is no body, and why he did it.",
+      makes: ["love"],
+    }],
   },
   {
     kind: "event", id: "ending", year: 2015, when: "Series finale",
@@ -435,18 +580,26 @@ export const mentalist: readonly Moment[] = [
       { if: ["reunion", "found"], title: "There are three people on the island", text: "Charlotte is teaching Lisbon to cheat at cards. Jane says he has never been so proud." },
       { if: ["reunion"], title: "There are two people on the island", text: "She is the new chief of police. There is no crime, apart from what he does at cards." },
       { if: ["near", "lisbon"], title: "Lisbon starts again in Washington", text: "She and Jane talk on the phone, about work." },
+      { if: ["cho"], title: "Cho has been to the island nine times", text: "He says that it is for work. He has a tan, and he always brings back a letter for Lisbon." },
       { if: ["killer", "lisbon"], title: "Lisbon only gets letters", text: "They have no return address." },
       { if: ["exposed"], title: "Red John is Patrick Jane", text: "The old one died quietly last spring. Van Pelt comes to arrest the new one, and he offers her tea." },
+      { if: ["wire"], title: "Jane keeps the seat next to him empty", text: "Red John is in prison for good. Jane sat through every day of the trial, and put Lisbon's badge on the chair." },
       { if: ["household"], unless: ["castaway"], title: "Three people live in the old house", text: "Red John is still out there. There are new locks, a large dog, and a light in every window." },
       { if: ["found"], unless: ["castaway"], title: "Jane has stopped looking", text: "Red John is still out there. Jane drives Charlotte to school, and drives her home again." },
       { if: ["taken", "cbi"], unless: ["lisbon"], title: "Jane has two graves to visit", text: "His wife's and Lisbon's. He looks at every girl he passes on the way." },
       { if: ["cbi"], unless: ["lisbon"], title: "Jane has three graves to visit", text: "His wife's, his daughter's and Lisbon's." },
       { if: ["cbi"], title: "Jane is still looking for Red John", text: "Lisbon still pretends not to worry about what happens if he finds him." },
       { if: ["leverage"], title: "Patrick Jane leads Visualize", text: "He has half a million followers and one very obedient sheriff. He cannot remember which of them he came for." },
+      { if: ["chess"], title: "Jane and Bret Stiles are still playing chess", text: "Jane has not won yet. He has started to think that Stiles is cheating, and to respect him for it." },
+      { if: ["bait"], title: "Jane is still sitting in the dark", text: "He has given out his address every week for twelve years. He mostly gets salesmen." },
       { if: ["taunted"], title: "Jane is still alone", text: "He has followed Red John for twelve years and is no closer." },
       { if: ["grief"], title: "It happened anyway", text: "Jane sits under a smiling face on a bedroom wall. Tomorrow he will ask Lisbon for a job." },
+      { if: ["caught", "both"], title: "Jane and Frye have their own show", text: "They caught Red John together, and have never agreed on how. The arguments get the best ratings." },
+      { if: ["penpals"], title: "Jane still answers all his letters", text: "One man writes every month. Jane thinks that he is a lonely farmer, and tells him to get out more." },
       { if: ["caught"], title: "Patrick Jane is home for dinner", text: "He has told his audience he was never psychic. Lisbon comes round on Sundays, and his daughter wants to join the police." },
+      { if: ["honest"], title: "Patrick Jane is a magician", text: "The posters say that none of it is real. He has never sold so many tickets." },
       { if: ["doctor"], title: "Dr Jane has a new patient", text: "She is a tired police officer called Teresa Lisbon. She says that she is fine, and he writes it down." },
+      { if: ["flattered"], title: "Patrick Jane has a very loyal fan", text: "There is a card after every show. His wife has asked him to stop putting them on the fridge." },
       { title: "Patrick Jane, psychic, is on tour", text: "He tells every audience that Kristina Frye is a fraud. He would know. She has solved forty murders." },
     ],
   },
