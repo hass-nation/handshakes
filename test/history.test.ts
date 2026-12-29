@@ -4,6 +4,7 @@ import { blame, unfold } from "../src/history.ts";
 import type { Moment } from "../src/history.ts";
 import { stories } from "../src/stories.ts";
 import { century } from "../src/stories/century.ts";
+import { friends } from "../src/stories/friends.ts";
 import { mentalist } from "../src/stories/mentalist.ts";
 
 const title = (story: readonly Moment[], flipped: string[], id: string) => unfold(story, new Set(flipped)).get(id)?.title;
@@ -47,9 +48,10 @@ test("a decision that never comes up changes nothing", () => {
   assert.deepEqual(unfold(century, new Set(["sarajevo", "petrov"])), unfold(century, new Set(["sarajevo"])));
 });
 
-test("only The Mentalist has moments that stay hidden until something changes", () => {
+test("only the shows have moments that stay hidden until something changes", () => {
   const hidden = (story: readonly Moment[]) => story.filter((m) => !unfold(story, new Set()).get(m.id)).map((m) => m.id);
   assert.deepEqual(hidden(century), []);
+  assert.deepEqual(hidden(friends), ["prom", "ban", "leave", "meddle", "party"]);
   assert.deepEqual(hidden(mentalist), ["clinic", "recruit", "suspect", "letter", "cult", "eyes", "house", "dark", "errand", "visit", "island"]);
 });
 
@@ -81,4 +83,27 @@ test("without Lisbon, Red John is never found", () => {
 test("sparing Red John still leads to the wedding", () => {
   assert.equal(title(mentalist, ["revenge"], "fbi"), undefined);
   assert.equal(title(mentalist, ["revenge"], "ending"), "Jane and Lisbon get married");
+});
+
+test("if Rachel marries Barry, she can still walk out", () => {
+  assert.equal(title(friends, ["barry"], "altar"), undefined);
+  assert.equal(title(friends, ["barry"], "ending"), "There is an empty seat on the sofa");
+  assert.equal(title(friends, ["barry", "leave"], "ending"), "Rachel gets her first job at thirty");
+});
+
+test("without London, Rachel can still bring Monica and Chandler together", () => {
+  assert.equal(title(friends, ["london"], "twins"), "Monica opens a restaurant");
+  assert.equal(title(friends, ["london", "meddle"], "ending"), "Six friends go out for one last coffee");
+});
+
+test("the introductions count choices and endings correctly", () => {
+  const words = ["", "", "", "", "", "five", "", "", "", "", "ten", "", "", "", "fourteen", "", "sixteen", "", "eighteen"];
+  for (const { lead, moments } of stories.filter((s) => s.id !== "history")) {
+    const original = unfold(moments, new Set());
+    const decisions = moments.filter((m) => m.kind === "decision");
+    const hidden = decisions.filter((m) => !original.get(m.id)).length;
+    const last = moments.at(-1)!;
+    assert.ok(last.kind === "event");
+    for (const n of [decisions.length - hidden, hidden, last.outcomes.length]) assert.ok(words[n] && lead.toLowerCase().includes(words[n]), `${n}: ${lead}`);
+  }
 });

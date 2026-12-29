@@ -18,7 +18,7 @@ Handshakes is a zoomable timeline of 14,061 people. Pick anyone and it finds the
 
 [`src/history.ts`](src/history.ts) knows no history. Each moment in [`src/stories/century.ts`](src/stories/century.ts) lists the facts it needs and the facts it creates, and the engine plays them forward. To find what caused a change, it looks for the smallest set of your decisions that would produce the same outcome alone.
 
-It works for fiction too. [The Mentalist](https://hass-nation.github.io/handshakes/history.html?story=mentalist) has fourteen choices, most famously the one to insult a serial killer on television. Changing them uncovers ten hidden ones, and there are eighteen endings to find. Four choices borrow the premise of a piece of fan fiction, and credit and link it. It spoils everything. To add another story, write its moments in `src/stories/` and list it in [`src/stories.ts`](src/stories.ts). The tests pick it up by themselves.
+It works for fiction too. [The Mentalist](https://hass-nation.github.io/handshakes/history.html?story=mentalist) has fourteen choices, most famously the one to insult a serial killer on television. Changing them uncovers ten hidden ones, and there are eighteen endings to find. Four choices in each show borrow the premise of a piece of fan fiction, and credit and link it. [Friends](https://hass-nation.github.io/handshakes/history.html?story=friends) has fourteen choices, five hidden ones and sixteen endings, starting with whether Rachel marries Barry. Both spoil everything. To add another story, write its moments in `src/stories/` and list it in [`src/stories.ts`](src/stories.ts). The tests pick it up by themselves.
 
 In the real history, the decisions are real, but the consequences are guesses, and heavily simplified ones.
 
@@ -48,7 +48,7 @@ In the real history, the decisions are real, but the consequences are guesses, a
 
 The fast search is checked against plain breadth-first search for every person, with three different birth years and ages. That caught a real bug: people born in the same year were handled in an arbitrary order, which made one person unreachable.
 
-Sixteen decisions can be combined in 65,536 ways, but an early change cancels many later choices, so only 934 of the histories are different. The Mentalist has 1,184. The tests walk through each one once, instead of trying every combination. They check that every outcome can be reached, and that every stated cause is both enough and necessary.
+Sixteen decisions can be combined in 65,536 ways, but an early change cancels many later choices, so only 934 of the histories are different. The Mentalist has 1,184 and Friends has 442. The tests walk through each one once, instead of trying every combination. They check that every outcome can be reached, and that every stated cause is both enough and necessary.
 
 ## Run it
 
