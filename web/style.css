@@ -180,3 +180,48 @@ nav a[aria-current] { color: var(--chalk); border-color: var(--blush); }
   #web { position: static; height: auto; width: calc(100% + 1.4rem); margin-inline: -0.7rem; }
   #detail { min-height: 22rem; padding-top: 1rem; }
 }
+
+/* Fix the timeline. Daylight, because this is the only page where you are awake in the wrong world. */
+.fix { --wall: #d5e6ea; --deep: #bcd5db; --chalk: #12303f; --mist: #456473; --blush: #b52a1b; --good: #17614a; }
+.fix header { padding-bottom: 1.2rem; }
+.fix header > p:first-child { margin: 0 0 0.8rem; }
+.fix .lead { max-width: 60ch; margin: 0.5rem 0 1rem; }
+.fix button { font: 500 1.1rem/1.2 "Alegreya Sans", sans-serif; padding: 0.4rem 0.9rem; border: 2px solid var(--mist); border-radius: 1.4rem; background: none; color: var(--chalk); cursor: pointer; }
+.fix button:hover { border-color: var(--blush); }
+.fix button:disabled { opacity: 0.45; cursor: default; border-color: var(--mist); }
+.fix .options { margin: 0; }
+.fix .options button[aria-pressed="true"] { background: var(--chalk); border-color: var(--chalk); color: var(--wall); }
+#tank { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 1.6rem; padding: 0.6rem clamp(1rem, 5vw, 4rem); background: var(--deep); }
+#tank p { margin: 0; }
+#gauge { display: flex; align-items: center; gap: 0.8rem; font: 700 1.35rem/1.3 var(--serif); font-variant-numeric: tabular-nums; }
+.pips { display: flex; gap: 3px; }
+.pips i { width: 9px; height: 1.2rem; border: 2px solid var(--blush); }
+.pips .full { background: var(--blush); }
+#hint { margin-left: auto; }
+#news { flex-basis: 100%; font: 700 1.3rem/1.3 var(--serif); color: var(--blush); }
+.fix main { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(1.5rem, 5vw, 4rem); }
+.fix h2 { margin-top: 1rem; }
+.fix main ol { margin: 0; padding: 0; list-style: none; }
+.fix main ol li { display: grid; grid-template-columns: 1fr auto; gap: 0 1rem; align-items: start; padding: 0.7rem 0; border-top: 2px solid var(--deep); outline-offset: 0; }
+.fix ol p { grid-column: 1; margin: 0; }
+.fix ol .year { grid-column: 1 / -1; color: var(--mist); }
+.fix h3 { grid-column: 1; margin: 0; font: 700 1.25rem/1.3 var(--serif); }
+.fix ol button { grid-column: 2; grid-row: 2; }
+.fix .verdict { font-weight: 700; }
+.fix .wrong .verdict, .fix #ending.wrong h2 { color: var(--blush); }
+.fix .right .verdict, .fix #ending.right h2 { color: var(--good); }
+.fix s { font-weight: 500; color: var(--mist); }
+.fix .out > :not(.verdict) { opacity: 0.55; }
+#ending { grid-column: 1 / -1; margin-top: 1rem; padding: 0.4rem 1.4rem 0.6rem; background: var(--deep); }
+#ending[hidden] { display: none; }
+#ending h2 { margin-top: 0.6rem; }
+#play { margin: 0.7rem 0 0; }
+#play[hidden] { display: none; }
+@media (max-width: 52rem) {
+  .fix main { grid-template-columns: minmax(0, 1fr); }
+  .pips i { width: 6px; }
+  #tank { font-size: 1.05rem; }
+  #news { font-size: 1.1rem; }
+  .fix button { padding: 0.35rem 0.8rem; font-size: 1.05rem; }
+  #hint { margin-left: 0; }
+}

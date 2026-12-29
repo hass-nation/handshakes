@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fix the timeline: find the decision that broke history</title>
+    <meta name="description" content="You wake up in a world that went wrong. Search the records, work out who decided differently, and travel back before your fuel runs out." />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%23d5e6ea'/><path d='M4 1v14M4 5c0 4 7 2 7 6v4' stroke='%23c22f1f' stroke-width='2' fill='none'/></svg>" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="fix">
+    <header>
+      <p><a href="history.html">Back to the timeline</a></p>
+      <h1>Fix the timeline</h1>
+      <p class="lead" id="story"></p>
+      <div class="options" id="levels" role="group" aria-label="Difficulty"></div>
+    </header>
+    <div id="tank">
+      <p id="gauge"></p>
+      <p id="fits" role="status"></p>
+      <button type="button" id="hint"></button>
+      <p id="news" role="status"></p>
+    </div>
+    <main>
+      <section id="ending" hidden></section>
+      <section aria-labelledby="records-title">
+        <h2 id="records-title">The records</h2>
+        <p>Look up an event to see whether it went as it should. Each costs 1 fuel.</p>
+        <ol id="records"></ol>
+      </section>
+      <section aria-labelledby="people-title">
+        <h2 id="people-title">The people</h2>
+        <p>Travel back to anyone you suspect. Each trip costs 2 fuel. If their choice was wrong, you put it right.</p>
+        <ol id="people"></ol>
+      </section>
+    </main>
+    <footer>
+      <p>The decisions are real. The broken worlds are guesses, and historians would argue with every line of them.</p>
+      <p><a href="https://github.com/hass-nation/handshakes">Source and how it works</a>.</p>
+    </footer>
+    <script type="module" src="fix.js"></script>
+  </body>
+</html>
