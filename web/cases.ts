@@ -26,6 +26,8 @@ function save(c: Case, score: number): void {
   }
 }
 
+/** Most cases ask who. A few ask where or what, and need different words. */
+const person = (c: Case) => !c.ask || c.ask.startsWith("Who");
 const sips = (n: number) => `${n} ${n === 1 ? "sip" : "sips"}`;
 const episode = (c: Case) => `Season ${c.id[0]}, episode ${Number(c.id.slice(2))}`;
 
@@ -45,7 +47,7 @@ function board(): void {
   document.title = home;
   const done = results();
   const solved = cases.filter((c) => (done[c.id] ?? -1) >= 0).length;
-  byId("progress").textContent = solved ? `You have solved ${solved} of ${cases.length}.` : `There are ${cases.length} cases so far.`;
+  byId("progress").textContent = solved ? `You have solved ${solved} of ${cases.length}.` : `There are ${cases.length} cases.`;
   byId("seasons").replaceChildren(
     ...seasons.flatMap((s) => [
       h("h2", "", s.name),
@@ -83,8 +85,8 @@ function suspect(s: Suspect, game: Attempt): HTMLElement {
   const guilty = game.over && s.id === game.case.killer;
   const out = !game.over && (doubted.has(s.id) || wrong);
   const row = h("li", guilty ? "guilty" : out ? "out" : "", h("h3", "", s.name), h("p", "", s.who));
-  if (guilty) row.append(h("p", "mark", "It was them."));
-  else if (wrong) row.append(h("p", "mark", "Not them."));
+  if (guilty) row.append(h("p", "mark", person(game.case) ? "It was them." : "This was it."));
+  else if (wrong) row.append(h("p", "mark", person(game.case) ? "Not them." : "Not this."));
   if (game.over || wrong) return row;
 
   const rule = button(`rule-${s.id}`, doubted.has(s.id) ? "Bring back" : "Rule out", () => {
@@ -93,7 +95,7 @@ function suspect(s: Suspect, game: Attempt): HTMLElement {
     render(`rule-${s.id}`);
   });
   const sure = asking === s.id;
-  const accuse = button(`accuse-${s.id}`, sure ? "Yes, accuse them" : "Accuse", () => {
+  const accuse = button(`accuse-${s.id}`, person(game.case) ? (sure ? "Yes, accuse them" : "Accuse") : sure ? "Yes, I'm sure" : "Choose this", () => {
     if (!sure) {
       asking = s.id;
       return render(`accuse-${s.id}`);
@@ -122,7 +124,8 @@ function mistake(game: Attempt): string {
   const i = game.case.leads.findIndex((l) => l.clears?.includes(s.id));
   const l = game.case.leads[i]!;
   const why = game.read.has(i) ? `Look again at “${l.name}”.` : `You would know that from “${l.name}”.`;
-  return `It wasn't ${s.name}. ${why}${game.over ? "" : " One more mistake and the killer walks."}`;
+  const wrong = person(game.case) ? `It wasn't ${s.name}.` : `“${s.name}” is wrong.`;
+  return `${wrong} ${why}${game.over ? "" : " One more mistake and the case is lost."}`;
 }
 
 function answer(game: Attempt): void {
@@ -131,7 +134,7 @@ function answer(game: Attempt): void {
   if (!game.over) return box.replaceChildren();
   const c = game.case;
   const killer = c.suspects.find((s) => s.id === c.killer)!;
-  const heading = h("h2", "", game.solved ? `You got it: ${killer.name}` : `It was ${killer.name}`);
+  const heading = h("h2", "", game.solved ? `You got it: ${killer.name}` : person(c) ? `It was ${killer.name}` : `The answer: ${killer.name}`);
   heading.id = "answer-title";
   const next = cases[(cases.indexOf(c) + 1) % cases.length]!;
   const on = h("a", "", `Next case: ${next.title}`);
@@ -141,7 +144,7 @@ function answer(game: Attempt): void {
     byId("title").focus({ preventScroll: true });
   });
   const copy = button("copy", "Copy result", async () => {
-    const text = `${game.solved ? `I solved “${c.title}” with ${sips(game.spare)} of tea left.` : `The killer in “${c.title}” got away from me.`} Can you do better? ${location.href}`;
+    const text = `${game.solved ? `I solved “${c.title}” with ${sips(game.spare)} of tea left.` : `“${c.title}” got away from me.`} Can you do better? ${location.href}`;
     try {
       await navigator.clipboard.writeText(text);
       copy.textContent = "Copied";

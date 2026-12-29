@@ -232,7 +232,8 @@ nav a[aria-current] { color: var(--chalk); border-color: var(--blush); }
 .cases header > p:first-child { margin: 0 0 0.8rem; }
 .cases .lead { max-width: 62ch; margin: 0.5rem 0 0; }
 .cases #progress { margin: 0.8rem 0 0; color: var(--blush); font-weight: 700; }
-#seasons h2 { margin-top: 0.6rem; }
+#seasons h2 { margin-top: 2.4rem; }
+#seasons h2:first-child { margin-top: 0.6rem; }
 #seasons ol { margin: 0; padding: 0; list-style: none; columns: 21rem; column-gap: clamp(1.5rem, 5vw, 4rem); counter-reset: episode; }
 #seasons li { display: flex; align-items: baseline; gap: 0.9rem; break-inside: avoid; padding: 0.45rem 0; border-bottom: 2px solid var(--deep); counter-increment: episode; }
 #seasons li::before { content: counter(episode); min-width: 1.4em; color: var(--mist); font-variant-numeric: tabular-nums; }
