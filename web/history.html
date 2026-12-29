@@ -12,23 +12,29 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body class="history">
-    <nav><a href="./">Reach someone</a> <a href="history.html" aria-current="page">Change history</a></nav>
+    <script>document.body.dataset.story = new URLSearchParams(location.search).get("story") ?? "history";</script>
+    <nav class="site" aria-label="Handshakes">
+      <a href="./">Reach someone</a>
+      <a href="history.html" id="to-timeline" aria-current="page">Change history</a>
+      <a href="butterfly.html" id="to-map">Butterfly map</a>
+      <a href="fix.html">Fix the timeline</a>
+      <a href="chat.html" id="to-chats">Group chats</a>
+      <a href="cases.html">Casebook</a>
+    </nav>
     <header>
       <p id="pick"><label for="story">Story</label> <select id="story"></select></p>
       <h1>What if they had decided differently?</h1>
       <p class="lead">
         Forty people and groups made choices that shaped the world since 1914. Change any of them, and everything that depended on it changes too, however many years later.
       </p>
-      <p id="more">
-        <a href="butterfly.html" id="to-map">See it as a butterfly map</a>
-        <a href="fix.html" id="play" hidden>Play Fix the timeline</a>
-        <a href="chat.html" id="gossip" hidden>Read the group chats</a>
-        <a href="cases.html" id="solve" hidden>Solve the cases (spoilers)</a>
-      </p>
+      <p id="solve" hidden><a href="cases.html">Open the casebook</a> and try to name the killer in every episode. Spoilers for all seven seasons.</p>
       <nav id="sections" aria-label="Eras" hidden></nav>
     </header>
     <div id="summary"><p role="status"></p><button type="button" id="reset">Put history back</button><div id="track"></div></div>
-    <main><ol id="moments"></ol><p id="next" hidden></p></main>
+    <main>
+      <div><ol id="moments"></ol><p id="next" hidden></p></div>
+      <aside id="outcome" aria-label="How it turns out"></aside>
+    </main>
     <footer>
       <p id="note">
         The decisions are real. What follows from changing them is a guess, and historians would argue with every line of it.

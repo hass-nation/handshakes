@@ -49,10 +49,16 @@ h2 { margin: 2.2rem 0 0.8rem; font: 700 1.9rem/1.2 var(--serif); }
 footer { margin-top: 1.5rem; padding-bottom: 3rem; color: var(--mist); }
 footer p { max-width: 65ch; margin: 0 0 0.6rem; }
 
-nav { display: flex; gap: 1.6rem; padding: 1.1rem clamp(1rem, 5vw, 4rem) 0; }
-nav a { color: var(--mist); text-decoration: none; padding-bottom: 0.15rem; border-bottom: 3px solid transparent; }
-nav a:hover { color: var(--chalk); }
-nav a[aria-current] { color: var(--chalk); border-color: var(--blush); }
+/* The same links at the top of every page. On a phone they are one row that slides. */
+.site { display: flex; gap: 1.5rem; padding: 1.1rem clamp(1rem, 5vw, 4rem) 0; overflow-x: auto; scrollbar-width: none; white-space: nowrap; }
+.site a { padding-bottom: 0.15rem; border-bottom: 3px solid transparent; color: var(--mist); text-decoration: none; }
+.site a:hover { color: var(--chalk); }
+.site a[aria-current] { color: var(--chalk); border-color: var(--blush); }
+:is(.map, .fix, .chat, .cases) h1 { font-weight: 700; font-size: clamp(2.1rem, 5vw, 3.5rem); line-height: 1.06; letter-spacing: -0.012em; text-wrap: balance; }
+
+#try { margin: 0.2rem 0 0.5rem; }
+#try button { margin-left: 0.6rem; padding: 0; font: inherit; color: var(--chalk); background: none; border: 0; text-decoration: underline; text-underline-offset: 0.15em; cursor: pointer; }
+#try button:hover { color: var(--blush); }
 
 /* Answers and actions, on every page that has them. */
 .options { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.8rem; }
@@ -63,15 +69,30 @@ nav a[aria-current] { color: var(--chalk); border-color: var(--blush); }
 
 /* Change history. One line runs down the page, and splits at the first change.
  * Each timeline inside another has its own colour and its own step to the right. */
-.history { --sky: #9bd7f5; --lilac: #d8bdf7; }
+.history {
+  --sky: #9bd7f5; --lilac: #d8bdf7;
+  /* Each story has a hue of its own. The lightness never changes, so text is as easy to read in all of them. */
+  --wall: oklch(0.375 var(--tint, 0.052) var(--hue, 187)); --deep: oklch(0.32 calc(var(--tint, 0.052) * 0.85) var(--hue, 187)); --mist: oklch(0.81 0.035 var(--hue, 187));
+}
+[data-story="mentalist"] { --hue: 28; --tint: 0.06; }
+[data-story="friends"] { --hue: 305; --tint: 0.075; }
+[data-story="breaking-bad"] { --hue: 145; }
+[data-story="thrones"] { --hue: 245; --tint: 0.03; }
+[data-story="titanic"] { --hue: 240; --tint: 0.07; }
+[data-story="star-wars"] { --hue: 278; --tint: 0.07; }
+[data-story="harry-potter"] { --hue: 12; --tint: 0.08; }
+[data-story="the-office"] { --hue: 80; --tint: 0.022; }
+[data-story="avengers"] { --hue: 262; --tint: 0.09; }
+[data-story="shrek"] { --hue: 122; --tint: 0.06; }
+[data-story="lion-king"] { --hue: 58; --tint: 0.06; }
+[data-story="jurassic-park"] { --hue: 162; --tint: 0.06; }
 #pick { margin: 0 0 0.9rem; color: var(--mist); }
 select#story { max-width: 100%; margin-left: 0.4rem; padding: 0.4rem 2.4rem 0.4rem 0.9rem; font: 700 1.25rem/1.3 var(--serif); color: var(--chalk); border: 2px solid var(--mist); border-radius: 0.5rem; appearance: none; cursor: pointer;
   background: var(--deep) url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'><path d='M1 1.5l5 5 5-5' fill='none' stroke='%23a9c7bf' stroke-width='2'/></svg>") no-repeat right 0.8rem center / 0.8rem; }
 select#story:hover { border-color: var(--blush); }
 .history h1 { max-width: 18ch; font-weight: 700; font-size: clamp(2.3rem, 6.4vw, 4.6rem); line-height: 1.04; letter-spacing: -0.015em; text-wrap: balance; }
+#solve { margin: 0.7rem 0 0; }
 .history .lead { max-width: 62ch; margin: 1rem 0 0; }
-#more { display: flex; flex-wrap: wrap; gap: 0.2rem 1.6rem; margin: 0.8rem 0 0; }
-#more a { margin: 0; }
 
 #summary { position: sticky; top: 0; z-index: 3; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1rem; min-height: 5.6rem; padding: 0.6rem clamp(1rem, 5vw, 4rem) 0.4rem; background: var(--deep); }
 #summary p { flex: 1 1 12rem; margin: 0; font: 700 1.25rem/1.3 var(--serif); }
@@ -98,7 +119,7 @@ select#story:hover { border-color: var(--blush); }
 #next { margin: 0; padding: 0 0 0.5rem; font: 700 1.35rem/1.3 var(--serif); }
 #sections[hidden] { display: none; }
 #sections:not([hidden]) { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.4rem; max-width: 56rem; margin-top: 1.4rem; padding: 0; scroll-margin-top: 1rem; }
-#sections a { display: flex; flex-direction: column; padding: 0.5rem 0.9rem 0.4rem; border: 0; border-radius: 0.5rem; color: var(--mist); line-height: 1.35; }
+#sections a { text-decoration: none; display: flex; flex-direction: column; padding: 0.5rem 0.9rem 0.4rem; border: 0; border-radius: 0.5rem; color: var(--mist); line-height: 1.35; }
 #sections b { font: 700 1.2rem/1.25 var(--serif); }
 #sections a:hover { color: var(--chalk); }
 #sections a[aria-current] { background: var(--chalk); color: var(--deep); }
@@ -108,6 +129,21 @@ select#story:hover { border-color: var(--blush); }
 @media (max-width: 40rem) {
   #sections:not([hidden]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+#outcome { display: none; }
+@media (min-width: 78rem) {
+  .history main { display: grid; grid-template-columns: minmax(0, 1fr) 23rem; gap: 4rem; }
+  #outcome { display: block; position: sticky; top: 12.5rem; align-self: start; margin-top: 2rem; max-height: calc(100vh - 13.5rem); overflow-y: auto; }
+}
+#outcome p { margin: 0; }
+#outcome > p:first-child, #outcome .before, #outcome .year { color: var(--mist); }
+#outcome h2 { margin: 0.1rem 0 0.4rem; font-size: 2rem; line-height: 1.12; text-wrap: balance; }
+#outcome.changed h2 { color: var(--blush); }
+#outcome .before { margin-top: 0.7rem; }
+#outcome h3 { margin: 1.6rem 0 0.3rem; font: 700 1.25rem/1.3 var(--serif); }
+#outcome ul { margin: 0; padding: 0; list-style: none; line-height: 1.35; }
+#outcome li { margin-bottom: 0.45rem; }
+#outcome a { text-decoration-color: var(--mist); }
 
 .moment { position: relative; scroll-margin-top: 13rem; min-height: 4rem; padding: 0 0 2.6rem 2rem; }
 .moment::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--mist); }
@@ -182,16 +218,15 @@ select#story:hover { border-color: var(--blush); }
 
 /* Butterfly map. Time runs outwards, and light runs along the threads. */
 .map { --wall: #2b1d3d; --deep: #3c2b52; --chalk: #f7effa; --mist: #b7a5cc; --blush: #ffa552; }
-.map main { display: grid; grid-template: "intro web" auto "detail web" 1fr "foot web" auto / minmax(17rem, 24rem) minmax(0, 1fr); gap: 0 clamp(1rem, 3vw, 3rem); min-height: 100vh; padding-block: 1.3rem; }
+.map main { display: grid; grid-template: "intro web" auto "detail web" 1fr "foot web" auto / minmax(17rem, 24rem) minmax(0, 1fr); gap: 0 clamp(1rem, 3vw, 3rem); min-height: calc(100vh - 3.4rem); padding-block: 1.3rem; }
 .map footer { grid-area: foot; padding: 0; color: var(--mist); font-size: 1rem; }
-.map label { display: block; margin-top: 0.6rem; }
+.map label { display: block; margin-top: 1rem; }
 .map select { margin-left: 0.4rem; padding: 0.35rem 0.8rem; font: inherit; color: var(--chalk); background: var(--deep); border: 2px solid var(--mist); border-radius: 0.5rem; }
 #intro { grid-area: intro; }
-#intro p { margin: 0.4rem 0 1.6rem; }
-#intro p:first-child { margin: 0 0 1rem; }
+#intro p { margin: 0.8rem 0 1.6rem; }
 #web { grid-area: web; position: sticky; top: 1.3rem; }
 #detail { grid-area: detail; }
-#web { display: block; width: 100%; height: calc(100vh - 2.6rem); }
+#web { display: block; width: 100%; height: calc(100vh - 5.2rem); }
 .ring { fill: none; stroke: var(--deep); stroke-width: 3; }
 .thread { fill: none; stroke: var(--mist); stroke-width: 1.5; opacity: 0.4; }
 .threat, .thread.gone { opacity: 0; }
@@ -211,8 +246,8 @@ select#story:hover { border-color: var(--blush); }
 .dot:focus-visible .glow { opacity: 1; fill: none; stroke: var(--blush); stroke-width: 4; }
 .names { font: 500 23px "Alegreya Sans", sans-serif; fill: var(--mist); paint-order: stroke; stroke: var(--wall); stroke-width: 6px; stroke-linejoin: round; pointer-events: none; }
 .names .on { fill: var(--blush); }
-.names .never { opacity: 0.75; }
-.strike { stroke: var(--blush); stroke-width: 1.5; }
+.names .never { fill: var(--mist); opacity: 0.8; }
+.strike { stroke: var(--mist); stroke-width: 1.5; }
 .dot:hover ~ .tip, .dot:focus ~ .tip { opacity: 1; }
 .tip { opacity: 0; fill: var(--chalk); font: 700 25px var(--serif); paint-order: stroke; stroke: var(--wall); stroke-width: 8px; stroke-linejoin: round; pointer-events: none; }
 #detail p { margin: 0 0 0.7rem; }
@@ -237,7 +272,6 @@ select#story:hover { border-color: var(--blush); }
 /* Fix the timeline. Daylight, because this is the only page where you are awake in the wrong world. */
 .fix { --wall: #d5e6ea; --deep: #bcd5db; --chalk: #12303f; --mist: #456473; --blush: #b52a1b; --good: #17614a; }
 .fix header { padding-bottom: 1.2rem; }
-.fix header > p:first-child { margin: 0 0 0.8rem; }
 .fix .lead { max-width: 60ch; margin: 0.5rem 0 1rem; }
 .fix button { font: 500 1.1rem/1.2 "Alegreya Sans", sans-serif; padding: 0.4rem 0.9rem; border: 2px solid var(--mist); border-radius: 1.4rem; background: none; color: var(--chalk); cursor: pointer; }
 .fix button:hover { border-color: var(--blush); }
@@ -268,8 +302,6 @@ select#story:hover { border-color: var(--blush); }
 #ending { grid-column: 1 / -1; margin-top: 1rem; padding: 0.4rem 1.4rem 0.6rem; background: var(--deep); }
 #ending[hidden] { display: none; }
 #ending h2 { margin-top: 0.6rem; }
-#play, #solve, #gossip { margin: 0.7rem 0 0; }
-#play[hidden], #solve[hidden], #gossip[hidden] { display: none; }
 @media (max-width: 52rem) {
   .fix main { grid-template-columns: minmax(0, 1fr); }
   .pips i { width: 6px; }
@@ -340,7 +372,6 @@ path.china:not([stroke-width]) { stroke: none; }
 /* History's group chat. Notepad yellow and biro blue. */
 .chat { --wall: #f4c93d; --deep: #e2b322; --chalk: #17264d; --mist: #4a4a3a; --blush: #17264d; --sheet: #fffdf5; }
 .chat [hidden] { display: none; }
-.chat header > p:first-child { margin: 0 0 0.8rem; }
 .chat .lead { max-width: 62ch; margin: 0.5rem 0 0; }
 .chat button { font: 500 1.1rem/1.25 "Alegreya Sans", sans-serif; padding: 0.45rem 0.95rem; border: 2px solid var(--chalk); border-radius: 1.4rem; background: none; color: var(--chalk); cursor: pointer; }
 .chat button:hover { background: var(--sheet); }
@@ -385,7 +416,7 @@ path.china:not([stroke-width]) { stroke: none; }
   .chat main { grid-template-columns: minmax(0, 1fr); }
   #chats { position: static; height: auto; border-right: 0; }
   .chat:not(.reading) #chats a[aria-current] { background: none; }
-  .chat.reading #chats, .chat.reading header, .chat:not(.reading) #open { display: none; }
+  .chat.reading #chats, .chat.reading header, .chat.reading .site, .chat:not(.reading) #open { display: none; }
   .chat #back { display: inline-block; margin-bottom: 1rem; }
   .log li { max-width: 88%; }
 }

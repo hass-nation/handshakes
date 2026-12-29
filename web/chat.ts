@@ -3,7 +3,7 @@ import type { Chat, Line, Shown } from "../src/chats.ts";
 import { pick, picked, unfold } from "../src/history.ts";
 import type { Decision } from "../src/history.ts";
 import { stories } from "../src/stories.ts";
-import { answers, because, flippedInAddress, h, inOrder, pageAddress } from "./shared.ts";
+import { answers, because, carry, flippedInAddress, h, inOrder } from "./shared.ts";
 
 const story = stories[0]!;
 const moments = story.moments;
@@ -89,7 +89,7 @@ function render(justChanged?: string): void {
     : `You changed ${flipped.size === 1 ? "one decision" : `${flipped.size} decisions`}, which rewrote ${rewritten === 1 ? "one chat" : `${rewritten} of ${chats.length} chats`}.`;
   byId("reset").hidden = !flipped.size;
   (byId("back") as HTMLAnchorElement).href = address(undefined);
-  (byId("to-timeline") as HTMLAnchorElement).href = pageAddress("history.html", story, flipped);
+  carry(story, flipped);
 
   byId("name").textContent = chat.name;
   byId("members").textContent = new Intl.ListFormat("en").format(members(chat));

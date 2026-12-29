@@ -2,7 +2,7 @@ import { pick, picked, unfold } from "../src/history.ts";
 import type { Decision, Moment, Outcome } from "../src/history.ts";
 import { stories, trunk } from "../src/stories.ts";
 import { RADIUS, lit, name, reach, spin, strands } from "../src/web.ts";
-import { answers, because, flippedInAddress, h, pageAddress, wantedStory } from "./shared.ts";
+import { answers, because, carry, flippedInAddress, h, pageAddress, wantedStory } from "./shared.ts";
 
 const story = wantedStory();
 // The map shows the main story. The choices that an answer opens are on the timeline.
@@ -206,7 +206,7 @@ function render(): void {
   crossOut();
   describe(now, changed);
   history.replaceState(null, "", location.pathname + location.search + (flipped.size ? `#${[...flipped].join(".")}` : ""));
-  document.querySelector<HTMLAnchorElement>("#to-timeline")!.href = pageAddress("history.html", story, flipped);
+  carry(story, flipped);
 }
 
 if (!isHistory) document.title = `${story.name}: butterfly map`;
