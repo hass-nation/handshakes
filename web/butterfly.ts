@@ -1,8 +1,8 @@
-import { unfold } from "../src/history.ts";
+import { pick, picked, unfold } from "../src/history.ts";
 import type { Decision, Moment, Outcome } from "../src/history.ts";
 import { stories } from "../src/stories.ts";
 import { RADIUS, lit, name, reach, spin, strands } from "../src/web.ts";
-import { because, flippedInAddress, h, pageAddress, wantedStory } from "./shared.ts";
+import { answers, because, flippedInAddress, h, pageAddress, wantedStory } from "./shared.ts";
 
 const story = wantedStory();
 const { moments } = story;
@@ -91,15 +91,16 @@ function select(id: string | null): void {
   render();
 }
 
-function choose(d: Decision, flip: boolean): void {
-  if (flip) flipped.add(d.id);
-  else flipped.delete(d.id);
+const altered = (m: Moment) => m.kind === "decision" && picked(m, flipped) > 0;
+
+function choose(d: Decision, index: number): void {
+  flipped = pick(flipped, d, index);
   // Light spreads outwards from the choice, one moment after another.
   const start = place.get(d.id)!;
   for (const [s, e] of lights) e.style.setProperty("--wait", `${Math.max(0, place.get(s.from)! - start) * 45}ms`);
   for (const [m, e] of dots) e.style.setProperty("--wait", `${Math.max(0, place.get(m)! - start) * 45}ms`);
   render();
-  document.getElementById(`${d.id}-${flip ? "other" : "real"}`)?.focus({ preventScroll: true });
+  document.getElementById(`${d.id}-${index}`)?.focus({ preventScroll: true });
 }
 
 const count = (n: number, thing: string) => `${n} ${thing}${n === 1 ? "" : "s"}`;
@@ -110,7 +111,7 @@ function describe(now: ReturnType<typeof unfold>, changed: number): void {
   if (!m) {
     // Suggest the choice with the longest reach.
     const [first] = moments
-      .filter((d): d is Decision => d.kind === "decision" && !!now.get(d.id) && !flipped.has(d.id))
+      .filter((d): d is Decision => d.kind === "decision" && !!now.get(d.id) && !altered(d))
       .map((d) => ({ d, n: reach(moments, flipped, d.id) }))
       .sort((a, b) => b.n - a.n);
     detail.replaceChildren(summary);
@@ -125,28 +126,20 @@ function describe(now: ReturnType<typeof unfold>, changed: number): void {
     const was = real.get(m.id) ?? null;
     const body: Node[] = [h("span", "year", when(m))];
     if (m.kind === "decision" && outcome) {
-      const option = (o: Decision["real"], flip: boolean) => {
-        const b = h("button", "", o.label);
-        b.type = "button";
-        b.id = `${m.id}-${flip ? "other" : "real"}`;
-        b.setAttribute("aria-pressed", String(flipped.has(m.id) === flip));
-        b.onclick = () => choose(m, flip);
-        return b;
-      };
       const n = reach(moments, flipped, m.id);
       body.push(
         h("p", "question", h("b", "", m.who), ` ${m.question}`),
-        h("div", "options", option(m.real, false), option(m.other, true)),
+        h("div", "options", ...answers(m, flipped, (index) => choose(m, index))),
         h("h2", "", outcome.title),
         h("p", "", outcome.text),
-        h("p", "reach", n ? `Changing your answer changes ${count(n, "other moment")}.` : "Nothing else here depends on it."),
+        h("p", "reach", n ? `Changing your answer can change ${count(n, "other moment")}.` : "Nothing else here depends on it."),
       );
     } else {
       body.push(h("h2", "", title(m, outcome)));
       if (outcome) body.push(h("p", "", outcome.text));
     }
     if (outcome !== was) {
-      if (was && !flipped.has(m.id)) body.push(h("p", "reach", `${story.original}${was.title}.`));
+      if (was && !altered(m)) body.push(h("p", "reach", `${story.original}${was.title}.`));
       if (!(m.kind === "decision" && outcome && was)) body.push(h("p", "because", because(moments, flipped, m.id)));
     }
     detail.replaceChildren(h("div", outcome !== was ? "card changed" : "card", ...body), summary);
@@ -190,7 +183,7 @@ function render(): void {
     e.setAttribute("aria-label", `${when(m)}: ${title(m, now.get(m.id) ?? null)}${differs ? ", changed" : ""}`);
   }
   const shown = new Map([...spots].filter(([id]) => visible(id)));
-  const rank = (m: Moment) => (m.id === selected ? 1000 : 0) + (flipped.has(m.id) ? 500 : 0) + busy.get(m.id)!;
+  const rank = (m: Moment) => (m.id === selected ? 1000 : 0) + (altered(m) ? 500 : 0) + busy.get(m.id)!;
   // Something that never happens keeps its old name, crossed out.
   const words = new Map(moments.map((m) => [m.id, isHistory && m.kind === "decision" ? m.who : (now.get(m.id) ?? real.get(m.id))?.title ?? ""]));
   const order = moments.filter((m) => shown.has(m.id)).sort((a, b) => rank(b) - rank(a));

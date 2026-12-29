@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { influences, unfold } from "../src/history.ts";
+import { asks, influences, unfold } from "../src/history.ts";
 import { stories } from "../src/stories.ts";
 import { RADIUS, boxOf, lit, name as nameDots, reach, spin, strands } from "../src/web.ts";
 import { samples } from "./walk.ts";
@@ -12,11 +12,12 @@ for (const { name, moments } of stories) {
     const real = unfold(moments, new Set());
     for (const flipped of samples(moments, 1000)) {
       const now = unfold(moments, flipped);
+      const chosen = new Set([...flipped].map(asks));
       const reached = new Set([...lit(all, real, now)].map((s) => s.to));
       for (const m of moments) {
         const changed = now.get(m.id) !== real.get(m.id);
         // A decision you changed yourself is where light starts.
-        if (changed && !reached.has(m.id) && !flipped.has(m.id)) assert.fail(`${m.id} changed in the dark`);
+        if (changed && !reached.has(m.id) && !chosen.has(m.id)) assert.fail(`${m.id} changed in the dark`);
         if (!changed && reached.has(m.id)) assert.fail(`${m.id} is lit but did not change`);
       }
     }

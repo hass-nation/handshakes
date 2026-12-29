@@ -1,9 +1,9 @@
 import { chats, lastDay, read } from "../src/chats.ts";
 import type { Chat, Line, Shown } from "../src/chats.ts";
-import { unfold } from "../src/history.ts";
+import { pick, picked, unfold } from "../src/history.ts";
 import type { Decision } from "../src/history.ts";
 import { stories } from "../src/stories.ts";
-import { because, flippedInAddress, h, pageAddress } from "./shared.ts";
+import { answers, because, flippedInAddress, h, inOrder, pageAddress } from "./shared.ts";
 
 const story = stories[0]!;
 const moments = story.moments;
@@ -43,22 +43,14 @@ function log(chat: Chat, lines: readonly Line[], arriving: boolean): HTMLElement
 }
 
 function choice(d: Decision): HTMLElement {
-  const button = (label: string, other: boolean) => {
-    const b = h("button", "", label);
-    b.type = "button";
-    b.setAttribute("aria-pressed", String(flipped.has(d.id) === other));
-    b.onclick = () => {
-      if (flipped.has(d.id) === other) return;
-      if (other) flipped.add(d.id);
-      else flipped.delete(d.id);
-      flipped = new Set(moments.filter((m) => flipped.has(m.id)).map((m) => m.id));
-      history.replaceState(null, "", address(wanted()));
-      render(d.id);
-      document.querySelector<HTMLElement>(`[data-on="${d.id}"] [aria-pressed="true"]`)?.focus({ preventScroll: true });
-    };
-    return b;
-  };
-  const box = h("div", "choice", h("p", "", `${d.who} decides`), h("div", "", button(d.real.label, false), button(d.other.label, true)));
+  const buttons = answers(d, flipped, (index) => {
+    if (picked(d, flipped) === index) return;
+    flipped = inOrder(moments, pick(flipped, d, index));
+    history.replaceState(null, "", address(wanted()));
+    render(d.id);
+    document.getElementById(`${d.id}-${index}`)?.focus({ preventScroll: true });
+  });
+  const box = h("div", "choice", h("p", "", `${d.who} decides`), h("div", "", ...buttons));
   box.setAttribute("role", "group");
   box.setAttribute("aria-label", `${d.who} decides`);
   return box;

@@ -11,6 +11,11 @@ export interface Outcome {
   readonly makes?: readonly string[];
 }
 
+/** One answer to a decision. */
+export interface Choice extends Outcome {
+  readonly label: string;
+}
+
 export interface Decision {
   readonly kind: "decision";
   readonly id: string;
@@ -26,8 +31,10 @@ export interface Decision {
   readonly unless?: readonly string[];
   /** A story by someone else that the idea came from. */
   readonly credit?: { readonly title: string; readonly author: string; readonly url: string };
-  readonly real: Outcome & { readonly label: string };
-  readonly other: Outcome & { readonly label: string };
+  readonly real: Choice;
+  readonly other: Choice;
+  /** Any further answers. */
+  readonly more?: readonly Choice[];
 }
 
 export interface Event {
@@ -45,10 +52,38 @@ export type Moment = Decision | Event;
 /** What each moment turned into, or null if it never came about. */
 export type Timeline = ReadonlyMap<string, Outcome | null>;
 
+/** Every answer to a decision, the real one first. */
+export const choices = (d: Decision): readonly Choice[] => [d.real, d.other, ...(d.more ?? [])];
+
+/** How a moment can turn out, the real way first. */
+export const endings = (m: Moment): readonly Outcome[] => (m.kind === "event" ? m.outcomes : choices(m));
+
+/**
+ * The name of an answer that is not the real one, as it appears in a link: the
+ * decision's id for the first, then "id~2" for the second, and so on.
+ */
+export const answer = (id: string, index: number): string => (index === 1 ? id : `${id}~${index}`);
+
+/** The decision that an answer belongs to. */
+export const asks = (key: string): string => key.split("~")[0]!;
+
+/** Which answer was given to a decision. 0 is the real one. */
+export function picked(d: Decision, flipped: ReadonlySet<string>): number {
+  for (let i = 1; i < choices(d).length; i++) if (flipped.has(answer(d.id, i))) return i;
+  return 0;
+}
+
+/** The same answers, except for this one decision. */
+export function pick(flipped: ReadonlySet<string>, d: Decision, index: number): Set<string> {
+  const next = new Set([...flipped].filter((key) => asks(key) !== d.id));
+  if (index) next.add(answer(d.id, index));
+  return next;
+}
+
 const holds = (facts: Facts, all: readonly string[] = [], none: readonly string[] = []): boolean =>
   all.every((f) => facts.has(f)) && !none.some((f) => facts.has(f));
 
-/** Play history forward with the given decisions flipped. */
+/** Play history forward with the given answers changed. */
 export function unfold(history: readonly Moment[], flipped: ReadonlySet<string>): Timeline {
   const facts = new Set<string>();
   const timeline = new Map<string, Outcome | null>();
@@ -56,7 +91,7 @@ export function unfold(history: readonly Moment[], flipped: ReadonlySet<string>)
     let outcome: Outcome | null;
     if (m.kind === "event") outcome = m.outcomes.find((o) => holds(facts, o.if, o.unless)) ?? null;
     else if (!holds(facts, m.needs, m.unless)) outcome = null;
-    else outcome = flipped.has(m.id) ? m.other : m.real;
+    else outcome = choices(m)[picked(m, flipped)]!;
     timeline.set(m.id, outcome);
     for (const f of outcome?.makes ?? []) facts.add(f);
   }
@@ -73,7 +108,7 @@ export function influences(history: readonly Moment[]): ReadonlyMap<string, Read
     const behind = new Set(uses.flatMap((f) => [...(behindFact.get(f) ?? [])]));
     if (m.kind === "decision") behind.add(m.id);
     behindMoment.set(m.id, behind);
-    for (const o of m.kind === "event" ? m.outcomes : [m.real, m.other]) {
+    for (const o of endings(m)) {
       for (const f of o.makes ?? []) behindFact.set(f, new Set([...(behindFact.get(f) ?? []), ...behind]));
     }
   }
@@ -81,16 +116,20 @@ export function influences(history: readonly Moment[]): ReadonlyMap<string, Read
 }
 
 /**
- * Which of the flipped decisions are to blame for how a moment turned out: the
+ * Which of the changed answers are to blame for how a moment turned out: the
  * smallest set of them that is enough, alone, to bring about the same outcome.
- * Empty if it turned out as it really did. Flipped decisions that never came up
+ * Empty if it turned out as it really did. Answers to decisions that never came up
  * are not to blame for anything.
  */
 export function blame(history: readonly Moment[], flipped: ReadonlySet<string>, id: string): string[] {
   const timeline = unfold(history, flipped);
   const actual = timeline.get(id);
   const relevant = influences(history).get(id)!;
-  const order = history.filter((m) => flipped.has(m.id) && relevant.has(m.id) && timeline.get(m.id)).map((m) => m.id);
+  const order = history.flatMap((m) => {
+    if (m.kind !== "decision" || !relevant.has(m.id) || !timeline.get(m.id)) return [];
+    const index = picked(m, flipped);
+    return index ? [answer(m.id, index)] : [];
+  });
   const search = (size: number, from: number, chosen: string[]): string[] | null => {
     if (chosen.length === size) {
       return unfold(history, new Set(chosen)).get(id) === actual ? chosen : null;

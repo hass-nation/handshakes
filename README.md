@@ -14,7 +14,7 @@ Handshakes is a zoomable timeline of 14,061 people. Pick anyone and it finds the
 
 [![A timeline splitting in two after a milder Treaty of Versailles](docs/change-history.jpg)](https://hass-nation.github.io/handshakes/history.html)
 
-[The second section](https://hass-nation.github.io/handshakes/history.html) has 27 real decisions, from a wrong turning in Sarajevo to the scientist who shared the Covid genome. Change one and your timeline splits from the real one. Later events rewrite themselves, some decisions never come up, and each change names the choice that caused it. It is divided into four eras, and a small timeline at the top shows how far your changes have spread.
+[The second section](https://hass-nation.github.io/handshakes/history.html) has 40 real decisions, from a wrong turning in Sarajevo to the scientist who shared the Covid genome, with three choices for each. Change one and your timeline splits from the real one. Later events rewrite themselves, some decisions never come up, and each change names the choice that caused it. It is divided into four eras, and a small timeline at the top shows how far your changes have spread.
 
 [`src/history.ts`](src/history.ts) knows no history. Each moment in [`src/stories/century.ts`](src/stories/century.ts) lists the facts it needs and the facts it creates, and the engine plays them forward. To find what caused a change, it looks for the smallest set of your decisions that would produce the same outcome alone.
 
@@ -22,7 +22,7 @@ Handshakes is a zoomable timeline of 14,061 people. Pick anyone and it finds the
 
 [![A web of moments from 1914 to today, most of it lit up by one different turning in Sarajevo](docs/butterfly-map.jpg)](https://hass-nation.github.io/handshakes/butterfly.html#sarajevo)
 
-[The butterfly map](https://hass-nation.github.io/handshakes/butterfly.html) is a page of its own that shows the same history as a web, with 1914 in the middle and today at the edge. Change a decision and light runs along every thread that carries the change. If Franz Ferdinand's driver stays by the river, 47 other moments change.
+[The butterfly map](https://hass-nation.github.io/handshakes/butterfly.html) is a page of its own that shows the same history as a web, with 1914 in the middle and today at the edge. Change a decision and light runs along every thread that carries the change. If Franz Ferdinand's driver stays by the river, 52 other moments change.
 
 Nobody drew the threads. [`src/web.ts`](src/web.ts) finds them by matching the facts one moment creates with the facts a later one looks for. It then places each dot at the angle that keeps its threads short without crowding the others. The tests check that no moment ever changes without a lit thread reaching it, unless you changed it yourself.
 
@@ -30,17 +30,17 @@ Nobody drew the threads. [`src/web.ts`](src/web.ts) finds them by matching the f
 
 [![A broken world with a fuel gauge, a list of records to look up and a list of people to visit](docs/fix-the-timeline.jpg)](https://hass-nation.github.io/handshakes/fix.html#2-3)
 
-[Fix the timeline](https://hass-nation.github.io/handshakes/fix.html) plays it backwards. You wake up in a world that is already wrong, because one, two or three people decided differently. Look up events, work out who it was, and travel back before your fuel runs out. There are 1,155 cases, and each has its own link.
+[Fix the timeline](https://hass-nation.github.io/handshakes/fix.html) plays it backwards. You wake up in a world that is already wrong, because one, two or three people decided differently. Look up events, work out who it was, and travel back before your fuel runs out. There are 3,834 cases, and each has its own link.
 
-[`src/mystery.ts`](src/mystery.ts) works out every world that up to three wrong decisions can lead to, and only uses those that a single explanation fits. A solver plays each case first: it looks up whatever splits the remaining explanations best, and travels only when sure or when the records can tell it nothing more. You get the fuel it needed, plus 6. The tests solve all 1,155, and play 1,500 random games to check that the people to blame are never ruled out.
+[`src/mystery.ts`](src/mystery.ts) works out every world that up to three wrong decisions can lead to, and only uses those that a single explanation fits. A solver plays each case first: it looks up whatever splits the remaining explanations best, and travels only when sure or when the records can tell it nothing more. You get the fuel it needed, plus 6. The tests solve all 3,834, and play 1,500 random games to check that the people to blame are never ruled out.
 
 ### History's group chat
 
 [![A group chat between the Tsar, the Kaiser and King George V in the summer of 1914](docs/group-chat.jpg)](https://hass-nation.github.io/handshakes/chat.html?chat=cousins)
 
-[History's group chat](https://hass-nation.github.io/handshakes/chat.html) tells the same history as 31 group chats between the people who were there. Change a decision inside a chat, and every chat that depended on it is rewritten. If Franz Ferdinand's driver stays by the river, 27 of them change.
+[History's group chat](https://hass-nation.github.io/handshakes/chat.html) tells the same history as 44 group chats between the people who were there. Change a decision inside a chat, and every chat that depended on it is rewritten. If Franz Ferdinand's driver stays by the river, 30 of them change.
 
-The messages in [`src/chats.ts`](src/chats.ts) are attached to the outcomes in the history, so the engine decides which ones you see. The tests check that every outcome has its own messages, that no chat goes quiet in any history that could affect it, and that after a nuclear war nobody writes at all. The messages are made up. The events and decisions are real.
+The messages in [`src/chats.ts`](src/chats.ts) are attached to the outcomes in the history, so the engine decides which ones you see. The tests check that every outcome has its own messages, that no chat goes quiet in any history that could affect it, and that after a nuclear war nobody writes at all, except History. The messages are made up. The events and decisions are real.
 
 ### The Mentalist casebook
 
@@ -101,7 +101,7 @@ In the real history, the decisions are real, but the consequences are guesses, a
 
 The fast search is checked against plain breadth-first search for every person, with three different birth years and ages. That caught a real bug: people born in the same year were handled in an arbitrary order, which made one person unreachable.
 
-The 27 real decisions can be combined in 134 million ways, but an early change cancels many later choices, so 628,896 of the histories are different. Playing each one would be slow, so the tests take one moment at a time and try everything that could affect it. They check that every outcome can be reached, and that every stated cause is both enough and necessary. Random histories, the same ones on every run, check that nothing else could have mattered.
+The 40 real decisions can be combined in 12 quintillion ways. An early change cancels many later choices, but that still leaves about 10 quadrillion different histories. Nobody could play them all, so the tests take one moment at a time and try everything that could affect it. They check that every outcome can be reached, and that every stated cause is both enough and necessary. Random histories, the same ones on every run, check that nothing else could have mattered.
 
 ## Run it
 

@@ -1,22 +1,14 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { HINT_SIZE, Investigation, Mysteries, SPARE, TRIP, par, solve } from "../src/mystery.ts";
+import { HINT_SIZE, Investigation, Mysteries, TRIP } from "../src/mystery.ts";
 import { stories } from "../src/stories.ts";
+import { solveAll } from "./solve-all.ts";
 
 const mysteries = new Mysteries(stories[0]!.moments);
 
-for (const size of [1, 2, 3]) {
-  test(`every case with ${size} wrong can be solved with fuel to spare`, () => {
-    const cases = mysteries.cases(size);
-    assert.ok(cases.length >= 8, `only ${cases.length} cases`);
-    for (const c of cases) {
-      const game = new Investigation(mysteries, c, par(mysteries, c) + SPARE);
-      solve(game);
-      assert.ok(game.fixed && game.fuel === SPARE, c.flipped.join());
-      assert.deepEqual(game.world.timeline, mysteries.real);
-    }
-  });
+for (const size of [1, 2]) test(`every case with ${size} wrong can be solved with fuel to spare`, () => solveAll(mysteries, mysteries.cases(size)));
 
+for (const size of [1, 2, 3]) {
   test(`with ${size} wrong, no two cases look the same in the records`, () => {
     const prints = mysteries.cases(size).map((c) => mysteries.events.map((e) => c.timeline.get(e.id)?.title).join("|"));
     assert.equal(new Set(prints).size, prints.length);

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { chats, endings, lastDay, read } from "../src/chats.ts";
-import { influences, unfold } from "../src/history.ts";
+import { chats, lastDay, read } from "../src/chats.ts";
+import { asks, endings, influences, unfold } from "../src/history.ts";
 import { century } from "../src/stories/century.ts";
 import { samples, walk } from "./walk.ts";
 
@@ -67,8 +67,9 @@ test("only a change that reaches a chat rewrites it", () => {
   for (const flipped of samples(century, 1000)) {
     const timeline = unfold(century, flipped);
     if (lastDay(century, timeline)) continue;
+    const chosen = new Set([...flipped].map(asks));
     for (const c of chats) {
-      if (c.parts.some((p) => [...behind.get(p.on)!].some((id) => flipped.has(id)))) continue;
+      if (c.parts.some((p) => [...behind.get(p.on)!].some((id) => chosen.has(id)))) continue;
       assert.deepEqual(read(c, century, timeline), read(c, century, real), c.id);
     }
   }

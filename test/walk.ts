@@ -1,8 +1,8 @@
 import type { Moment } from "../src/history.ts";
-import { unfold } from "../src/history.ts";
+import { answer, choices, unfold } from "../src/history.ts";
 
 /**
- * Every distinct timeline, once each, as the set of decisions flipped to get it.
+ * Every distinct timeline, once each, as the set of answers changed to get it.
  * Only decisions that come up are flipped, because the rest have no effect.
  * Given `only`, no other decision is flipped, which is how a test can look at
  * everything that could happen to one moment without playing out the rest.
@@ -11,18 +11,20 @@ export function* walk(history: readonly Moment[], only?: ReadonlySet<string>, fr
   const timeline = unfold(history, flipped);
   for (let i = from; i < history.length; i++) {
     const m = history[i]!;
-    if (m.kind === "decision" && (!only || only.has(m.id)) && timeline.get(m.id)) yield* walk(history, only, i + 1, new Set([...flipped, m.id]));
+    if (m.kind === "decision" && (!only || only.has(m.id)) && timeline.get(m.id)) {
+      for (let c = 1; c < choices(m).length; c++) yield* walk(history, only, i + 1, new Set([...flipped, answer(m.id, c)]));
+    }
   }
   yield flipped;
 }
 
 /** Sets of decisions picked at random, the same ones on every run. */
 export function* samples(history: readonly Moment[], count: number): Generator<ReadonlySet<string>> {
-  const decisions = history.filter((m) => m.kind === "decision").map((m) => m.id);
+  const decisions = history.filter((m) => m.kind === "decision");
   let seed = 1;
   const random = () => (seed = (seed * 48271) % 2147483647) / 2147483647;
   for (let i = 0; i < count; i++) {
     const often = random();
-    yield new Set(decisions.filter(() => random() < often));
+    yield new Set(decisions.flatMap((d) => (random() < often ? [answer(d.id, 1 + Math.floor(random() * (choices(d).length - 1)))] : [])));
   }
 }
