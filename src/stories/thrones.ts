@@ -19,6 +19,12 @@ export const thrones: readonly Moment[] = [
       text: "So the king hears it as well. The Lannisters leave before the pudding.",
       makes: ["told"],
     },
+    more: [{
+      label: "Ask him to keep a secret",
+      title: "Bran promises not to tell anyone",
+      text: "He is very good at it. He only tells his wolf.",
+      makes: ["secret"],
+    }],
   },
   {
     kind: "decision", id: "hand", year: 2011, when: "Season 1", who: "Ned Stark", needs: ["raven"],
@@ -35,6 +41,12 @@ export const thrones: readonly Moment[] = [
       text: "The king sulks for a week, then gives the job to someone who wants it.",
       makes: ["home"],
     },
+    more: [{
+      label: "Send his wife",
+      title: "Catelyn Stark goes to run the country",
+      text: "She finds the missing money in a week. Littlefinger offers to carry her bags.",
+      makes: ["catelyn"],
+    }],
   },
   {
     kind: "decision", id: "warn", year: 2011, when: "Season 1", who: "Ned Stark", needs: ["south"],
@@ -51,6 +63,12 @@ export const thrones: readonly Moment[] = [
       text: "Then he breaks another one. Cersei is on a ship by the morning.",
       makes: ["exposed"],
     },
+    more: [{
+      label: "Nobody",
+      title: "Ned tries to keep it to himself",
+      text: "Cersei can see it on his face. The king is dead by the weekend, and Ned is in a cell.",
+      makes: ["cell"],
+    }],
   },
   {
     kind: "decision", id: "head", year: 2011, when: "Season 1 finale", who: "Joffrey Baratheon", needs: ["cell"],
@@ -68,6 +86,12 @@ export const thrones: readonly Moment[] = [
       text: "Joffrey is told that it was his own idea.",
       makes: ["wall"],
     },
+    more: [{
+      label: "Make him my teacher",
+      title: "Ned Stark has to teach Joffrey",
+      text: "It is meant to be a punishment. Ned makes him get up at five.",
+      makes: ["tutor"],
+    }],
   },
   {
     kind: "decision", id: "mother", year: 2012, when: "Season 2", who: "Ned Stark", needs: ["wall"],
@@ -83,6 +107,11 @@ export const thrones: readonly Moment[] = [
       text: "He says nothing for an hour. Then he asks if she was kind.",
       makes: ["truth"],
     },
+    more: [{
+      label: "Give him a hint",
+      title: "Ned says that Jon has his mother's eyes",
+      text: "Jon asks what colour hers were. Ned says that it is getting late.",
+    }],
   },
   {
     kind: "decision", id: "robb", year: 2012, when: "Season 2", who: "Robb Stark", needs: ["war"],
@@ -99,6 +128,12 @@ export const thrones: readonly Moment[] = [
       text: "She turns out to be funny. He is annoyed at how wrong he was.",
       makes: ["promise"],
     },
+    more: [{
+      label: "Pay to get out of it",
+      title: "Robb buys his way out",
+      text: "It costs him two castles and an apology. Walder Frey makes him say it three times, louder.",
+      makes: ["promise"],
+    }],
   },
   {
     kind: "decision", id: "march", year: 2013, when: "Season 3", who: "Robb Stark", needs: ["promise"],
@@ -114,6 +149,12 @@ export const thrones: readonly Moment[] = [
       text: "He sits on it once. It is very uncomfortable.",
       makes: ["throne"],
     },
+    more: [{
+      label: "To the Lannisters' castle",
+      title: "Robb takes Casterly Rock",
+      text: "Tywin Lannister comes home to find that his key does not work.",
+      makes: ["rock"],
+    }],
   },
   {
     kind: "decision", id: "oberyn", year: 2014, when: "Season 4", who: "Oberyn Martell", needs: ["wedding"],
@@ -130,12 +171,20 @@ export const thrones: readonly Moment[] = [
       text: "He bows to the crowd. Tyrion remembers how to breathe.",
       makes: ["innocent"],
     },
+    more: [{
+      label: "Take a bow",
+      title: "The Mountain gets hold of his ankle",
+      text: "They fall on top of each other, and neither of them gets up. The judges call it a draw.",
+      makes: ["draw"],
+    }],
   },
   {
     kind: "event", id: "tywin", year: 2014, when: "Season 4 finale",
     outcomes: [
       { if: ["condemned"], title: "Tyrion kills his father and escapes", text: "He leaves the country in a crate." },
       { if: ["innocent"], title: "Tywin congratulates his son", text: "He says it as if it hurts. Tyrion asks him to say it again." },
+      { if: ["draw"], title: "Nobody knows what a draw means", text: "The judges decide that Tyrion is half guilty. He asks them which half." },
+      { if: ["rock"], title: "Tywin Lannister is staying with a cousin", text: "It is a small room. It has a very good view of his own castle." },
       { title: "Tywin Lannister writes letters", text: "The war that he planned for has not come. He finds this very suspicious." },
     ],
   },
@@ -154,6 +203,12 @@ export const thrones: readonly Moment[] = [
       text: "It takes nine days. Shireen teaches the soldiers to read.",
       makes: ["stannis"],
     },
+    more: [{
+      label: "Burn his crown instead",
+      title: "The snow does not melt",
+      text: "He attacks anyway, and is dead by nightfall. Shireen goes home with a man who used to smuggle onions.",
+      makes: ["burned"],
+    }],
   },
   {
     kind: "decision", id: "raise", year: 2016, when: "Season 6", who: "Melisandre", needs: ["burned"],
@@ -170,6 +225,12 @@ export const thrones: readonly Moment[] = [
       text: "It is snowing. Nobody makes a speech.",
       makes: ["dead"],
     },
+    more: [{
+      label: "Let the wolf try",
+      title: "Jon's wolf licks his face until he wakes up",
+      text: "Melisandre says that it was the prayers.",
+      makes: ["jon"],
+    }],
   },
   {
     kind: "event", id: "night", year: 2019, when: "Season 8",
@@ -194,6 +255,12 @@ export const thrones: readonly Moment[] = [
       text: "People come out to look at the dragon. A child asks its name.",
       makes: ["queen"],
     },
+    more: [{
+      label: "Burn only the castle",
+      title: "Daenerys melts the Red Keep",
+      text: "Everybody else is asked to stand back. Cersei is last seen finishing her wine.",
+      makes: ["queen"],
+    }],
   },
   {
     kind: "decision", id: "kneel", year: 2019, when: "Series finale", who: "Jon Snow", needs: ["ashes"],
@@ -210,21 +277,32 @@ export const thrones: readonly Moment[] = [
       text: "He has said it so often that it comes out by itself.",
       makes: ["knelt"],
     },
+    more: [{
+      label: "Ask her to leave with him",
+      title: "Daenerys looks at the throne for a long time",
+      text: "She says that it is smaller than she had been told.",
+      makes: ["north"],
+    }],
   },
   {
     kind: "event", id: "ending", year: 2019, when: "The end",
     outcomes: [
       { if: ["killed"], title: "Bran Stark is king", text: "Jon goes back to the Wall. They say that nobody has a better story than Bran." },
       { if: ["knelt"], title: "Daenerys sails off to free the rest of the world", text: "The rest of the world has not been asked." },
+      { if: ["north"], title: "Nobody is using the throne", text: "Jon and Daenerys have a house in the snow, with a very large and very warm barn." },
       { if: ["queen"], title: "Daenerys is queen", text: "Winning was the easy part. On Monday there is a meeting about drains." },
       { if: ["dead"], title: "It is very quiet in the Seven Kingdoms", text: "There is nobody left to sing about it." },
       { if: ["stannis"], title: "King Stannis corrects everyone's grammar", text: "He is fair, and nobody likes him. Shireen will be better." },
+      { if: ["rock"], title: "Robb Stark owns a gold mine", text: "It has been empty for years. He wonders what everyone had been so afraid of." },
       { if: ["throne"], title: "Robb Stark leaves the throne to somebody else", text: "He is home in time for the harvest. The chair is still in the capital, if anyone wants it." },
       { if: ["promise"], title: "Robb is King in the North", text: "He has four children and a very useful bridge." },
       { if: ["truth"], title: "Daenerys gets a letter from her nephew", text: "It is the first one in years that is not a threat. She reads it to the dragons." },
+      { if: ["tutor"], title: "King Joffrey says please", text: "It took Ned eight years. He would like to go home now, but they have not started on “thank you”." },
       { if: ["wall"], title: "Ned Stark commands the Wall", text: "He and Jon have the same argument about duty every night. They both look forward to it." },
       { if: ["exposed"], title: "King Robert marries again", text: "Joffrey has been sent to sea. He is sick every day." },
+      { if: ["catelyn"], title: "Catelyn Stark runs the Seven Kingdoms", text: "The king hunts, and she signs things. There has not been a war for years, because nobody dares to ask her for one." },
       { if: ["home"], title: "Winter comes, and all the Starks are at home", text: "The rest of the country is on fire. Ned has closed the gate." },
+      { if: ["secret"], title: "Bran Stark has eight horses", text: "One arrives from Jaime Lannister every year. Bran has never said why, and his father has stopped asking." },
       { title: "King Robert rules for twenty more years", text: "He is bored for all of them. Bran still climbs everything." },
     ],
   },
