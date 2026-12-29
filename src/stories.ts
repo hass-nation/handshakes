@@ -59,7 +59,7 @@ export const stories: readonly Story[] = [
     id: "mentalist",
     name: "The Mentalist",
     title: "What if Patrick Jane had kept quiet?",
-    lead: "Fourteen choices carry The Mentalist from its first scene to its last. Change them to uncover ten more that the show never had, and eighteen different endings. This gives away everything, including who Red John is.",
+    lead: "Fourteen choices carry The Mentalist from its first scene to its last. Change them to uncover ten more that the show never had, and twenty-six different endings. This gives away everything, including who Red John is.",
     unchanged: "This is the show as it aired.",
     original: "In the show: ",
     undo: "Put the show back",
