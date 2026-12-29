@@ -62,7 +62,7 @@ It works for fiction too, and spoils all of it:
 | [Game of Thrones](https://hass-nation.github.io/handshakes/history.html?story=thrones) | 10 | 2 | 17 |
 | [Titanic](https://hass-nation.github.io/handshakes/history.html?story=titanic) | 8 | 2 | 13 |
 | [Star Wars](https://hass-nation.github.io/handshakes/history.html?story=star-wars) | 10 | 2 | 16 |
-| [Harry Potter](https://hass-nation.github.io/handshakes/history.html?story=harry-potter) | 9 | 1 | 11 |
+| [Harry Potter](https://hass-nation.github.io/handshakes/history.html?story=harry-potter) | 9 | 1 | 15 |
 | [The Office](https://hass-nation.github.io/handshakes/history.html?story=the-office) | 8 | 2 | 12 |
 | [Avengers](https://hass-nation.github.io/handshakes/history.html?story=avengers) | 8 | 2 | 11 |
 | [Shrek](https://hass-nation.github.io/handshakes/history.html?story=shrek) | 6 | 2 | 10 |
