@@ -171,10 +171,29 @@ test("a third choice can lead somewhere that neither of the others does", () => 
   assert.equal(title(century, ["halifax~2"], "wall"), title(century, [], "wall"));
 });
 
-test("every real decision has at least three choices, each with its own name", () => {
-  for (const m of century) {
-    if (m.kind !== "decision") continue;
-    const labels = choices(m).map((c) => c.label);
-    assert.ok(labels.length >= 3 && new Set(labels).size === labels.length, m.id);
+test("every decision has at least three choices, each with its own name", () => {
+  for (const { name, moments } of stories) {
+    for (const m of moments) {
+      if (m.kind !== "decision") continue;
+      const labels = choices(m).map((c) => c.label);
+      assert.ok(labels.length >= 3 && new Set(labels).size === labels.length, `${name}: ${m.id}`);
+    }
   }
+});
+
+test("no two endings of a story share a title", () => {
+  for (const { name, moments } of stories) {
+    const titles = endings(moments.at(-1)!).map((o) => o.title);
+    assert.equal(new Set(titles).size, titles.length, name);
+  }
+});
+
+test("a third choice in a show or film can lead somewhere new", () => {
+  assert.equal(title(mentalist, ["spare~2"], "ending"), "Charlotte is the bridesmaid");
+  assert.equal(title(mentalist, ["hardy", "dark~2"], "ending"), "Jane keeps the seat next to him empty");
+  assert.equal(title(titanic, ["door~2"], "ending"), "Jack draws Rose again");
+  assert.equal(title(thrones, ["robb~2", "march~2"], "tywin"), "Tywin Lannister is staying with a cousin");
+  assert.equal(title(starWars, ["swamp~2"], "strike"), undefined);
+  assert.equal(title(theOffice, ["newyork~2"], "ryan"), "Dwight gets the big job");
+  assert.equal(title(jurassicPark, ["reboot~2"], "ending"), "There is a statue of a hamster at the gate");
 });
