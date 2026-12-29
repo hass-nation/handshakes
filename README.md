@@ -33,6 +33,7 @@ It works for fiction too, and spoils all of it:
 | [Avengers](https://hass-nation.github.io/handshakes/history.html?story=avengers) | 8 | 2 | 11 |
 | [Shrek](https://hass-nation.github.io/handshakes/history.html?story=shrek) | 6 | 2 | 10 |
 | [The Lion King](https://hass-nation.github.io/handshakes/history.html?story=lion-king) | 6 | 3 | 10 |
+| [Jurassic Park](https://hass-nation.github.io/handshakes/history.html?story=jurassic-park) | 7 | 2 | 9 |
 
 Hidden choices only come up once something else has changed. Some choices borrow the premise of a piece of fan fiction, and credit and link it.
 
