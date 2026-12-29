@@ -114,7 +114,7 @@ export const stories: readonly Story[] = [
     id: "star-wars",
     name: "Star Wars",
     title: "What if Anakin had let Windu win?",
-    lead: "Ten choices carry the Star Wars films from a boy on a desert planet to the end of the Empire. Change them to uncover two more that the films never had, and twelve different endings. This gives away everything, including who is whose father.",
+    lead: "Ten choices carry the Star Wars films from a boy on a desert planet to the end of the Empire. Change them to uncover two more that the films never had, and sixteen different endings. This gives away everything, including who is whose father.",
     unchanged: "These are the films as they were released.",
     original: "In the films: ",
     undo: "Put the films back",
