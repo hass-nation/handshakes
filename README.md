@@ -16,7 +16,7 @@ Handshakes is a zoomable timeline of 14,061 people. Pick anyone and it finds the
 
 [The second section](https://hass-nation.github.io/handshakes/history.html) has 40 real decisions, from a wrong turning in Sarajevo to the scientist who shared the Covid genome, with three choices for each. Change one and your timeline splits from the real one. Later events rewrite themselves, some decisions never come up, and each change names the choice that caused it. It is divided into four eras, and a small map stays at the top of the page, splitting and adding a line for every timeline you open.
 
-Every changed answer also opens a timeline of its own, with a choice that exists nowhere else. Leave Lenin in Zurich, and you decide what he does there. Some of those choices lead back to the history that you left, and some never do. There are 406 of them, in [`src/branches`](src/branches). In [Shrek](https://hass-nation.github.io/handshakes/history.html?story=shrek#donkey.donkey-then-1.donkey-then-1-then-1) they go three deep: an answer inside a new timeline opens another one.
+Every changed answer also opens a timeline of its own, with a choice that exists nowhere else. Leave Lenin in Zurich, and you decide what he does there. Some of those choices lead back to the history that you left, and some never do. There are 1,774 of them, in [`src/branches`](src/branches). In the shows and films, such as [Shrek](https://hass-nation.github.io/handshakes/history.html?story=shrek#donkey.donkey-then-1.donkey-then-1-then-1), they go three deep: an answer inside a new timeline opens another one.
 
 [`src/history.ts`](src/history.ts) knows no history. Each moment in [`src/stories/century.ts`](src/stories/century.ts) lists the facts it needs and the facts it creates, and the engine plays them forward. To find what caused a change, it looks for the smallest set of your decisions that would produce the same outcome alone.
 
@@ -58,18 +58,18 @@ It works for fiction too, and spoils all of it:
 
 | Story | Choices | Hidden choices | Endings |
 | --- | --- | --- | --- |
-| [The Mentalist](https://hass-nation.github.io/handshakes/history.html?story=mentalist) | 14 | 48 | 26 |
-| [Friends](https://hass-nation.github.io/handshakes/history.html?story=friends) | 14 | 30 | 20 |
-| [Breaking Bad](https://hass-nation.github.io/handshakes/history.html?story=breaking-bad) | 9 | 22 | 17 |
-| [Game of Thrones](https://hass-nation.github.io/handshakes/history.html?story=thrones) | 10 | 23 | 17 |
-| [Titanic](https://hass-nation.github.io/handshakes/history.html?story=titanic) | 8 | 19 | 13 |
-| [Star Wars](https://hass-nation.github.io/handshakes/history.html?story=star-wars) | 10 | 23 | 16 |
-| [Harry Potter](https://hass-nation.github.io/handshakes/history.html?story=harry-potter) | 9 | 20 | 15 |
-| [The Office](https://hass-nation.github.io/handshakes/history.html?story=the-office) | 8 | 20 | 16 |
-| [Avengers](https://hass-nation.github.io/handshakes/history.html?story=avengers) | 8 | 20 | 16 |
+| [The Mentalist](https://hass-nation.github.io/handshakes/history.html?story=mentalist) | 14 | 276 | 26 |
+| [Friends](https://hass-nation.github.io/handshakes/history.html?story=friends) | 14 | 180 | 20 |
+| [Breaking Bad](https://hass-nation.github.io/handshakes/history.html?story=breaking-bad) | 9 | 142 | 17 |
+| [Game of Thrones](https://hass-nation.github.io/handshakes/history.html?story=thrones) | 10 | 149 | 17 |
+| [Titanic](https://hass-nation.github.io/handshakes/history.html?story=titanic) | 8 | 121 | 13 |
+| [Star Wars](https://hass-nation.github.io/handshakes/history.html?story=star-wars) | 10 | 149 | 16 |
+| [Harry Potter](https://hass-nation.github.io/handshakes/history.html?story=harry-potter) | 9 | 134 | 15 |
+| [The Office](https://hass-nation.github.io/handshakes/history.html?story=the-office) | 8 | 128 | 16 |
+| [Avengers](https://hass-nation.github.io/handshakes/history.html?story=avengers) | 8 | 128 | 16 |
 | [Shrek](https://hass-nation.github.io/handshakes/history.html?story=shrek) | 6 | 100 | 13 |
-| [The Lion King](https://hass-nation.github.io/handshakes/history.html?story=lion-king) | 6 | 17 | 14 |
-| [Jurassic Park](https://hass-nation.github.io/handshakes/history.html?story=jurassic-park) | 7 | 19 | 12 |
+| [The Lion King](https://hass-nation.github.io/handshakes/history.html?story=lion-king) | 6 | 101 | 14 |
+| [Jurassic Park](https://hass-nation.github.io/handshakes/history.html?story=jurassic-park) | 7 | 121 | 12 |
 
 Every choice has three answers. Hidden choices only come up once something else has changed, and every changed answer opens at least one. Some choices borrow the premise of a piece of fan fiction, and credit and link it.
 

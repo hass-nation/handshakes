@@ -136,14 +136,17 @@ export function blame(history: readonly Moment[], flipped: ReadonlySet<string>, 
   const order = history.flatMap((m) => {
     if (m.kind !== "decision" || !relevant.has(m.id) || !timeline.get(m.id)) return [];
     const index = picked(m, flipped);
-    return index ? [answer(m.id, index)] : [];
+    return index ? [{ key: answer(m.id, index), opener: m.from && answer(m.from.id, m.from.index) }] : [];
   });
   const search = (size: number, from: number, chosen: string[]): string[] | null => {
     if (chosen.length === size) {
       return unfold(history, new Set(chosen), id).get(id) === actual ? chosen : null;
     }
     for (let i = from; i < order.length; i++) {
-      const found = search(size, i + 1, [...chosen, order[i]!]);
+      const { key, opener } = order[i]!;
+      // Without the answer that opened its timeline this one never comes up, so it adds nothing.
+      if (opener && !chosen.includes(opener)) continue;
+      const found = search(size, i + 1, [...chosen, key]);
       if (found) return found;
     }
     return null;
@@ -152,5 +155,5 @@ export function blame(history: readonly Moment[], flipped: ReadonlySet<string>, 
     const found = search(size, 0, []);
     if (found) return found;
   }
-  return order;
+  return order.map((o) => o.key);
 }

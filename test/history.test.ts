@@ -247,14 +247,17 @@ test("a choice inside a branch can change the rest of the story", () => {
   assert.deepEqual(blame(grown("shrek"), new Set(["windmill", "donkey", "donkey-then-1"]), "swamp"), []);
 });
 
-test("in Shrek, every changed answer opens another choice, three timelines deep", () => {
-  const { moments } = stories.find((s) => s.id === "shrek")!;
-  const decisions = moments.filter((m) => m.kind === "decision");
-  const depth = (d: Decision): number => (d.from ? depth(decisions.find((x) => x.id === d.from!.id)!) + 1 : 0);
-  const inside = decisions.filter((d) => d.from);
-  assert.deepEqual([1, 2, 3].map((n) => inside.filter((d) => depth(d) === n).length), [14, 28, 56]);
-  for (const d of inside) {
-    const opened = decisions.filter((x) => x.from?.id === d.id).map((x) => x.from!.index);
-    assert.deepEqual(opened, depth(d) < 3 ? [1, 2] : [], d.id);
+test("in every show and film, every changed answer opens another choice, three timelines deep", () => {
+  for (const { id, moments } of stories.filter((s) => s.id !== "history")) {
+    const decisions = moments.filter((m) => m.kind === "decision");
+    const depth = (d: Decision): number => (d.from ? depth(decisions.find((x) => x.id === d.from!.id)!) + 1 : 0);
+    const inside = decisions.filter((d) => d.from);
+    const [first, second, third] = [1, 2, 3].map((n) => inside.filter((d) => depth(d) === n).length);
+    assert.ok(first! > 0, id);
+    assert.deepEqual([second, third], [first! * 2, first! * 4], id);
+    for (const d of inside) {
+      const opened = decisions.filter((x) => x.from?.id === d.id).map((x) => x.from!.index);
+      assert.deepEqual(opened, depth(d) < 3 ? [1, 2] : [], d.id);
+    }
   }
 });
